@@ -355,6 +355,80 @@ def fetch_week_points(
     return {key: {"pts": None, "proj": None} for key in team_keys}
 
 
+# --------------------------------------------------------------------- rosters
+
+BENCH_SLOTS = {"BN", "IR"}
+
+
+def parse_roster(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    """A team's roster for one week -> players in Yahoo's lineup order.
+
+    Keeps only what the matchup page shows. No Yahoo player keys: the page
+    has no use for them. Projected points are read if Yahoo includes them
+    (player_projected_points); the API doesn't document that, so it may be None.
+    """
+    players: list[dict[str, Any]] = []
+    for entry in items(find(payload, "players")):
+        p = absorb(entry.get("player") if isinstance(entry, dict) else entry)
+        if not p:
+            continue
+        name = p.get("name") or {}
+        slot = absorb(p.get("selected_position") or {}).get("position")
+        status = p.get("status")
+        players.append({
+            "name": name.get("full") if isinstance(name, dict) else str(name),
+            "pos": p.get("display_position"),
+            "nfl": p.get("editorial_team_abbr"),
+            "slot": slot,
+            # Yahoo's short injury tag: Q, D, O, IR, PUP-R, SUSP, NA...
+            "status": status if isinstance(status, str) and status else None,
+            "pts": to_float((p.get("player_points") or {}).get("total")),
+            "proj": to_float((p.get("player_projected_points") or {}).get("total")),
+        })
+    return players
+
+
+def fetch_rosters(
+    client: Any, league_key: str, week: int, team_keys: list[str],
+) -> dict[str, list[dict[str, Any]]]:
+    """Each bracket team's lineup and player points for one week (one call per team).
+    A team Yahoo won't serve is left out; the matchup page says so."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    failed: list[str] = []
+    for key in team_keys:
+        tid = key.rsplit(".", 1)[-1]
+        path = f"team/{key}/roster;week={week}/players/stats;type=week;week={week}"
+        try:
+            out[key] = parse_roster(client.get(f"roster_{week}_team_{tid}", path))
+        except YahooError as err:
+            failed.append(f"{key}: {err}")
+    if failed:
+        warn(f"Week {week}: couldn't get lineups for {len(failed)} of {len(team_keys)} teams (first: {failed[0]})")
+    return out
+
+
+def starters_total(players: list[dict[str, Any]], field: str) -> float | None:
+    """Sum of a field over the starting lineup, or None if any starter lacks it."""
+    starters = [p for p in players if p.get("slot") not in BENCH_SLOTS]
+    if not starters or any(p.get(field) is None for p in starters):
+        return None
+    return round(sum(p[field] for p in starters), 2)
+
+
+def player_id(p: dict[str, Any]) -> str:
+    """How a player is matched between runs (no Yahoo ids in the published file)."""
+    return f"{p.get('name')}|{p.get('nfl')}|{p.get('pos')}"
+
+
+def keep_orig(proj: float | None, before: float | None, started: bool) -> float | None:
+    """The original projection: it follows the live projection until the week's
+    first game starts (lineup changes before kickoff count), then stays put.
+    Something first seen after kickoff starts from its projection at that point."""
+    if not started:
+        return proj
+    return before if before is not None else proj
+
+
 # ----------------------------------------------------------------------- build
 
 
@@ -436,8 +510,51 @@ def frozen_weeks(
         row = {k: pts.get(k) if k in pts else pts.get((ids or {}).get(k, "")) for k in team_keys}
         if not all(r and r.get("pts") is not None for r in row.values()):
             continue
-        out[week] = {k: {"pts": r["pts"], "proj": r.get("proj")} for k, r in row.items()}
+        out[week] = {k: {"pts": r["pts"], "proj": r.get("proj"), "orig_proj": r.get("orig_proj")}
+                     for k, r in row.items()}
     return out
+
+
+def _previous_row(previous: dict[str, Any] | None, section: str, week: int, key: str,
+                  ids: dict[str, str]) -> Any:
+    """previous[section][week][team], found by public id or (older files) Yahoo key."""
+    saved = ((previous or {}).get(section) or {}).get(str(week)) or {}
+    return saved.get(ids.get(key, "")) if ids.get(key, "") in saved else saved.get(key)
+
+
+def previous_rosters(previous: dict[str, Any] | None, week: int, team_keys: list[str],
+                     ids: dict[str, str]) -> dict[str, list[dict[str, Any]]]:
+    """A frozen week's lineups, as last published. Never re-read from Yahoo."""
+    out = {}
+    for key in team_keys:
+        row = _previous_row(previous, "rosters", week, key, ids)
+        if isinstance(row, list):
+            out[key] = row
+    return out
+
+
+def add_projections(
+    week_points: dict[str, dict[str, float | None]],
+    week_rosters: dict[str, list[dict[str, Any]]],
+    previous: dict[str, Any] | None,
+    week: int,
+    ids: dict[str, str],
+    started: bool,
+) -> None:
+    """Fill in each team's and player's projection and original projection, in place."""
+    for key, row in week_points.items():
+        players = week_rosters.get(key, [])
+        if row.get("proj") is None:
+            # Yahoo didn't send a team projection: add up the starters'.
+            row["proj"] = starters_total(players, "proj")
+        before = _previous_row(previous, "points", week, key, ids) or {}
+        row["orig_proj"] = keep_orig(row.get("proj"), before.get("orig_proj"), started)
+
+        before_players = {player_id(p): p for p in (_previous_row(previous, "rosters", week, key, ids) or [])
+                          if isinstance(p, dict)}
+        for p in players:
+            p["orig_proj"] = keep_orig(p.get("proj"), (before_players.get(player_id(p)) or {}).get("orig_proj"),
+                                       started)
 
 
 def build(
@@ -471,18 +588,22 @@ def build(
                 seeds[info["rank"]] = key
 
     points: dict[int, dict[str, dict[str, float | None]]] = {}
+    rosters: dict[int, dict[str, list[dict[str, Any]]]] = {}
     status: dict[int, str] = {}
     team_keys = [seeds[s] for s in sorted(seeds)]
-    frozen = {} if refresh_all else frozen_weeks(previous, weeks, team_keys, public_ids(seeds))
+    ids = public_ids(seeds)
+    frozen = {} if refresh_all else frozen_weeks(previous, weeks, team_keys, ids)
     for week in weeks:
         if week in frozen:
             points[week] = frozen[week]
+            rosters[week] = previous_rosters(previous, week, team_keys, ids)
             print(f"Week {week}: frozen, using the published result")
         elif week <= league["current_week"]:
             # Only weeks that aren't settled yet are read from Yahoo. In
             # practice that's the week in play (Tuesday to Monday), plus the
             # week that just ended until one run publishes it as final.
             points[week] = fetch_week_points(client, league_key, week, team_keys)
+            rosters[week] = fetch_rosters(client, league_key, week, team_keys)
         # Weeks after the current one are never requested.
         has_points = any((p.get("pts") or 0) != 0 for p in points.get(week, {}).values())
         status[week] = bracket.week_status(
@@ -494,6 +615,9 @@ def build(
             today=today,
             has_points=has_points,
         )
+        if week not in frozen and week in points:
+            add_projections(points[week], rosters.get(week, {}), previous, week, ids,
+                            started=status[week] != bracket.UPCOMING)
 
     layout = bracket.resolve(seeds, points, status, weeks)
     for wk in layout["weeks"]:
@@ -544,6 +668,8 @@ def build(
         "warnings": list(WARNINGS),
         # Saved so the next run can freeze finished weeks without asking Yahoo.
         "points": {str(w): p for w, p in points.items()},
+        # Lineups and player points for the matchup pages, per week and team.
+        "rosters": {str(w): r for w, r in rosters.items()},
         "frozen_weeks": sorted(frozen),
         "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
     }

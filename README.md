@@ -3,7 +3,7 @@
 Yahoo only gives a 7-team playoff consolation games among the playoff teams, so seeds 8 to 14
 would sit out Weeks 15–17. This site runs a bracket for them using each team's Yahoo weekly points.
 
-- `site/index.html` is the page. It reads `site/data.json`.
+- `site/index.html` is the bracket page and `site/matchup.html` shows one game's lineups. Both read `site/data.json`.
 - `scripts/update.py` pulls scores from the Yahoo Fantasy API (read-only) and writes `data.json`.
 - `scripts/bracket.py` holds the bracket rules.
 - `workflow/update.yml` runs the update every 5 minutes during game days (Thu evening to Mon night, Pacific)

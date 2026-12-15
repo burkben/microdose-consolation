@@ -8,6 +8,7 @@ tests use, so it exercises update.build() and the page exactly as the Action wou
   python3 scripts/dev.py --week 15       # Round 1 in progress
   python3 scripts/dev.py --week 17 --port 9000
   python3 scripts/dev.py --no-serve      # just write site/data.json and exit
+  python3 scripts/dev.py --demo          # rewrite site/demo.json (what ?demo shows) and exit
 
 Scenario: round 1 has three upsets (14, 10 and 12 win), so reseeding and the
 toilet-bowl ordering all get used.
@@ -37,20 +38,35 @@ SCENARIO = {
     16: {8: 110.4, 14: 95.0, 10: 88.2, 12: 121.7, 9: 77.3, 11: 83.9},
     17: {8: 60.2, 12: 71.5, 14: 40.0, 10: 55.3, 9: 30.0, 13: 45.5},
 }
+# seed -> projection before kickoff, then by the time of the snapshot.
+PROJ_BEFORE = {8: 108.5, 9: 104.0, 10: 101.2, 11: 99.4, 12: 97.0, 13: 95.3, 14: 92.1}
+PROJ_NOW = {8: 112.6, 9: 96.4, 10: 101.2, 11: 104.8, 12: 118.9, 13: 88.0, 14: 99.7}
 # Pretend today is mid-week so the "ended" date logic stays out of the way.
 TODAY = {15: "2026-12-18", 16: "2026-12-25", 17: "2026-12-31"}
+KICKOFF_EVE = {15: "2026-12-16", 16: "2026-12-23", 17: "2026-12-30"}
 
 
 def build_data(week: int) -> dict:
-    scores = {
-        w: {SEED_TEAM_IDS[seed]: pts for seed, pts in by_seed.items()}
-        for w, by_seed in SCENARIO.items() if w <= week
-    }
+    """Runs the updater the way the Action would over the weeks: for each week,
+    a run before kickoff (which sets the original projections), then one during
+    the week, each reading the last one's published file."""
     config = json.loads((ROOT / "bracket.json").read_text())
-    with tempfile.TemporaryDirectory() as tmp:
-        folder = Path(tmp)
-        write_fixtures(folder, current_week=week, scores=scores)
-        return update.build(update.Fixtures(folder), config, today=TODAY[week])
+    by_tid = lambda seeds: {SEED_TEAM_IDS[s]: v for s, v in seeds.items()}
+    previous = None
+    data: dict = {}
+    for w in range(15, week + 1):
+        played = {x: by_tid(SCENARIO[x]) for x in SCENARIO if x < w}
+        proj = {x: by_tid(PROJ_NOW) for x in SCENARIO if x < w}
+        for phase in ("before", "during"):
+            scores = {**played, w: by_tid(SCENARIO[w])} if phase == "during" else played
+            proj_w = {**proj, w: by_tid(PROJ_NOW if phase == "during" else PROJ_BEFORE)}
+            with tempfile.TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                write_fixtures(folder, current_week=w, scores=scores, proj=proj_w)
+                data = update.build(update.Fixtures(folder), config,
+                                    today=TODAY[w] if phase == "during" else KICKOFF_EVE[w], previous=previous)
+            previous = update.rename_keys(data, {k: f"seed{v['seed']}" for k, v in data["teams"].items()})
+    return data
 
 
 def main() -> int:
@@ -58,11 +74,16 @@ def main() -> int:
     parser.add_argument("--week", type=int, choices=(15, 16, 17), default=16)
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--no-serve", action="store_true")
+    parser.add_argument("--demo", action="store_true", help="write site/demo.json instead, then exit")
     args = parser.parse_args()
 
     data = build_data(args.week)
     data = update.rename_keys(data, {k: f"seed{v['seed']}" for k, v in data["teams"].items()})  # same as a real run
-    out = ROOT / "site" / "data.json"
+    out = ROOT / "site" / ("demo.json" if args.demo else "data.json")
+    if args.demo:
+        args.no_serve = True
+        for team in data["teams"].values():
+            team["logo"] = None      # the fixtures' logo urls don't exist
     out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     print(f"Wrote {out.relative_to(ROOT)} (week {args.week} in progress)")
     if args.no_serve:

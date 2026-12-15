@@ -143,7 +143,61 @@ def teams_payload(extra=lambda tid: []):
     return {"fantasy_content": {"league": [{"league_key": LK, "name": "Monday Night Microdose"}, {"teams": teams}]}}
 
 
-def write_fixtures(folder: Path, current_week: int, scores: dict[int, dict[int, float]], lock_eliminated: bool = False):
+LINEUP = ["QB", "WR", "WR", "RB", "RB", "TE", "W/R/T", "K", "DEF", "BN", "BN", "BN", "BN", "BN", "IR"]
+_FIRST = ["Ace", "Bo", "Cal", "Dex", "Eli", "Fitz", "Gus", "Hank", "Ike", "Jax", "Kip", "Lou", "Moe", "Ned", "Otis"]
+_LAST = ["Sandoval", "Pruitt", "Okafor", "Lindqvist", "Hargrove", "Delacroix", "Abernathy", "Mbeki",
+         "Castellano", "Whitlock", "Nakamura", "Brannigan", "Fairweather", "Quinto", "Ruckel"]
+_NFL = ["Hou", "SF", "KC", "Car", "Ten", "Jax", "Buf", "Det", "Min", "Phi", "Sea", "Atl", "Chi", "LAR", "Cle"]
+
+
+def _wiggle(*parts) -> float:
+    """Deterministic 0.5-1.5 multiplier, so fake numbers vary without randomness."""
+    h = 0
+    for ch in repr(parts):
+        h = (h * 31 + ord(ch)) % 1_000_003
+    return 0.5 + (h % 1000) / 1000
+
+
+def _split(total: float, weights: list[float]) -> list[float]:
+    s = sum(weights)
+    parts = [round(total * w / s, 2) for w in weights]
+    parts[-1] = round(total - sum(parts[:-1]), 2)    # make them add up exactly
+    return parts
+
+
+def fake_roster(tid: int, week: int, total: float, proj: float | None) -> dict:
+    """A Yahoo-shaped team/{key}/roster;week=N/players/stats response.
+    Starters' points add up to `total` and their projections to `proj`."""
+    starters = [i for i, slot in enumerate(LINEUP) if slot not in ("BN", "IR")]
+    pts = dict(zip(starters, _split(total, [_wiggle(tid, week, i, "pts") for i in starters])))
+    prj = dict(zip(starters, _split(proj, [_wiggle(tid, week, i, proj) for i in starters]))) if proj else {}
+    players = {}
+    for i, slot in enumerate(LINEUP):
+        pos = {"W/R/T": "WR", "BN": ["RB", "WR", "QB", "TE", "WR"][i % 5], "IR": "RB"}.get(slot, slot)
+        name = f"{_FIRST[(tid + i) % 15]} {_LAST[(tid * 3 + i) % 15]}" if pos != "DEF" else f"Team {tid} Defense"
+        meta = [{"player_key": f"461.p.{tid * 100 + i}"}, {"player_id": str(tid * 100 + i)},
+                {"name": {"full": name}}, {"editorial_team_abbr": _NFL[(tid + i) % 15]},
+                {"display_position": pos}, {"position_type": "O"}]
+        status = {3: "Q", 11: "O", 14: "IR"}.get(i)
+        if status:
+            meta.insert(3, {"status": status})
+        bench_pts = round(_wiggle(tid, week, i) * 8, 2) if slot in ("BN", "IR") and slot != "IR" else 0.0
+        player = [meta,
+                  {"selected_position": [{"coverage_type": "week", "week": str(week)}, {"position": slot}, {"is_flex": 0}]},
+                  {"player_stats": {"coverage_type": "week", "week": str(week), "stats": []},
+                   "player_points": {"coverage_type": "week", "week": str(week), "total": str(pts.get(i, bench_pts))}}]
+        if proj:
+            player[2]["player_projected_points"] = {"coverage_type": "week", "week": str(week),
+                                                    "total": str(prj.get(i, round(_wiggle(tid, i) * 7, 2)))}
+        players[str(i)] = {"player": player}
+    players["count"] = len(LINEUP)
+    return {"fantasy_content": {"team": [team_meta(tid), {"roster": {
+        "coverage_type": "week", "week": str(week), "is_editable": 0, "0": {"players": players}}}]}}
+
+
+def write_fixtures(folder: Path, current_week: int, scores: dict[int, dict[int, float]], lock_eliminated: bool = False,
+                   proj: dict[int, dict[int, float]] | None = None, rosters: bool = True):
+    """Fake Yahoo responses. proj: week -> team id -> team projection. rosters: also write lineups."""
     settings = {"fantasy_content": {"league": [
         {"league_key": LK, "name": "Monday Night Microdose", "current_week": current_week,
          "start_week": "1", "end_week": "17", "end_date": "2027-01-04", "is_finished": 0},
@@ -162,11 +216,22 @@ def write_fixtures(folder: Path, current_week: int, scores: dict[int, dict[int, 
     ]}}))
     for week in range(15, current_week + 1):
         by_tid = scores.get(week, {})
-        payload = teams_payload(lambda tid: [{
-            "team_stats": {"coverage_type": "week", "week": str(week), "stats": []},
-            "team_points": {"coverage_type": "week", "week": str(week), "total": str(by_tid.get(tid, 0))},
-        }])
-        (folder / f"week_{week}.json").write_text(json.dumps(payload))
+        proj_tid = (proj or {}).get(week, {})
+
+        def week_extra(tid):
+            extra = {
+                "team_stats": {"coverage_type": "week", "week": str(week), "stats": []},
+                "team_points": {"coverage_type": "week", "week": str(week), "total": str(by_tid.get(tid, 0))},
+            }
+            if tid in proj_tid:
+                extra["team_projected_points"] = {"coverage_type": "week", "week": str(week), "total": str(proj_tid[tid])}
+            return [extra]
+
+        (folder / f"week_{week}.json").write_text(json.dumps(teams_payload(week_extra)))
+        if rosters:
+            for tid in SEED_TEAM_IDS.values():
+                roster = fake_roster(tid, week, by_tid.get(tid, 0), proj_tid.get(tid))
+                (folder / f"roster_{week}_team_{tid}.json").write_text(json.dumps(roster))
 
 
 def test_end_to_end_from_yahoo_shapes():
@@ -354,6 +419,86 @@ def test_future_weeks_are_never_requested():
     assert not any(k.startswith(("week_16", "week_17")) for k in asked)
 
 
+# ------------------------------------------------- bracket seeds, lineups, projections
+
+
+def test_page_seeds_run_1_to_7_and_games_say_what_places_are_at_stake():
+    layout = bracket.resolve(SEEDS, {}, {15: "upcoming", 16: "upcoming", 17: "upcoming"}, WEEKS)
+    r1a = card(layout, 15, "r1a")
+    assert r1a["title"] == "2 v 7" and [s["bseed"] for s in r1a["slots"]] == [2, 7]
+    assert card(layout, 15, "bye8")["slot"]["bseed"] == 1
+    assert card(layout, 17, "toilet_final")["title"] == "13th place game"
+    assert all(c.get("places") for wk in layout["weeks"] for lane in wk["lanes"]
+               for c in lane["cards"] if c["type"] == "game")
+
+
+def test_lineups_come_through_in_yahoo_order_with_injury_tags():
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=15, scores={15: R1}, proj={15: {t: 100.0 for t in SEED_TEAM_IDS.values()}})
+        data = update.build(update.Fixtures(folder), _config(), today="2026-12-18")
+    players = data["rosters"]["15"][SEEDS[9]]
+    assert [p["slot"] for p in players] == LINEUP
+    assert players[3]["status"] == "Q" and players[0]["status"] is None
+    assert update.starters_total(players, "pts") == R1[SEED_TEAM_IDS[9]]   # starters add up to the team score
+    assert not any("player_key" in p for p in players)
+
+
+def test_original_projection_locks_when_the_week_kicks_off():
+    tids = list(SEED_TEAM_IDS.values())
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=15, scores={}, proj={15: {t: 100.0 for t in tids}})
+        tuesday = update.build(update.Fixtures(folder), _config(), today="2026-12-15")
+        write_fixtures(folder, current_week=15, scores={}, proj={15: {t: 104.0 for t in tids}})
+        wednesday = update.build(update.Fixtures(folder), _config(), today="2026-12-16", previous=tuesday)
+        write_fixtures(folder, current_week=15, scores={15: R1}, proj={15: {t: 90.0 for t in tids}})
+        sunday = update.build(update.Fixtures(folder), _config(), today="2026-12-20", previous=wednesday)
+    row = lambda d: d["points"]["15"][SEEDS[9]]
+    assert row(tuesday)["orig_proj"] == 100.0
+    assert row(wednesday)["orig_proj"] == 104.0          # lineup changes before kickoff still count
+    assert row(sunday) == {"pts": R1[SEED_TEAM_IDS[9]], "proj": 90.0, "orig_proj": 104.0}
+    qb = lambda d: d["rosters"]["15"][SEEDS[9]][0]
+    assert qb(sunday)["orig_proj"] == qb(wednesday)["proj"] != qb(sunday)["proj"]
+    slot = card(sunday, 15, "r1a")["slots"][0]
+    assert (slot["proj"], slot["orig_proj"]) == (90.0, 104.0)
+
+
+def test_team_projection_falls_back_to_the_starters():
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=15, scores={}, proj={15: {SEED_TEAM_IDS[9]: 88.8}})
+        week = json.loads((folder / "week_15.json").read_text())
+        for t in items_of(week):                        # drop the team-level projection Yahoo might not send
+            t["team"][1].pop("team_projected_points", None)
+        (folder / "week_15.json").write_text(json.dumps(week))
+        data = update.build(update.Fixtures(folder), _config(), today="2026-12-15")
+    assert data["points"]["15"][SEEDS[9]]["proj"] == 88.8
+    assert data["points"]["15"][SEEDS[10]]["proj"] is None   # no player projections either
+
+
+def items_of(payload):
+    teams = payload["fantasy_content"]["league"][1]["teams"]
+    return [v for k, v in teams.items() if k != "count"]
+
+
+def test_frozen_week_keeps_its_lineups_without_asking_yahoo():
+    first = _published()
+    asked = []
+
+    class Spy(update.Fixtures):
+        def get(self, kind, path):
+            asked.append(kind)
+            return super().get(kind, path)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=16, scores={15: R1})
+        second = update.build(Spy(folder), _config(), today="2026-12-23", previous=first)
+    assert not any(k.startswith("roster_15") for k in asked)
+    assert second["rosters"]["15"][SEEDS[9]] == first["rosters"]["15"]["seed9"]
+
+
 # ------------------------------------------------------------ privacy of the published file
 
 
@@ -370,7 +515,7 @@ def _published(current_week=16, scores=None, config_extra=None, previous=None):
 
 def test_published_file_has_no_yahoo_ids():
     text = json.dumps(_published(config_extra={"show_logos": False}))
-    assert "45533" not in text and ".l." not in text and ".t." not in text
+    assert "45533" not in text and ".l." not in text and ".t." not in text and ".p." not in text
     assert "example.test" not in text
     assert '"manager": null' in text           # managers hidden by default
 

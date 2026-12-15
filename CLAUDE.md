@@ -8,11 +8,17 @@ and anything from `.env` out of commits, docs and logs.
 ## Layout
 - `scripts/bracket.py`: pure bracket logic (no I/O). Round 1 is 9v14, 10v13, 11v12 with 8 on a bye.
   Week 16 reseeds: 8 plays the lowest-seeded Round 1 winner. Ties go to the higher seed.
+  Internally seeds stay 8-14 (as do the `seedN` ids in `data.json`); the page shows them as 1-7
+  (`bseed`, league seed minus 7). Each game has a short `places` tag instead of a sentence.
 - `scripts/update.py`: Yahoo client plus `build()`; writes `site/data.json`. Supports `--record DIR`,
   `--fixtures DIR` (replay), `--previous`, `--refresh-all`.
 - `scripts/dev.py`: local preview from fake fixtures (`python3 scripts/dev.py --week 16`).
 - `scripts/yahoo_auth.py`: gets a Yahoo refresh token and writes `.env` (mode 600, git-ignored).
-- `site/index.html`: one file with inline CSS and JS; reads `data.json`. 1970s look, on purpose.
+- `site/index.html`: the bracket; inline CSS and JS; reads `data.json`. 1970s look, on purpose.
+  Game cards link to `matchup.html?g=<card id>`.
+- `site/matchup.html`: one game, Yahoo-style: both lineups slot by slot, bench in its own section
+  (always shown). Self-contained like index.html, so shared helpers and colours are duplicated.
+- `site/demo.json`: what `?demo` shows; regenerate with `python3 scripts/dev.py --week 16 --demo`.
 - `bracket.json`: the config: seeds 8-14 (fixed on purpose), week dates, `show_logos`, `link_teams`.
 - `workflow/update.yml` and `.github/workflows/update.yml`: must stay identical (a test checks).
 
@@ -29,6 +35,10 @@ and anything from `.env` out of commits, docs and logs.
   `--refresh-all` overrides. Future weeks are never requested.
 - A finished game with missing scores, or 0.00 for both, is "unresolved" and does not advance anyone.
 - Weekly points come from starters only (Yahoo's matchup score). Bench and IR do not count.
+- Lineups come from `team/{key}/roster;week=N/players/stats;type=week;week=N`, one call per team per
+  unfrozen week, saved as `rosters` in `data.json` (no Yahoo player keys). Frozen weeks reuse them.
+- Original projections (`orig_proj`, team and player) follow the live projection until the week has
+  any points, then stay as last published. Team projection falls back to the starters' sum.
 - The published `data.json` renames Yahoo team keys to `seedN`, so it holds no Yahoo IDs.
 - Privacy: `noindex` meta tags, no `robots.txt` (blocking a page can hide its `noindex`), managers hidden,
   warnings scrubbed of IDs. Team links go to Yahoo pages that only league members can open, so
@@ -40,4 +50,6 @@ and anything from `.env` out of commits, docs and logs.
 - Yahoo API access was applied for and may still be pending. The fallback weekly-points URLs and parsing
   have only been tested against hand-written fixtures. Once approved: record real responses, check one
   team's weekly total against Yahoo's matchup page, and confirm team logos load.
+- Player projections: Yahoo doesn't document a per-player projection field. `parse_roster` reads
+  `player_projected_points` if present; check a recorded roster response to see if it's there.
 - Not handled on purpose: Yahoo stat corrections, and any bracket other than these exact 7 teams.

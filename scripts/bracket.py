@@ -21,6 +21,9 @@ bye: the best seed skips a round on the way up, the worst seed skips a round
 on the way down. Every Round 1 loser gets at least one chance to escape.
 
 Ties go to the higher seed (the league's playoff tiebreaker).
+
+Seeds here are the league seeds 8-14. The page shows them as bracket seeds
+1-7 (league seed minus 7), which each slot carries as "bseed".
 """
 
 from __future__ import annotations
@@ -30,6 +33,12 @@ from typing import Any
 FINAL = "final"
 LIVE = "live"
 UPCOMING = "upcoming"
+FIRST_SEED = 8
+
+
+def bracket_seed(seed: int) -> int:
+    """League seed 8-14 -> the 1-7 seed shown on the page."""
+    return seed - FIRST_SEED + 1
 
 
 def has_real_scores(a: float | None, b: float | None) -> bool:
@@ -82,14 +91,17 @@ class _Bracket:
 
     def slot(self, week: int, team: str | None, placeholder: str) -> dict[str, Any]:
         if team is None:
-            return {"team": None, "seed": None, "placeholder": placeholder, "pts": None, "proj": None}
+            return {"team": None, "seed": None, "bseed": None, "placeholder": placeholder,
+                    "pts": None, "proj": None, "orig_proj": None}
         week_pts = self.points.get(week, {}).get(team, {})
         return {
             "team": team,
             "seed": self.seed_of[team],
+            "bseed": bracket_seed(self.seed_of[team]),
             "placeholder": None,
             "pts": week_pts.get("pts"),
             "proj": week_pts.get("proj"),
+            "orig_proj": week_pts.get("orig_proj"),
         }
 
     def by_seed(self, teams: list[str]) -> list[str]:
@@ -102,9 +114,10 @@ class _Bracket:
         title: str,
         a: tuple[str | None, str],
         b: tuple[str | None, str],
-        stakes: str,
+        places: str,
     ) -> dict[str, Any]:
-        """Build one game. a and b are (team or None, placeholder text)."""
+        """Build one game. a and b are (team or None, placeholder text).
+        places is the short "what's at stake" tag shown on the card."""
         status = self.status.get(week, UPCOMING)
         team_a, team_b = a[0], b[0]
         # Higher seed is always listed first once both teams are known.
@@ -136,7 +149,7 @@ class _Bracket:
             "week": week,
             "title": title,
             "status": status,
-            "stakes": stakes,
+            "places": places,
             "slots": slots,
             "winner": winner,
             "loser": loser,
@@ -162,12 +175,16 @@ class _Bracket:
         s = self.seeds
 
         # Week 1 ----------------------------------------------------------
+        def vs(hi: int, lo: int) -> str:
+            return f"{bracket_seed(hi)} v {bracket_seed(lo)}"
+
+        r1_places = "Winner 8th–11th · loser 12th–14th"
         r1 = [
-            self.game("r1a", w1, "9 v 14", (s[9], ""), (s[14], ""), "Winner moves up. Loser drops into the Toilet Bowl."),
-            self.game("r1b", w1, "10 v 13", (s[10], ""), (s[13], ""), "Winner moves up. Loser drops into the Toilet Bowl."),
-            self.game("r1c", w1, "11 v 12", (s[11], ""), (s[12], ""), "Winner moves up. Loser drops into the Toilet Bowl."),
+            self.game("r1a", w1, vs(9, 14), (s[9], ""), (s[14], ""), r1_places),
+            self.game("r1b", w1, vs(10, 13), (s[10], ""), (s[13], ""), r1_places),
+            self.game("r1c", w1, vs(11, 12), (s[11], ""), (s[12], ""), r1_places),
         ]
-        bye = self.note("bye8", w1, "Bye", s[8], "", "The 8 seed sits out Round 1 and waits in the semifinals.")
+        bye = self.note("bye8", w1, "Bye", s[8], "", "The 1 seed sits out Round 1 and goes straight to the semifinals.")
 
         r1_done = all(g["winner"] for g in r1)
         winners = self.by_seed([g["winner"] for g in r1]) if r1_done else []
@@ -179,23 +196,23 @@ class _Bracket:
         semi_a = self.game(
             "semi_a", w2, "Semifinal A",
             (s[8], ""), (lowest_winner, "Lowest-seeded Round 1 winner"),
-            "Winner plays for 8th. Loser plays for 10th.",
+            "Winner 8th–9th · loser 10th–11th",
         )
         semi_b = self.game(
             "semi_b", w2, "Semifinal B",
             (other_winners[0], "Round 1 winner"), (other_winners[1], "Round 1 winner"),
-            "Winner plays for 8th. Loser plays for 10th.",
+            "Winner 8th–9th · loser 10th–11th",
         )
         toilet_semi = self.game(
             "toilet_semi", w2, "Toilet Bowl semifinal",
             (losers[0] if losers else None, "Best-seeded Round 1 loser"),
             (losers[1] if losers else None, "Next-best Round 1 loser"),
-            "Winner is safe in 12th. Loser goes to the Toilet Bowl final.",
+            "Winner 12th · loser 13th–14th",
         )
         waiting = self.note(
-            "toilet_wait", w2, "Waiting in the final",
+            "toilet_wait", w2, "Toilet Bowl bye",
             losers[2] if losers else None, "Worst-seeded Round 1 loser",
-            "Sits out Week {} and plays in the Toilet Bowl final.".format(w2),
+            "Sits out Week {} and plays in the 13th place game.".format(w2),
         )
 
         # Week 3 ----------------------------------------------------------
@@ -208,23 +225,23 @@ class _Bracket:
         eighth = self.game(
             "eighth", w3, "8th place game",
             (w(semi_a), "Winner of Semifinal A"), (w(semi_b), "Winner of Semifinal B"),
-            "Winner finishes 8th, loser 9th.",
+            "8th or 9th",
         )
         tenth = self.game(
             "tenth", w3, "10th place game",
             (l(semi_a), "Loser of Semifinal A"), (l(semi_b), "Loser of Semifinal B"),
-            "Winner finishes 10th, loser 11th.",
+            "10th or 11th",
         )
         toilet_final = self.game(
-            "toilet_final", w3, "Toilet Bowl final",
+            "toilet_final", w3, "13th place game",
             (l(toilet_semi), "Loser of the Toilet Bowl semifinal"),
             (losers[2] if losers else None, "Worst-seeded Round 1 loser"),
-            "Winner finishes 13th. Loser finishes 14th.",
+            "13th or 14th (Toilet Bowl final)",
         )
         safe = self.note(
-            "safe12", w3, "Safe",
+            "safe12", w3, "12th place",
             w(toilet_semi), "Winner of the Toilet Bowl semifinal",
-            "Finishes 12th. Nothing left to play for.",
+            "Won the Toilet Bowl semifinal. Safe in 12th, nothing left to play for.",
         )
 
         placements = {
@@ -261,7 +278,7 @@ def resolve(
     """Lay out every game for the three weeks.
 
     seeds:  seed number (8-14) -> team key
-    points: week -> team key -> {"pts": float | None, "proj": float | None}
+    points: week -> team key -> {"pts", "proj", "orig_proj"} (floats or None)
     status: week -> "final" | "live" | "upcoming"
     weeks:  the three fantasy weeks, in order
     """

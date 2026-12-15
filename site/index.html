@@ -21,6 +21,8 @@
     --avocado-soft: #DDE4B4;
     --charcoal: #2D3027;
     --orange-soft: #F6C08A;
+    --up: #3D6B1F;
+    --down: #B3261E;
     --display: "Shrikhand", "Cooper Black", Georgia, serif;
     --body: "Barlow", system-ui, sans-serif;
     --num: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -89,8 +91,18 @@
   .lane.up .card { border-left: 8px solid var(--orange); }
   .lane.toilet .card { border-left: 8px solid var(--avocado); }
   .card.note { background: transparent; box-shadow: none; border-style: dashed; border-left-style: dashed; }
-  .card .head { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.55rem 0.8rem 0.2rem; font: 600 0.95rem/1.2 var(--num); color: var(--ink-soft); }
-  .card .stakes { padding: 0.35rem 0.8rem 0.65rem; font-size: 0.85rem; color: var(--ink-soft); }
+  .card .head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.55rem 0.8rem 0.2rem; font: 600 0.95rem/1.2 var(--num); color: var(--ink-soft); }
+  .card .head .title { color: var(--ink); }
+  .card .head .places { font: 500 0.85rem/1.2 var(--num); text-align: right; }
+  a.card { display: block; color: inherit; text-decoration: none; transition: transform 0.12s, box-shadow 0.12s; }
+  a.card:hover, a.card:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); outline: none; }
+  a.card:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  a.card .open { font-weight: 600; color: var(--orange); }
+  @media (prefers-reduced-motion: reduce) { a.card { transition: none; } a.card:hover { transform: none; } }
+  .projline { font-size: 0.8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .projline .orig { opacity: 0.6; margin-right: 0.35em; }
+  .projline .up { color: var(--up); font-weight: 600; }
+  .projline .down { color: var(--down); font-weight: 600; }
 
   .row { display: grid; grid-template-columns: 2rem 2.1rem minmax(0, 1fr) auto; align-items: center; gap: 0.55rem; padding: 0.45rem 0.8rem; }
   .row + .row { border-top: 1px solid rgba(46, 23, 12, 0.18); }
@@ -102,7 +114,7 @@
   .who .name a:hover, .who .name a:focus-visible { text-decoration: underline wavy var(--orange); text-underline-offset: 3px; }
   .who .meta { font-size: 0.8rem; color: var(--ink-soft); }
   .score { text-align: right; font: 700 1.6rem/1 var(--num); font-variant-numeric: tabular-nums; }
-  .score .proj { display: block; font: 500 0.75rem/1.3 var(--body); color: var(--ink-soft); }
+  .score.zero { color: var(--ink-soft); opacity: 0.6; }
   .row.placeholder .who .name { font-weight: 500; font-style: italic; color: var(--ink-soft); }
   .row.placeholder .seed { border-style: dashed; background: transparent; }
   .row.placeholder .logo { visibility: hidden; }
@@ -110,7 +122,7 @@
   .lane.toilet .row.won .name::after { color: var(--avocado); }
   .row.lost { opacity: 0.5; }
   .row.leading .score { color: var(--orange); }
-  .card .stakes.pending { color: var(--orange); font-weight: 600; padding-bottom: 0; }
+  .card .pending { padding: 0.35rem 0.8rem 0.65rem; font-size: 0.85rem; color: var(--orange); font-weight: 600; }
   .note-text { padding: 0 0.8rem 0.7rem; font-size: 0.85rem; color: var(--ink-soft); }
 
   /* Final order + rules */
@@ -140,13 +152,13 @@
   <header>
     <img class="badge" src="league-logo.jpg" alt="League logo" width="132" height="132">
     <h1 id="league">Monday Night Microdose</h1>
-    <p class="sub" id="subtitle">The other bracket: seeds 8 to 14</p>
+    <p class="sub" id="subtitle">The "other" bracket: playing for 8th to 14th</p>
     <p class="stakes" id="stakes"></p>
     <div class="stripes" aria-hidden="true"></div>
     <div class="status" id="status" aria-live="polite"></div>
   </header>
   <main id="main"></main>
-  <footer id="footer">Scores come from Yahoo Fantasy and refresh about every 15 minutes.</footer>
+  <footer id="footer">Scores come from Yahoo Fantasy and refresh about every 5 minutes on game days. Tap a game to see both lineups.</footer>
 </div>
 
 <script>
@@ -164,7 +176,7 @@
       else if (k === "text") n.textContent = v;
       else n.setAttribute(k, v);
     }
-    for (const kid of kids.flat()) if (kid != null) n.append(kid);
+    for (const kid of kids.flat(Infinity)) if (kid != null) n.append(kid);
     return n;
   }
 
@@ -182,6 +194,22 @@
   }
 
   const STATE_TEXT = { final: "Final", live: "Live", upcoming: "Not started" };
+  const DEMO = params.has("demo") ? "&demo" : "";
+  // Bracket seed 1-7. Data files from before bseed existed only have the league seed (8-14).
+  const bseed = (slot) => slot.bseed ?? (slot.seed != null ? slot.seed - 7 : "?");
+
+  // "Proj 110.05 113.61": the original projection, faded, then the current one,
+  // green if it went up and red if it went down. Just one number if they match.
+  function projLine(orig, cur) {
+    if (orig == null && cur == null) return null;
+    const now = cur ?? orig;
+    const moved = orig != null && cur != null && Number(cur).toFixed(2) !== Number(orig).toFixed(2);
+    const dir = moved ? (cur > orig ? "up" : "down") : "";
+    return el("div", { class: "projline", title: moved ? "Original projection, then current" : "Projected points" },
+      "Proj ",
+      moved ? el("span", { class: "orig", text: fmt(orig) }) : null,
+      el("span", { class: dir, text: fmt(now) }));
+  }
 
   // Team name, as a link to its Yahoo page when the data has one (and only to Yahoo).
   function nameNode(t) {
@@ -192,7 +220,7 @@
     return document.createTextNode(t.name);
   }
 
-  function teamRow(data, slot, game, lane) {
+  function teamRow(data, slot, game, lane, linked) {
     if (!slot.team) {
       return el("div", { class: "row placeholder" },
         el("span", { class: "seed", "aria-hidden": "true", text: "?" }),
@@ -206,32 +234,42 @@
     if (game && game.loser === slot.team) classes.push("lost");
     if (game && game.leader === slot.team) classes.push("leading");
 
-    const meta = [t.manager, t.record].filter(Boolean).join(", ");
+    // Under the name: this week's projection (orig, then current) for games; the manager if shown.
+    const meta = game ? projLine(slot.orig_proj, slot.proj) : null;
+    const manager = t.manager ? el("div", { class: "meta", text: t.manager }) : null;
     const logo = t.logo
       ? el("img", { class: "logo", src: t.logo, alt: "", loading: "lazy", referrerpolicy: "no-referrer" })
       : el("span", { class: "logo", "aria-hidden": "true", text: initials(t.name) });
     logo.addEventListener?.("error", () => logo.replaceWith(el("span", { class: "logo", "aria-hidden": "true", text: initials(t.name) })));
 
-    const showScore = game && game.status !== "upcoming";
-    const score = el("div", { class: "score" },
-      showScore ? fmt(slot.pts) : null,
-      showScore && game.status === "live" && slot.proj != null ? el("span", { class: "proj", text: `proj ${fmt(slot.proj)}` }) : null);
+    // Every game shows a score; before a team has played it's 0.00.
+    const pts = slot.pts ?? 0;
+    const score = game ? el("div", { class: `score${pts === 0 ? " zero" : ""}`, text: fmt(pts) }) : el("div", { class: "score" });
 
     return el("div", { class: classes.join(" ") },
-      el("span", { class: "seed", "aria-label": `Seed ${slot.seed}`, text: slot.seed }),
+      el("span", { class: "seed", "aria-label": `Seed ${bseed(slot)}`, text: bseed(slot) }),
       logo,
       el("div", { class: "who" },
-        el("div", { class: "name" }, nameNode(t)),
-        meta ? el("div", { class: "meta", text: meta }) : null),
+        // A linked card can't hold another link, so team links only appear on unlinked rows.
+        el("div", { class: "name" }, linked ? document.createTextNode(t.name) : nameNode(t)),
+        manager, meta),
       score);
   }
 
   function gameCard(data, g, lane) {
-    return el("article", { class: "card" },
-      el("div", { class: "head" }, el("span", { text: g.title })),
-      g.slots.map(s => teamRow(data, s, g, lane)),
-      g.unresolved ? el("div", { class: "stakes pending", text: "Week's over, but Yahoo hasn't sent scores for this game yet. It'll be decided once they show up." }) : null,
-      el("div", { class: "stakes", text: g.stakes }));
+    // A game links to its matchup page once at least one team is known.
+    const linked = g.slots.some(s => s.team);
+    const head = el("div", { class: "head" },
+      el("span", { class: "title", text: g.title }),
+      el("span", { class: "places", text: g.places }));
+    const body = [
+      head,
+      g.slots.map(s => teamRow(data, s, g, lane, linked)),
+      g.unresolved ? el("div", { class: "pending", text: "Week's over, but Yahoo hasn't sent scores for this game yet. It'll be decided once they show up." }) : null,
+    ];
+    if (!linked) return el("article", { class: "card" }, body);
+    return el("a", { class: "card", href: `matchup.html?g=${encodeURIComponent(g.id)}${DEMO}`,
+                     "aria-label": `${g.title}, Week ${g.week}: open the matchup` }, body);
   }
 
   function noteCard(data, n, lane) {
@@ -283,15 +321,16 @@
     }));
 
     const rules = el("ol", { class: "rules" },
-      el("li", { text: "Week 15: the 8 seed has a bye. 9 plays 14, 10 plays 13, 11 plays 12. Winners climb, losers drop into the Toilet Bowl." }),
-      el("li", { text: "Week 16: the 8 seed plays the lowest-seeded winner and the other two winners play each other. In the Toilet Bowl, the two best-seeded losers play while the worst-seeded loser waits in the final." }),
-      el("li", { text: "Week 17: placement games for 8th and 10th. The Toilet Bowl semifinal winner is safe in 12th. The Toilet Bowl final decides 13th and 14th." }),
-      el("li", { text: "Ties go to the higher seed, same as the championship bracket. Points are each team's Yahoo weekly total." }));
+      el("li", { text: "Seeds 1 to 7 are the regular-season finish of the teams that missed the playoffs (1 seed = 8th in the league)." }),
+      el("li", { text: "Week 15: the 1 seed has a bye. 2 plays 7, 3 plays 6, 4 plays 5. Winners play for 8th to 11th; losers drop into the Toilet Bowl to play for 12th to 14th." }),
+      el("li", { text: "Week 16: the 1 seed plays the lowest-seeded winner, and the other two winners play each other. In the Toilet Bowl, the two best-seeded losers play, and the worst-seeded loser gets a bye straight to the 13th place game." }),
+      el("li", { text: "Week 17: the 8th place game (semifinal winners) and 10th place game (semifinal losers). The Toilet Bowl semifinal winner is safe in 12th. The 13th place game is the Toilet Bowl final: its loser finishes 14th." }),
+      el("li", { text: "Ties go to the higher seed, same as the championship bracket. Points are each team's Yahoo weekly total from its starters." }));
 
     document.getElementById("main").replaceChildren(
       weeks,
       el("section", { class: "lower" },
-        el("div", {}, el("h2", { text: "Final order" }), order),
+        el("div", {}, el("h2", { text: "Final league places" }), order),
         el("div", {}, el("h2", { text: "How it works" }), rules)));
   }
 
