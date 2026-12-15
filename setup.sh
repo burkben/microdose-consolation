@@ -28,7 +28,11 @@ OWNER="$(gh api user --jq .login)"
 REPO="$OWNER/$REPO_NAME"
 
 env_value() {
-  grep -E "^$1=" "$ENV_FILE" | tail -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//"
+  # Trim whitespace and surrounding quotes, the way python-dotenv reads .env.
+  grep -E "^$1=" "$ENV_FILE" | tail -1 | cut -d= -f2- \
+    | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' \
+          -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//" \
+          -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'
 }
 
 upload_secrets() {

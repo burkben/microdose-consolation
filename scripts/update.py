@@ -47,17 +47,21 @@ class Yahoo:
     access token once per run; nothing is written back anywhere."""
 
     def __init__(self) -> None:
-        missing = [k for k in ("YAHOO_CLIENT_ID", "YAHOO_CLIENT_SECRET", "YAHOO_REFRESH_TOKEN") if not os.environ.get(k)]
+        env = {k: (os.environ.get(k) or "").strip() for k in
+               ("YAHOO_CLIENT_ID", "YAHOO_CLIENT_SECRET", "YAHOO_REFRESH_TOKEN", "YAHOO_REDIRECT_URI")}
+        missing = [k for k, v in env.items() if not v and k != "YAHOO_REDIRECT_URI"]
         if missing:
             raise YahooError(f"missing environment variables: {', '.join(missing)}")
+        self._env = env
         self._access = self._refresh()
 
     def _refresh(self) -> str:
-        raw = f"{os.environ['YAHOO_CLIENT_ID']}:{os.environ['YAHOO_CLIENT_SECRET']}".encode()
+        env = self._env
+        raw = f"{env['YAHOO_CLIENT_ID']}:{env['YAHOO_CLIENT_SECRET']}".encode()
         body = urllib.parse.urlencode({
             "grant_type": "refresh_token",
-            "redirect_uri": os.environ.get("YAHOO_REDIRECT_URI") or "oob",
-            "refresh_token": os.environ["YAHOO_REFRESH_TOKEN"],
+            "redirect_uri": env["YAHOO_REDIRECT_URI"] or "oob",
+            "refresh_token": env["YAHOO_REFRESH_TOKEN"],
         }).encode()
         req = urllib.request.Request(TOKEN_URL, data=body, method="POST", headers={
             "Authorization": "Basic " + base64.b64encode(raw).decode(),
@@ -314,6 +318,10 @@ def main() -> int:
         data = build(client, config, today)
     except YahooError as err:
         print(f"error: {err}", file=sys.stderr)
+        if os.environ.get("GITHUB_ACTIONS"):
+            # Shows up as an annotation on the run, readable without opening the log.
+            message = str(err).replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+            print(f"::error title=Yahoo update failed::{message}")
         return 1
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
