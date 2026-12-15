@@ -256,6 +256,7 @@ def parse_team(node: Any) -> dict[str, Any] | None:
         "name": team.get("name"),
         "manager": manager,
         "logo": logo,
+        "url": team.get("url"),
         "pts": to_float(team_points.get("total")),
         "pts_coverage": team_points.get("coverage_type"),
         "pts_week": str(team_points.get("week")) if team_points.get("week") is not None else None,
@@ -369,6 +370,27 @@ def load_previous(source: str | None) -> dict[str, Any] | None:
         return json.loads(Path(source).read_text())
     except (OSError, ValueError, urllib.error.URLError) as err:
         print(f"note: no previous data.json to freeze from ({err}); reading every week from Yahoo", file=sys.stderr)
+        return None
+
+
+def setting_allows(setting: Any, seed: int) -> bool:
+    """True/False, or a list of seeds the setting applies to."""
+    if isinstance(setting, list):
+        return seed in setting
+    return setting is True
+
+
+YAHOO_TEAM_URL = "https://football.fantasysports.yahoo.com/f1/"
+
+
+def team_url(api_url: str | None, league_key: str, team_key: str) -> str | None:
+    """Yahoo's page for a team. Uses the API's url if it's a Yahoo one, else builds it."""
+    if isinstance(api_url, str) and api_url.startswith(YAHOO_TEAM_URL):
+        return api_url
+    try:
+        league_num = league_key.split(".l.")[1]
+        return f"{YAHOO_TEAM_URL}{league_num}/{team_key.rsplit('.', 1)[-1]}"
+    except IndexError:
         return None
 
 
@@ -494,8 +516,11 @@ def build(
             "seed": seed,
             "name": live.get("name") or cfg.get("name") or key,
             "manager": (live.get("manager") or cfg.get("manager")) if config.get("show_managers", True) else None,
-            # Team logos are often personal photos, so they're off unless bracket.json turns them on.
-            "logo": live.get("logo") if config.get("show_logos", False) else None,
+            # Logos can be personal photos. bracket.json: show_logos is true, false, or a list of seeds.
+            "logo": live.get("logo") if setting_allows(config.get("show_logos", False), seed) else None,
+            # Links go to Yahoo's team page, which only league members can open, and they carry the
+            # league id, so they're off unless link_teams is true.
+            "url": team_url(live.get("url"), league_key, key) if config.get("link_teams", False) else None,
             "record": (
                 f"{rec['wins']}-{rec['losses']}" + (f"-{rec['ties']}" if str(rec.get("ties") or "0") != "0" else "")
                 if rec.get("wins") is not None else None

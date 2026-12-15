@@ -35,7 +35,11 @@ uploads the Yahoo client ID, client secret and refresh token from `~/Football/.e
 - **Seeds, names, the stakes line, week dates:** edit `bracket.json` and push. The page updates on the next run.
 - **Showing manager names:** set `"show_managers": true` in `bracket.json`.
 - **Sample data:** add `?demo` to the site URL.
-- **Team logos:** off by default, since they're often personal photos. Set `"show_logos": true` to show them.
+- **Team logos:** shown next to team names, with initials as the fallback. They're often personal photos, so
+  `"show_logos"` in `bracket.json` can be `false`, or a list of seeds such as `[8, 9, 10]` to show only those.
+- **Linking team names to Yahoo:** set `"link_teams": true`. The link opens the team's Yahoo page, which only
+  signed-in league members can see, and it puts the league ID in the public `data.json`, so it's off by default.
+- **League logo:** `site/league-logo.jpg` is the badge in the header and the tab icon. Replace the file to change it.
 
 ## What's public
 
@@ -45,7 +49,7 @@ The site is on GitHub Pages and has no login. To keep it low-profile:
   It can't be hidden from anyone who has the link, and crawlers can ignore the tag. A `robots.txt` wouldn't help:
   Pages serves this site from a sub-path, where crawlers don't read it, and blocking a page can stop them from seeing `noindex`.
 - `data.json` carries team names, seeds, records and scores. It has no Yahoo league or team IDs, no manager names
-  (unless `show_managers` is true) and no logos (unless `show_logos` is true).
+  (unless `show_managers` is true). Team logos are shown unless `show_logos` is false.
 - Log lines and warnings have league and team IDs replaced before they're printed.
 - Yahoo credentials are Actions secrets and never appear in the repo or the site.
 - The repo is public, so `bracket.json` (league ID, team IDs, team names) is visible there.

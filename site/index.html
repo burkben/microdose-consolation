@@ -6,6 +6,7 @@
 <title>Consolation bracket · Monday Night Microdose</title>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
+<link rel="icon" href="league-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -16,8 +17,9 @@
     --ink: #2E170C;
     --ink-soft: #6A4528;
     --orange: #C8501C;
-    --avocado: #66752A;
-    --avocado-soft: #E3E3A2;
+    --avocado: #5C7233;
+    --avocado-soft: #DDE4B4;
+    --charcoal: #2D3027;
     --orange-soft: #F6C08A;
     --display: "Shrikhand", "Cooper Black", Georgia, serif;
     --body: "Barlow", system-ui, sans-serif;
@@ -27,6 +29,14 @@
   html { background: var(--gold); color: var(--ink); }
   body { margin: 0; font: 400 1rem/1.45 var(--body); }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+  /* League logo, stuck on like a 70s sticker */
+  header { position: relative; }
+  .badge {
+    position: absolute; top: 0.2rem; right: 0; width: 132px; height: 132px; object-fit: cover;
+    border-radius: 50%; border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+    background: var(--paper); transform: rotate(-6deg);
+  }
 
   /* Masthead: the one loud thing on the page */
   header h1 {
@@ -43,8 +53,14 @@
   header .stakes { margin: 0; max-width: 62ch; color: var(--ink-soft); }
   .status {
     display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: baseline;
-    margin-top: 1.25rem; padding-top: 1rem; border-top: 3px solid var(--ink);
+    margin-top: 0.95rem;
     font-weight: 500;
+  }
+  /* 1970s racing stripes, rounded at the end */
+  .stripes {
+    height: 26px; margin-top: 1.5rem; border-radius: 0 999px 999px 0;
+    background: linear-gradient(to bottom,
+      var(--paper) 0 6px, var(--orange) 6px 13px, var(--avocado) 13px 20px, var(--charcoal) 20px 26px);
   }
   .status .now { font: 700 1.35rem/1 var(--num); }
   .status .checked { color: var(--ink-soft); font-size: 0.95rem; }
@@ -58,7 +74,7 @@
   .week > h2 .label { font: 700 1.9rem/1 var(--num); }
   .week > h2 .dates { font: 500 0.95rem/1 var(--body); color: var(--ink-soft); margin-left: 0.4rem; }
   .week > h2 .state { font: 700 0.95rem/1 var(--num); padding: 0.3rem 0.55rem; border: 2px solid var(--ink); border-radius: 999px; white-space: nowrap; }
-  .week > h2 .state.live { background: var(--ink); color: var(--paper); }
+  .week > h2 .state.live { background: var(--charcoal); color: var(--paper); border-color: var(--charcoal); }
   .week > h2 .state.final { background: var(--paper); }
   .week.is-future { opacity: 0.88; }
 
@@ -82,6 +98,8 @@
   .logo { width: 2.1rem; height: 2.1rem; border-radius: 6px; object-fit: cover; background: var(--orange-soft); display: grid; place-items: center; font: 700 0.85rem/1 var(--num); color: var(--ink); }
   .who { min-width: 0; }
   .who .name { font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+  .who .name a { color: inherit; text-decoration: none; }
+  .who .name a:hover, .who .name a:focus-visible { text-decoration: underline wavy var(--orange); text-underline-offset: 3px; }
   .who .meta { font-size: 0.8rem; color: var(--ink-soft); }
   .score { text-align: right; font: 700 1.6rem/1 var(--num); font-variant-numeric: tabular-nums; }
   .score .proj { display: block; font: 500 0.75rem/1.3 var(--body); color: var(--ink-soft); }
@@ -96,7 +114,7 @@
   .note-text { padding: 0 0.8rem 0.7rem; font-size: 0.85rem; color: var(--ink-soft); }
 
   /* Final order + rules */
-  .lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 3px solid var(--ink); }
+  .lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 3px solid var(--charcoal); }
   .lower h2 { font: 400 1.7rem/1.1 var(--display); margin: 0 0 1rem; }
   ol.order { list-style: none; margin: 0; padding: 0; }
   ol.order li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.6rem; align-items: baseline; padding: 0.45rem 0; border-bottom: 1px solid rgba(46, 23, 12, 0.25); }
@@ -113,15 +131,18 @@
     .weeks { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
     .lower { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
     header h1 { text-shadow: 2px 2px 0 var(--orange), 4px 4px 0 var(--avocado), 6px 6px 0 var(--ink); }
+    .badge { position: static; display: block; width: 84px; height: 84px; margin: 0 0 1rem; box-shadow: 4px 4px 0 var(--ink); }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <img class="badge" src="league-logo.jpg" alt="League logo" width="132" height="132">
     <h1 id="league">Monday Night Microdose</h1>
     <p class="sub" id="subtitle">The other bracket: seeds 8 to 14</p>
     <p class="stakes" id="stakes"></p>
+    <div class="stripes" aria-hidden="true"></div>
     <div class="status" id="status" aria-live="polite"></div>
   </header>
   <main id="main"></main>
@@ -162,6 +183,15 @@
 
   const STATE_TEXT = { final: "Final", live: "Live", upcoming: "Not started" };
 
+  // Team name, as a link to its Yahoo page when the data has one (and only to Yahoo).
+  function nameNode(t) {
+    if (typeof t.url === "string" && t.url.startsWith("https://football.fantasysports.yahoo.com/")) {
+      return el("a", { href: t.url, target: "_blank", rel: "noopener noreferrer",
+                       title: "Open on Yahoo (league members only)", text: t.name });
+    }
+    return document.createTextNode(t.name);
+  }
+
   function teamRow(data, slot, game, lane) {
     if (!slot.team) {
       return el("div", { class: "row placeholder" },
@@ -191,7 +221,7 @@
       el("span", { class: "seed", "aria-label": `Seed ${slot.seed}`, text: slot.seed }),
       logo,
       el("div", { class: "who" },
-        el("div", { class: "name", text: t.name }),
+        el("div", { class: "name" }, nameNode(t)),
         meta ? el("div", { class: "meta", text: meta }) : null),
       score);
   }

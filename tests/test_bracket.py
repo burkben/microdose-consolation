@@ -188,8 +188,8 @@ def test_end_to_end_from_yahoo_shapes():
     assert team["name"] == "Double Brown Still Down"
     assert team["manager"] is None  # bracket.json hides manager names
     assert team["record"] == "6-8"
-    assert team["logo"] is None  # logos are off unless bracket.json sets show_logos
-    assert shown["teams"][SEEDS[11]]["logo"] is None
+    assert team["logo"] == "https://example.test/2.png"  # bracket.json has show_logos on
+    assert team["url"] is None                           # and team links off
     r1c = card(data, 15, "r1c")
     assert r1c["slots"][0]["pts"] == 100.25
     assert seed_of(r1c["winner"]) == 11
@@ -367,16 +367,29 @@ def _published(current_week=16, scores=None, config_extra=None, previous=None):
     return update.rename_keys(data, ids)
 
 
-def test_published_file_has_no_yahoo_ids_or_logos():
-    text = json.dumps(_published())
+def test_published_file_has_no_yahoo_ids():
+    text = json.dumps(_published(config_extra={"show_logos": False}))
     assert "45533" not in text and ".l." not in text and ".t." not in text
-    assert "example.test" not in text          # logos are off by default
+    assert "example.test" not in text
     assert '"manager": null' in text           # managers hidden by default
 
 
-def test_logos_only_when_turned_on():
+def test_logo_setting_is_all_none_or_a_list_of_seeds():
+    off = _published(config_extra={"show_logos": False})
     on = _published(config_extra={"show_logos": True})
-    assert any(t["logo"] for t in on["teams"].values())
+    some = _published(config_extra={"show_logos": [9, 11]})
+    assert not any(t["logo"] for t in off["teams"].values())
+    assert all(t["logo"] for t in on["teams"].values())
+    assert {t["seed"] for t in some["teams"].values() if t["logo"]} == {9, 11}
+
+
+def test_team_links_are_off_by_default_and_only_point_at_yahoo():
+    assert not any(t["url"] for t in _published()["teams"].values())
+    linked = _published(config_extra={"link_teams": True})
+    urls = [t["url"] for t in linked["teams"].values()]
+    assert all(u.startswith("https://football.fantasysports.yahoo.com/f1/") for u in urls)
+    assert update.team_url("https://evil.example/x", LK, f"{LK}.t.5") == \
+        "https://football.fantasysports.yahoo.com/f1/45533/5"   # a non-Yahoo url is never used
 
 
 def test_warnings_do_not_leak_league_or_team_ids():
@@ -400,6 +413,11 @@ def test_freeze_works_from_the_published_file():
 def test_page_asks_search_engines_to_skip_it():
     html = (ROOT / "site" / "index.html").read_text()
     assert 'name="robots" content="noindex' in html
+
+
+def test_league_logo_ships_with_the_site():
+    assert (ROOT / "site" / "league-logo.jpg").stat().st_size > 1000
+    assert 'src="league-logo.jpg"' in (ROOT / "site" / "index.html").read_text()
 
 
 if __name__ == "__main__":
