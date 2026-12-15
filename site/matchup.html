@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchup · Monday Night Microdose</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="league-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Same palette as index.html */
+  :root {
+    --gold: #E9A53C;
+    --paper: #FBE2A7;
+    --ink: #2E170C;
+    --ink-soft: #6A4528;
+    --orange: #C8501C;
+    --avocado: #5C7233;
+    --charcoal: #2D3027;
+    --orange-soft: #F6C08A;
+    --up: #3D6B1F;
+    --down: #B3261E;
+    --line: rgba(46, 23, 12, 0.18);
+    --display: "Shrikhand", "Cooper Black", Georgia, serif;
+    --body: "Barlow", system-ui, sans-serif;
+    --num: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--gold); color: var(--ink); }
+  body { margin: 0; font: 400 1rem/1.45 var(--body); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+  .back { display: inline-block; font: 600 1rem/1 var(--num); color: var(--ink); text-decoration: none; padding: 0.4rem 0.75rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+  .back:hover, .back:focus-visible { background: var(--orange-soft); }
+  header { margin-top: 1.4rem; }
+  header .league { font: 600 1rem/1.2 var(--body); color: var(--ink-soft); margin: 0; }
+  header h1 { font: 400 clamp(2rem, 6vw, 3.4rem)/1 var(--display); margin: 0.3rem 0 0; color: var(--paper);
+              text-shadow: 2px 2px 0 var(--orange), 4px 4px 0 var(--avocado), 6px 6px 0 var(--ink); }
+  header .facts { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; margin-top: 0.9rem; font-weight: 500; }
+  .state { font: 700 0.95rem/1 var(--num); padding: 0.3rem 0.55rem; border: 2px solid var(--ink); border-radius: 999px; white-space: nowrap; }
+  .state.live { background: var(--charcoal); color: var(--paper); border-color: var(--charcoal); }
+  .state.final { background: var(--paper); }
+  .stripes { height: 18px; margin-top: 1.2rem; border-radius: 0 999px 999px 0;
+    background: linear-gradient(to bottom, var(--paper) 0 4px, var(--orange) 4px 9px, var(--avocado) 9px 14px, var(--charcoal) 14px 18px); }
+
+  .panel { background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); margin-top: 1.6rem; overflow: hidden; }
+
+  /* Scoreboard: team, score v score, team */
+  .board { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1.2rem 1.3rem; }
+  .team { display: flex; gap: 0.8rem; align-items: center; min-width: 0; }
+  .team.right { flex-direction: row-reverse; text-align: right; }
+  .team .logo { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid var(--ink); background: var(--orange-soft); display: grid; place-items: center; font: 700 1.3rem/1 var(--num); }
+  .team .name { font: 700 1.35rem/1.15 var(--num); overflow-wrap: anywhere; }
+  .team .name a { color: inherit; text-decoration: underline wavy var(--orange); text-underline-offset: 3px; }
+  .team .sub { font-size: 0.9rem; color: var(--ink-soft); }
+  .team.placeholder .name { font: italic 500 1.05rem/1.2 var(--body); color: var(--ink-soft); }
+  .team.placeholder .logo { border-style: dashed; background: transparent; }
+  .scores { display: grid; grid-template-columns: auto auto auto; gap: 0.25rem 1rem; align-items: baseline; text-align: center; }
+  .scores .big { font: 700 clamp(2rem, 5vw, 2.8rem)/1 var(--num); font-variant-numeric: tabular-nums; }
+  .scores .big.lead { color: var(--orange); }
+  .scores .big.zero { opacity: 0.55; }
+  .scores .vs { font: 400 1.1rem/1 var(--display); color: var(--ink-soft); }
+  .scores .label { font: 600 0.8rem/1 var(--num); color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+  .scores .projs { font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+  .result { font: 700 0.95rem/1 var(--num); }
+  .result.won { color: var(--avocado); }
+  .result.lost { color: var(--ink-soft); }
+  .places { font: 600 1rem/1 var(--num); color: var(--ink-soft); }
+
+  /* Projection numbers: original faded, current green/red if it moved */
+  .orig { opacity: 0.55; }
+  .projs .orig, .mproj .orig, .projline .orig { margin-right: 0.4em; }
+  .up { color: var(--up); font-weight: 600; }
+  .down { color: var(--down); font-weight: 600; }
+
+  /* Lineup table */
+  table.lineup { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .lineup th { font: 600 0.9rem/1 var(--num); color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; padding: 0.7rem 0.6rem; background: var(--orange-soft); border-bottom: 2px solid var(--ink); text-align: left; }
+  .lineup td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .lineup .num { text-align: right; width: 4.6rem; white-space: nowrap; }
+  .lineup .b .num, .lineup th.b.num { text-align: left; }
+  .lineup td.pos, .lineup th.pos { text-align: center; width: 4.4rem; background: rgba(233, 165, 60, 0.28); font: 700 0.95rem/1 var(--num); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .lineup .pts { font: 700 1.2rem/1 var(--num); }
+  .lineup .pts.zero { opacity: 0.5; }
+  .lineup .proj { display: flex; flex-direction: column; gap: 0.15rem; font: 500 0.95rem/1.1 var(--num); }
+  .lineup .proj .orig { font-size: 0.85rem; }
+  .lineup td.b { text-align: right; }
+  .lineup td.b .proj { align-items: flex-end; }
+  .lineup td.a .proj { align-items: flex-end; }
+  .player .pname { font-weight: 600; line-height: 1.2; }
+  .player .pmeta { font-size: 0.8rem; color: var(--ink-soft); }
+  .tag { display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.35rem; border-radius: 4px; font: 700 0.75rem/1.2 var(--num); background: var(--orange); color: var(--paper); vertical-align: 0.1em; }
+  .tag.out { background: var(--down); }
+  .empty .pname { font-style: italic; font-weight: 400; color: var(--ink-soft); }
+  .lineup tr.total td { font: 700 1.05rem/1 var(--num); background: rgba(233, 165, 60, 0.18); border-bottom: none; }
+  .lineup tr.total .pts { font-size: 1.35rem; }
+  .lineup tr.benchhead td { font: 400 1.2rem/1 var(--display); color: var(--avocado); background: var(--paper); padding: 1.4rem 0.6rem 0.5rem; border-top: 3px solid var(--charcoal); border-bottom: 2px solid var(--ink); }
+  .lineup tr.benched td:not(.pos) { opacity: 0.75; }
+  .mproj { display: none; }
+
+  .msg { padding: 1.2rem 1.3rem; color: var(--ink-soft); }
+  .note { margin-top: 1rem; font-size: 0.85rem; color: var(--ink-soft); }
+  .error { margin-top: 2rem; padding: 1rem 1.2rem; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); max-width: 60ch; }
+
+  /* Phones: drop the projection columns and tuck the projection under the points */
+  @media (max-width: 680px) {
+    .board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 1rem; }
+    .scores { grid-column: 1 / -1; grid-row: 2; }
+    .team, .team.right { flex-direction: column; text-align: center; }
+    .team .logo { width: 52px; height: 52px; }
+    .lineup .projcol { display: none; }
+    .player .pname { overflow-wrap: break-word; hyphens: auto; }
+    .tag { margin-left: 0.2rem; }
+    .mproj { display: flex; flex-direction: column; font: 500 0.75rem/1.15 var(--num); margin-top: 0.15rem; }
+    .mproj .orig { margin-right: 0; }
+    td.a .mproj { align-items: flex-end; }
+    .lineup td, .lineup th { padding-left: 0.35rem; padding-right: 0.35rem; }
+    .lineup .num { width: 3.4rem; }
+    .lineup td.pos, .lineup th.pos { width: 2.9rem; font-size: 0.8rem; }
+    .lineup .pts { font-size: 1.05rem; }
+    .scores { gap: 0.25rem 0.6rem; }
+    .places { flex-basis: 100%; }
+    .player .pmeta { display: none; }
+    .player .pname { font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" id="back" href="./">← Back to the bracket</a>
+  <main id="main"></main>
+</div>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const DEMO = params.has("demo");
+  const SOURCE = DEMO ? "demo.json" : "data.json";
+  const GAME = params.get("g");
+  const REFRESH_MS = 5 * 60 * 1000;
+  const BENCH = new Set(["BN", "IR"]);
+  const STATE_TEXT = { final: "Final", live: "Live", upcoming: "Not started" };
+
+  if (DEMO) document.getElementById("back").href = "./?demo";
+
+  // Small element builder; text only goes in through textContent.
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else n.setAttribute(k, v);
+    }
+    for (const kid of kids.flat(Infinity)) if (kid != null) n.append(kid);
+    return n;
+  }
+  const fmt = (p) => (p == null ? "–" : Number(p).toFixed(2));
+  const initials = (name) => (name || "?").replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  const ordinal = (n) => n + ({1: "st", 2: "nd", 3: "rd"}[(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
+
+  // Original projection (faded) then current (green up, red down). One number if unchanged.
+  function projParts(orig, cur) {
+    if (orig == null && cur == null) return [el("span", { text: "–" })];
+    const moved = orig != null && cur != null && Number(cur).toFixed(2) !== Number(orig).toFixed(2);
+    if (!moved) return [el("span", { text: fmt(cur ?? orig) })];
+    return [el("span", { class: "orig", title: "Original projection", text: fmt(orig) }),
+            el("span", { class: cur > orig ? "up" : "down", title: "Current projection", text: fmt(cur) })];
+  }
+
+  function findGame(data) {
+    for (const w of data.weeks) for (const lane of w.lanes) for (const c of lane.cards)
+      if (c.type === "game" && c.id === GAME) return { game: c, week: w, lane };
+    return null;
+  }
+
+  function logoNode(t) {
+    const fallback = () => el("span", { class: "logo", "aria-hidden": "true", text: initials(t.name) });
+    if (!t.logo) return fallback();
+    const img = el("img", { class: "logo", src: t.logo, alt: "", referrerpolicy: "no-referrer" });
+    img.addEventListener("error", () => img.replaceWith(fallback()));
+    return img;
+  }
+
+  function nameNode(t) {
+    if (typeof t.url === "string" && t.url.startsWith("https://football.fantasysports.yahoo.com/")) {
+      return el("a", { href: t.url, target: "_blank", rel: "noopener noreferrer", title: "Open on Yahoo (league members only)", text: t.name });
+    }
+    return document.createTextNode(t.name);
+  }
+
+  function teamBlock(data, slot, game, side) {
+    if (!slot.team) {
+      return el("div", { class: `team ${side} placeholder` },
+        el("span", { class: "logo", "aria-hidden": "true", text: "?" }),
+        el("div", {}, el("div", { class: "name", text: slot.placeholder })));
+    }
+    const t = data.teams[slot.team] || { name: slot.team };
+    let result = null;
+    if (game.winner === slot.team) result = el("div", { class: "result won", text: "Winner" });
+    else if (game.loser === slot.team) result = el("div", { class: "result lost", text: "Loser" });
+    else if (game.leader === slot.team) result = el("div", { class: "result", text: "Leading" });
+    const sub = [`${slot.bseed ?? slot.seed - 7} seed`, t.manager].filter(Boolean).join(" · ");
+    return el("div", { class: `team ${side}` },
+      logoNode(t),
+      el("div", {},
+        el("div", { class: "name" }, nameNode(t)),
+        el("div", { class: "sub", text: sub }),
+        result));
+  }
+
+  function scoreboard(data, game) {
+    const [a, b] = game.slots;
+    const big = (s) => {
+      const pts = s.team ? (s.pts ?? 0) : null;
+      const lead = s.team && (game.leader === s.team || game.winner === s.team);
+      return el("div", { class: `big${lead ? " lead" : ""}${pts === 0 ? " zero" : ""}`, text: pts == null ? "–" : fmt(pts) });
+    };
+    const proj = (s) => el("div", { class: "projs" }, s.team ? projParts(s.orig_proj, s.proj) : el("span", { text: "–" }));
+    return el("div", { class: "board" },
+      teamBlock(data, a, game, "left"),
+      el("div", { class: "scores" },
+        big(a), el("div", { class: "vs", text: "vs" }), big(b),
+        proj(a), el("div", { class: "label", text: "Proj" }), proj(b)),
+      teamBlock(data, b, game, "right"));
+  }
+
+  // One side of a lineup row. side "a" reads Player | Proj | Pts, side "b" reads Pts | Proj | Player.
+  function playerCells(p, side) {
+    if (!p) {
+      const blank = [el("td", { class: `${side} player empty` }, el("div", { class: "pname", text: "" })),
+                     el("td", { class: `${side} num projcol` }), el("td", { class: `${side} num` })];
+      return side === "a" ? blank : blank.reverse();
+    }
+    const out = ["O", "IR", "SUSP", "PUP-R", "PUP-P", "NA", "NFI-R"].includes(p.status);
+    const player = el("td", { class: `${side} player` },
+      el("div", { class: "pname" }, p.name || "Empty", p.status ? el("span", { class: `tag${out ? " out" : ""}`, title: "Injury status", text: p.status }) : null),
+      el("div", { class: "pmeta", text: [p.nfl, p.pos].filter(Boolean).join(" · ") }));
+    const projCell = el("td", { class: `${side} num projcol` }, el("div", { class: "proj" }, projParts(p.orig_proj, p.proj)));
+    const pts = p.pts ?? 0;
+    const ptsCell = el("td", { class: `${side} num` },
+      el("div", { class: `pts${pts === 0 ? " zero" : ""}`, text: fmt(pts) }),
+      el("div", { class: "mproj", title: "Projected" }, projParts(p.orig_proj, p.proj)));
+    return side === "a" ? [player, projCell, ptsCell] : [ptsCell, projCell, player];
+  }
+
+  function lineupRows(listA, listB, cls) {
+    const rows = [];
+    const n = Math.max(listA.length, listB.length);
+    for (let i = 0; i < n; i++) {
+      const pa = listA[i], pb = listB[i];
+      rows.push(el("tr", { class: cls },
+        playerCells(pa, "a"),
+        el("td", { class: "pos", text: (pa || pb).slot || "" }),
+        playerCells(pb, "b")));
+    }
+    return rows;
+  }
+
+  function lineupPanel(data, game) {
+    const rosters = (data.rosters || {})[String(game.week)] || {};
+    const [a, b] = game.slots;
+    const ra = a.team ? rosters[a.team] : null;
+    const rb = b.team ? rosters[b.team] : null;
+    if (!ra && !rb) {
+      const text = game.status === "upcoming" && (data.league.current_week || 0) < game.week
+        ? `Lineups show up here once Week ${game.week} starts.`
+        : "Yahoo hasn't sent lineups for this game yet. They'll show up on a later update.";
+      return el("section", { class: "panel" }, el("p", { class: "msg", text }));
+    }
+    const starters = (r) => (r || []).filter(p => !BENCH.has(p.slot));
+    const bench = (r) => (r || []).filter(p => p.slot === "BN").concat((r || []).filter(p => p.slot === "IR"));
+
+    const total = (s) => s.team ? [s.pts ?? 0, s.orig_proj, s.proj] : [null, null, null];
+    const [pa, oa, ca] = total(a), [pb, ob, cb] = total(b);
+    const totalRow = el("tr", { class: "total" },
+      el("td", { class: "a player", text: "" }),
+      el("td", { class: "a num projcol" }, el("div", { class: "proj" }, a.team ? projParts(oa, ca) : null)),
+      el("td", { class: "a num" }, el("div", { class: "pts", text: pa == null ? "–" : fmt(pa) })),
+      el("td", { class: "pos", text: "Total" }),
+      el("td", { class: "b num" }, el("div", { class: "pts", text: pb == null ? "–" : fmt(pb) })),
+      el("td", { class: "b num projcol" }, el("div", { class: "proj" }, b.team ? projParts(ob, cb) : null)),
+      el("td", { class: "b player", text: "" }));
+
+    // The bench always shows, in its own section under the starters' total.
+    const benchList = [bench(ra), bench(rb)];
+    const benchRows = benchList.some(l => l.length)
+      ? [el("tr", { class: "benchhead" }, el("td", { colspan: "7", text: "Bench" })), ...lineupRows(...benchList, "benched")]
+      : [];
+
+    const table = el("table", { class: "lineup" },
+      el("thead", {}, el("tr", {},
+        el("th", { scope: "col", text: "Player" }),
+        el("th", { scope: "col", class: "num projcol", text: "Proj" }),
+        el("th", { scope: "col", class: "num", text: "Pts" }),
+        el("th", { scope: "col", class: "pos", text: "Pos" }),
+        el("th", { scope: "col", class: "b num", text: "Pts" }),
+        el("th", { scope: "col", class: "b num projcol", text: "Proj" }),
+        el("th", { scope: "col", class: "b", style: "text-align:right", text: "Player" }))),
+      el("tbody", {}, lineupRows(starters(ra), starters(rb), "starter"), totalRow),
+      benchRows.length ? el("tbody", { class: "bench" }, benchRows) : null);
+    return el("section", { class: "panel" }, table);
+  }
+
+  function render(data) {
+    const L = data.league;
+    const found = findGame(data);
+    if (!found) {
+      document.getElementById("main").replaceChildren(el("div", { class: "error" },
+        el("strong", { text: "That game isn't in the bracket. " }), "Head back to the bracket and pick one."));
+      return;
+    }
+    const { game } = found;
+    document.title = `${game.title} · Week ${game.week} · ${L.name}`;
+    const dates = (L.week_dates || {})[String(game.week)];
+    const header = el("header", {},
+      el("p", { class: "league", text: `${L.name} · ${found.lane.title}` }),
+      el("h1", { text: game.title }),
+      el("div", { class: "facts" },
+        el("span", { text: `Week ${game.week}${dates ? ` · ${dates}` : ""}` }),
+        el("span", { class: `state ${game.status}`, text: STATE_TEXT[game.status] || game.status }),
+        el("span", { class: "places", text: game.places })),
+      el("div", { class: "stripes", "aria-hidden": "true" }));
+
+    document.getElementById("main").replaceChildren(...[
+      header,
+      el("section", { class: "panel" }, scoreboard(data, game)),
+      game.unresolved ? el("p", { class: "note", text: "The week is over but Yahoo hasn't sent final scores for this game yet." }) : null,
+      lineupPanel(data, game),
+      el("p", { class: "note", text: "Proj shows the original projection (faded) then the current one: green if it went up, red if it went down. Only starters count toward the score." }),
+    ].filter(Boolean));
+  }
+
+  async function load() {
+    try {
+      const res = await fetch(`${SOURCE}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      render(await res.json());
+    } catch (err) {
+      document.getElementById("main").replaceChildren(el("div", { class: "error" },
+        el("strong", { text: "Scores aren't available yet. " }), "Reload this page in a few minutes."));
+      console.error(err);
+    }
+  }
+
+  load();
+  setInterval(load, REFRESH_MS);
+})();
+</script>
+</body>
+</html>

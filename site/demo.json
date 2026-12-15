@@ -1,7 +1,7 @@
 {
   "league": {
     "name": "Monday Night Microdose",
-    "subtitle": "The other bracket: seeds 8 to 14",
+    "subtitle": "The other bracket: playing for 8th to 14th",
     "stakes": "Lose in Round 1 and you drop into the Toilet Bowl. Whoever loses the Toilet Bowl final finishes 14th and takes home the license plate holder.",
     "current_week": 16,
     "focus_week": 16,
@@ -18,6 +18,7 @@
       "name": "THE FORSAKEN AERIALISTS",
       "manager": null,
       "logo": null,
+      "url": null,
       "record": "6-8",
       "points_for": 1500.5
     },
@@ -26,6 +27,7 @@
       "name": "Achane Smokin’",
       "manager": null,
       "logo": null,
+      "url": null,
       "record": "6-8",
       "points_for": 1500.5
     },
@@ -34,6 +36,7 @@
       "name": "St. Brown Eye",
       "manager": null,
       "logo": null,
+      "url": null,
       "record": "6-8",
       "points_for": 1500.5
     },
@@ -42,6 +45,7 @@
       "name": "Double Brown Still Down",
       "manager": null,
       "logo": null,
+      "url": null,
       "record": "6-8",
       "points_for": 1500.5
     },
@@ -50,6 +54,7 @@
       "name": "Lookattheezfnguyz",
       "manager": null,
       "logo": null,
+      "url": null,
       "record": "4-10",
       "points_for": 1500.5
     },
@@ -58,6 +63,7 @@
       "name": "Jed York's Trailer Park",
       "manager": null,
       "logo": null,
+      "url": null,
       "record": "4-10",
       "points_for": 1500.5
     },
@@ -66,6 +72,7 @@
       "name": "Allen Wrenches",
       "manager": null,
       "logo": null,
+      "url": null,
       "record": "3-11",
       "points_for": 1500.5
     }
@@ -88,92 +95,109 @@
               "slot": {
                 "team": "seed8",
                 "seed": 8,
+                "bseed": 1,
                 "placeholder": null,
                 "pts": 0.0,
-                "proj": null
+                "proj": 112.6,
+                "orig_proj": 108.5
               },
-              "text": "The 8 seed sits out Round 1 and waits in the semifinals."
+              "text": "The 1 seed sits out Round 1 and goes straight to the semifinals."
             },
             {
               "type": "game",
               "id": "r1a",
               "week": 15,
-              "title": "9 v 14",
+              "title": "2 v 7",
               "status": "final",
-              "stakes": "Winner moves up. Loser drops into the Toilet Bowl.",
+              "places": "Winner 8th–11th · loser 12th–14th",
               "slots": [
                 {
                   "team": "seed9",
                   "seed": 9,
+                  "bseed": 2,
                   "placeholder": null,
-                  "pts": 118.42,
-                  "proj": null
+                  "pts": 104.2,
+                  "proj": 96.4,
+                  "orig_proj": 104.0
                 },
                 {
                   "team": "seed14",
                   "seed": 14,
+                  "bseed": 7,
                   "placeholder": null,
-                  "pts": 91.1,
-                  "proj": null
+                  "pts": 118.6,
+                  "proj": 99.7,
+                  "orig_proj": 92.1
                 }
               ],
-              "winner": "seed9",
-              "loser": "seed14",
-              "leader": null
+              "winner": "seed14",
+              "loser": "seed9",
+              "leader": null,
+              "unresolved": false
             },
             {
               "type": "game",
               "id": "r1b",
               "week": 15,
-              "title": "10 v 13",
+              "title": "3 v 6",
               "status": "final",
-              "stakes": "Winner moves up. Loser drops into the Toilet Bowl.",
+              "places": "Winner 8th–11th · loser 12th–14th",
               "slots": [
                 {
                   "team": "seed10",
                   "seed": 10,
+                  "bseed": 3,
                   "placeholder": null,
-                  "pts": 84.06,
-                  "proj": null
+                  "pts": 98.1,
+                  "proj": 101.2,
+                  "orig_proj": 101.2
                 },
                 {
                   "team": "seed13",
                   "seed": 13,
+                  "bseed": 6,
                   "placeholder": null,
-                  "pts": 102.88,
-                  "proj": null
+                  "pts": 87.4,
+                  "proj": 88.0,
+                  "orig_proj": 95.3
                 }
               ],
-              "winner": "seed13",
-              "loser": "seed10",
-              "leader": null
+              "winner": "seed10",
+              "loser": "seed13",
+              "leader": null,
+              "unresolved": false
             },
             {
               "type": "game",
               "id": "r1c",
               "week": 15,
-              "title": "11 v 12",
+              "title": "4 v 5",
               "status": "final",
-              "stakes": "Winner moves up. Loser drops into the Toilet Bowl.",
+              "places": "Winner 8th–11th · loser 12th–14th",
               "slots": [
                 {
                   "team": "seed11",
                   "seed": 11,
+                  "bseed": 4,
                   "placeholder": null,
-                  "pts": 109.34,
-                  "proj": null
+                  "pts": 92.0,
+                  "proj": 104.8,
+                  "orig_proj": 99.4
                 },
                 {
                   "team": "seed12",
                   "seed": 12,
+                  "bseed": 5,
                   "placeholder": null,
-                  "pts": 97.5,
-                  "proj": null
+                  "pts": 101.3,
+                  "proj": 118.9,
+                  "orig_proj": 97.0
                 }
               ],
-              "winner": "seed11",
-              "loser": "seed12",
-              "leader": null
+              "winner": "seed12",
+              "loser": "seed11",
+              "leader": null,
+              "unresolved": false
             }
           ]
         }
@@ -193,26 +217,31 @@
               "week": 16,
               "title": "Semifinal A",
               "status": "live",
-              "stakes": "Winner plays for 8th. Loser plays for 10th.",
+              "places": "Winner 8th–9th · loser 10th–11th",
               "slots": [
                 {
                   "team": "seed8",
                   "seed": 8,
+                  "bseed": 1,
                   "placeholder": null,
-                  "pts": 61.4,
-                  "proj": 104.3
+                  "pts": 110.4,
+                  "proj": 112.6,
+                  "orig_proj": 108.5
                 },
                 {
-                  "team": "seed13",
-                  "seed": 13,
+                  "team": "seed14",
+                  "seed": 14,
+                  "bseed": 7,
                   "placeholder": null,
-                  "pts": 74.12,
-                  "proj": 104.3
+                  "pts": 95.0,
+                  "proj": 99.7,
+                  "orig_proj": 92.1
                 }
               ],
               "winner": null,
               "loser": null,
-              "leader": "seed13"
+              "leader": "seed8",
+              "unresolved": false
             },
             {
               "type": "game",
@@ -220,26 +249,31 @@
               "week": 16,
               "title": "Semifinal B",
               "status": "live",
-              "stakes": "Winner plays for 8th. Loser plays for 10th.",
+              "places": "Winner 8th–9th · loser 10th–11th",
               "slots": [
                 {
-                  "team": "seed9",
-                  "seed": 9,
+                  "team": "seed10",
+                  "seed": 10,
+                  "bseed": 3,
                   "placeholder": null,
-                  "pts": 55.08,
-                  "proj": 104.3
+                  "pts": 88.2,
+                  "proj": 101.2,
+                  "orig_proj": 101.2
                 },
                 {
-                  "team": "seed11",
-                  "seed": 11,
+                  "team": "seed12",
+                  "seed": 12,
+                  "bseed": 5,
                   "placeholder": null,
-                  "pts": 48.9,
-                  "proj": 104.3
+                  "pts": 121.7,
+                  "proj": 118.9,
+                  "orig_proj": 97.0
                 }
               ],
               "winner": null,
               "loser": null,
-              "leader": "seed9"
+              "leader": "seed12",
+              "unresolved": false
             }
           ]
         },
@@ -253,41 +287,48 @@
               "week": 16,
               "title": "Toilet Bowl semifinal",
               "status": "live",
-              "stakes": "Winner is safe in 12th. Loser goes to the Toilet Bowl final.",
+              "places": "Winner 12th · loser 13th–14th",
               "slots": [
                 {
-                  "team": "seed10",
-                  "seed": 10,
+                  "team": "seed9",
+                  "seed": 9,
+                  "bseed": 2,
                   "placeholder": null,
-                  "pts": 39.66,
-                  "proj": 104.3
+                  "pts": 77.3,
+                  "proj": 96.4,
+                  "orig_proj": 104.0
                 },
                 {
-                  "team": "seed12",
-                  "seed": 12,
+                  "team": "seed11",
+                  "seed": 11,
+                  "bseed": 4,
                   "placeholder": null,
-                  "pts": 52.3,
-                  "proj": 104.3
+                  "pts": 83.9,
+                  "proj": 104.8,
+                  "orig_proj": 99.4
                 }
               ],
               "winner": null,
               "loser": null,
-              "leader": "seed12"
+              "leader": "seed11",
+              "unresolved": false
             },
             {
               "type": "note",
               "id": "toilet_wait",
               "week": 16,
-              "title": "Waiting in the final",
+              "title": "Toilet Bowl bye",
               "status": "live",
               "slot": {
-                "team": "seed14",
-                "seed": 14,
+                "team": "seed13",
+                "seed": 13,
+                "bseed": 6,
                 "placeholder": null,
                 "pts": 0.0,
-                "proj": 104.3
+                "proj": 88.0,
+                "orig_proj": 95.3
               },
-              "text": "Sits out Week 16 and plays in the Toilet Bowl final."
+              "text": "Sits out Week 16 and plays in the 13th place game."
             }
           ]
         }
@@ -307,26 +348,31 @@
               "week": 17,
               "title": "8th place game",
               "status": "upcoming",
-              "stakes": "Winner finishes 8th, loser 9th.",
+              "places": "8th or 9th",
               "slots": [
                 {
                   "team": null,
                   "seed": null,
+                  "bseed": null,
                   "placeholder": "Winner of Semifinal A",
                   "pts": null,
-                  "proj": null
+                  "proj": null,
+                  "orig_proj": null
                 },
                 {
                   "team": null,
                   "seed": null,
+                  "bseed": null,
                   "placeholder": "Winner of Semifinal B",
                   "pts": null,
-                  "proj": null
+                  "proj": null,
+                  "orig_proj": null
                 }
               ],
               "winner": null,
               "loser": null,
-              "leader": null
+              "leader": null,
+              "unresolved": false
             },
             {
               "type": "game",
@@ -334,26 +380,31 @@
               "week": 17,
               "title": "10th place game",
               "status": "upcoming",
-              "stakes": "Winner finishes 10th, loser 11th.",
+              "places": "10th or 11th",
               "slots": [
                 {
                   "team": null,
                   "seed": null,
+                  "bseed": null,
                   "placeholder": "Loser of Semifinal A",
                   "pts": null,
-                  "proj": null
+                  "proj": null,
+                  "orig_proj": null
                 },
                 {
                   "team": null,
                   "seed": null,
+                  "bseed": null,
                   "placeholder": "Loser of Semifinal B",
                   "pts": null,
-                  "proj": null
+                  "proj": null,
+                  "orig_proj": null
                 }
               ],
               "winner": null,
               "loser": null,
-              "leader": null
+              "leader": null,
+              "unresolved": false
             }
           ]
         },
@@ -365,43 +416,50 @@
               "type": "game",
               "id": "toilet_final",
               "week": 17,
-              "title": "Toilet Bowl final",
+              "title": "13th place game",
               "status": "upcoming",
-              "stakes": "Winner finishes 13th. Loser finishes 14th.",
+              "places": "13th or 14th (Toilet Bowl final)",
               "slots": [
                 {
                   "team": null,
                   "seed": null,
+                  "bseed": null,
                   "placeholder": "Loser of the Toilet Bowl semifinal",
                   "pts": null,
-                  "proj": null
+                  "proj": null,
+                  "orig_proj": null
                 },
                 {
-                  "team": "seed14",
-                  "seed": 14,
+                  "team": "seed13",
+                  "seed": 13,
+                  "bseed": 6,
                   "placeholder": null,
                   "pts": null,
-                  "proj": null
+                  "proj": null,
+                  "orig_proj": null
                 }
               ],
               "winner": null,
               "loser": null,
-              "leader": null
+              "leader": null,
+              "unresolved": false
             },
             {
               "type": "note",
               "id": "safe12",
               "week": 17,
-              "title": "Safe",
+              "title": "12th place",
               "status": "upcoming",
               "slot": {
                 "team": null,
                 "seed": null,
+                "bseed": null,
                 "placeholder": "Winner of the Toilet Bowl semifinal",
                 "pts": null,
-                "proj": null
+                "proj": null,
+                "orig_proj": null
               },
-              "text": "Finishes 12th. Nothing left to play for."
+              "text": "Won the Toilet Bowl semifinal. Safe in 12th, nothing left to play for."
             }
           ]
         }
@@ -438,5 +496,2219 @@
       "team": null
     }
   ],
-  "updated_at": "2026-12-15T17:27:36+00:00"
+  "warnings": [],
+  "points": {
+    "15": {
+      "seed8": {
+        "pts": 0.0,
+        "proj": 112.6,
+        "orig_proj": 108.5
+      },
+      "seed9": {
+        "pts": 104.2,
+        "proj": 96.4,
+        "orig_proj": 104.0
+      },
+      "seed10": {
+        "pts": 98.1,
+        "proj": 101.2,
+        "orig_proj": 101.2
+      },
+      "seed11": {
+        "pts": 92.0,
+        "proj": 104.8,
+        "orig_proj": 99.4
+      },
+      "seed12": {
+        "pts": 101.3,
+        "proj": 118.9,
+        "orig_proj": 97.0
+      },
+      "seed13": {
+        "pts": 87.4,
+        "proj": 88.0,
+        "orig_proj": 95.3
+      },
+      "seed14": {
+        "pts": 118.6,
+        "proj": 99.7,
+        "orig_proj": 92.1
+      }
+    },
+    "16": {
+      "seed8": {
+        "pts": 110.4,
+        "proj": 112.6,
+        "orig_proj": 108.5
+      },
+      "seed9": {
+        "pts": 77.3,
+        "proj": 96.4,
+        "orig_proj": 104.0
+      },
+      "seed10": {
+        "pts": 88.2,
+        "proj": 101.2,
+        "orig_proj": 101.2
+      },
+      "seed11": {
+        "pts": 83.9,
+        "proj": 104.8,
+        "orig_proj": 99.4
+      },
+      "seed12": {
+        "pts": 121.7,
+        "proj": 118.9,
+        "orig_proj": 97.0
+      },
+      "seed13": {
+        "pts": 0.0,
+        "proj": 88.0,
+        "orig_proj": 95.3
+      },
+      "seed14": {
+        "pts": 95.0,
+        "proj": 99.7,
+        "orig_proj": 92.1
+      }
+    }
+  },
+  "rosters": {
+    "15": {
+      "seed8": [
+        {
+          "name": "Kip Sandoval",
+          "pos": "QB",
+          "nfl": "Sea",
+          "slot": "QB",
+          "status": null,
+          "pts": 0.0,
+          "proj": 9.75,
+          "orig_proj": 12.18
+        },
+        {
+          "name": "Lou Pruitt",
+          "pos": "WR",
+          "nfl": "Atl",
+          "slot": "WR",
+          "status": null,
+          "pts": 0.0,
+          "proj": 6.87,
+          "orig_proj": 9.29
+        },
+        {
+          "name": "Moe Okafor",
+          "pos": "WR",
+          "nfl": "Chi",
+          "slot": "WR",
+          "status": null,
+          "pts": 0.0,
+          "proj": 16.87,
+          "orig_proj": 6.44
+        },
+        {
+          "name": "Ned Lindqvist",
+          "pos": "RB",
+          "nfl": "LAR",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 0.0,
+          "proj": 13.99,
+          "orig_proj": 16.34
+        },
+        {
+          "name": "Otis Hargrove",
+          "pos": "RB",
+          "nfl": "Cle",
+          "slot": "RB",
+          "status": null,
+          "pts": 0.0,
+          "proj": 11.07,
+          "orig_proj": 13.49
+        },
+        {
+          "name": "Ace Delacroix",
+          "pos": "TE",
+          "nfl": "Hou",
+          "slot": "TE",
+          "status": null,
+          "pts": 0.0,
+          "proj": 8.19,
+          "orig_proj": 10.59
+        },
+        {
+          "name": "Bo Abernathy",
+          "pos": "WR",
+          "nfl": "SF",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 0.0,
+          "proj": 18.18,
+          "orig_proj": 7.74
+        },
+        {
+          "name": "Cal Mbeki",
+          "pos": "K",
+          "nfl": "KC",
+          "slot": "K",
+          "status": null,
+          "pts": 0.0,
+          "proj": 15.3,
+          "orig_proj": 17.64
+        },
+        {
+          "name": "Team 10 Defense",
+          "pos": "DEF",
+          "nfl": "Car",
+          "slot": "DEF",
+          "status": null,
+          "pts": 0.0,
+          "proj": 12.38,
+          "orig_proj": 14.79
+        },
+        {
+          "name": "Eli Whitlock",
+          "pos": "WR",
+          "nfl": "Ten",
+          "slot": "BN",
+          "status": null,
+          "pts": 10.54,
+          "proj": 4.67,
+          "orig_proj": 4.67
+        },
+        {
+          "name": "Fitz Nakamura",
+          "pos": "RB",
+          "nfl": "Jax",
+          "slot": "BN",
+          "status": null,
+          "pts": 10.5,
+          "proj": 8.39,
+          "orig_proj": 8.39
+        },
+        {
+          "name": "Gus Brannigan",
+          "pos": "WR",
+          "nfl": "Buf",
+          "slot": "BN",
+          "status": "O",
+          "pts": 10.75,
+          "proj": 8.61,
+          "orig_proj": 8.61
+        },
+        {
+          "name": "Hank Fairweather",
+          "pos": "QB",
+          "nfl": "Det",
+          "slot": "BN",
+          "status": null,
+          "pts": 11.0,
+          "proj": 8.83,
+          "orig_proj": 8.83
+        },
+        {
+          "name": "Ike Quinto",
+          "pos": "TE",
+          "nfl": "Min",
+          "slot": "BN",
+          "status": null,
+          "pts": 11.25,
+          "proj": 9.04,
+          "orig_proj": 9.04
+        },
+        {
+          "name": "Jax Ruckel",
+          "pos": "RB",
+          "nfl": "Phi",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 9.26,
+          "orig_proj": 9.26
+        }
+      ],
+      "seed9": [
+        {
+          "name": "Fitz Sandoval",
+          "pos": "QB",
+          "nfl": "Jax",
+          "slot": "QB",
+          "status": null,
+          "pts": 12.97,
+          "proj": 7.52,
+          "orig_proj": 11.67
+        },
+        {
+          "name": "Gus Pruitt",
+          "pos": "WR",
+          "nfl": "Buf",
+          "slot": "WR",
+          "status": null,
+          "pts": 10.36,
+          "proj": 13.75,
+          "orig_proj": 8.93
+        },
+        {
+          "name": "Hank Okafor",
+          "pos": "WR",
+          "nfl": "Det",
+          "slot": "WR",
+          "status": null,
+          "pts": 7.79,
+          "proj": 9.12,
+          "orig_proj": 6.22
+        },
+        {
+          "name": "Ike Lindqvist",
+          "pos": "RB",
+          "nfl": "Min",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 16.72,
+          "proj": 15.35,
+          "orig_proj": 15.62
+        },
+        {
+          "name": "Jax Hargrove",
+          "pos": "RB",
+          "nfl": "Phi",
+          "slot": "RB",
+          "status": null,
+          "pts": 14.15,
+          "proj": 10.72,
+          "orig_proj": 12.91
+        },
+        {
+          "name": "Kip Delacroix",
+          "pos": "TE",
+          "nfl": "Sea",
+          "slot": "TE",
+          "status": null,
+          "pts": 11.54,
+          "proj": 6.06,
+          "orig_proj": 10.17
+        },
+        {
+          "name": "Lou Abernathy",
+          "pos": "WR",
+          "nfl": "Atl",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 8.97,
+          "proj": 12.32,
+          "orig_proj": 7.46
+        },
+        {
+          "name": "Moe Mbeki",
+          "pos": "K",
+          "nfl": "Chi",
+          "slot": "K",
+          "status": null,
+          "pts": 6.39,
+          "proj": 7.66,
+          "orig_proj": 16.86
+        },
+        {
+          "name": "Team 5 Defense",
+          "pos": "DEF",
+          "nfl": "LAR",
+          "slot": "DEF",
+          "status": null,
+          "pts": 15.31,
+          "proj": 13.9,
+          "orig_proj": 14.16
+        },
+        {
+          "name": "Otis Whitlock",
+          "pos": "WR",
+          "nfl": "Cle",
+          "slot": "BN",
+          "status": null,
+          "pts": 9.15,
+          "proj": 6.52,
+          "orig_proj": 6.52
+        },
+        {
+          "name": "Ace Nakamura",
+          "pos": "RB",
+          "nfl": "Hou",
+          "slot": "BN",
+          "status": null,
+          "pts": 7.84,
+          "proj": 9.94,
+          "orig_proj": 9.94
+        },
+        {
+          "name": "Bo Brannigan",
+          "pos": "WR",
+          "nfl": "SF",
+          "slot": "BN",
+          "status": "O",
+          "pts": 8.09,
+          "proj": 10.16,
+          "orig_proj": 10.16
+        },
+        {
+          "name": "Cal Fairweather",
+          "pos": "QB",
+          "nfl": "KC",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.34,
+          "proj": 10.37,
+          "orig_proj": 10.37
+        },
+        {
+          "name": "Dex Quinto",
+          "pos": "TE",
+          "nfl": "Car",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.58,
+          "proj": 3.59,
+          "orig_proj": 3.59
+        },
+        {
+          "name": "Eli Ruckel",
+          "pos": "RB",
+          "nfl": "Ten",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 3.81,
+          "orig_proj": 3.81
+        }
+      ],
+      "seed10": [
+        {
+          "name": "Lou Lindqvist",
+          "pos": "QB",
+          "nfl": "Atl",
+          "slot": "QB",
+          "status": null,
+          "pts": 10.99,
+          "proj": 6.43,
+          "orig_proj": 6.43
+        },
+        {
+          "name": "Moe Hargrove",
+          "pos": "WR",
+          "nfl": "Chi",
+          "slot": "WR",
+          "status": null,
+          "pts": 8.67,
+          "proj": 14.99,
+          "orig_proj": 14.99
+        },
+        {
+          "name": "Ned Delacroix",
+          "pos": "WR",
+          "nfl": "LAR",
+          "slot": "WR",
+          "status": null,
+          "pts": 6.32,
+          "proj": 12.53,
+          "orig_proj": 12.53
+        },
+        {
+          "name": "Otis Abernathy",
+          "pos": "RB",
+          "nfl": "Cle",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 14.4,
+          "proj": 10.03,
+          "orig_proj": 10.03
+        },
+        {
+          "name": "Ace Mbeki",
+          "pos": "RB",
+          "nfl": "Hou",
+          "slot": "RB",
+          "status": null,
+          "pts": 12.05,
+          "proj": 7.56,
+          "orig_proj": 7.56
+        },
+        {
+          "name": "Bo Castellano",
+          "pos": "TE",
+          "nfl": "SF",
+          "slot": "TE",
+          "status": null,
+          "pts": 9.73,
+          "proj": 16.12,
+          "orig_proj": 16.12
+        },
+        {
+          "name": "Cal Whitlock",
+          "pos": "WR",
+          "nfl": "KC",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 7.38,
+          "proj": 13.65,
+          "orig_proj": 13.65
+        },
+        {
+          "name": "Dex Nakamura",
+          "pos": "K",
+          "nfl": "Car",
+          "slot": "K",
+          "status": null,
+          "pts": 15.46,
+          "proj": 11.19,
+          "orig_proj": 11.19
+        },
+        {
+          "name": "Team 11 Defense",
+          "pos": "DEF",
+          "nfl": "Ten",
+          "slot": "DEF",
+          "status": null,
+          "pts": 13.1,
+          "proj": 8.7,
+          "orig_proj": 8.7
+        },
+        {
+          "name": "Fitz Fairweather",
+          "pos": "WR",
+          "nfl": "Jax",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.73,
+          "proj": 8.29,
+          "orig_proj": 8.29
+        },
+        {
+          "name": "Gus Quinto",
+          "pos": "RB",
+          "nfl": "Buf",
+          "slot": "BN",
+          "status": null,
+          "pts": 10.84,
+          "proj": 8.84,
+          "orig_proj": 8.84
+        },
+        {
+          "name": "Hank Ruckel",
+          "pos": "WR",
+          "nfl": "Det",
+          "slot": "BN",
+          "status": "O",
+          "pts": 11.09,
+          "proj": 9.06,
+          "orig_proj": 9.06
+        },
+        {
+          "name": "Ike Sandoval",
+          "pos": "QB",
+          "nfl": "Min",
+          "slot": "BN",
+          "status": null,
+          "pts": 11.34,
+          "proj": 9.28,
+          "orig_proj": 9.28
+        },
+        {
+          "name": "Jax Pruitt",
+          "pos": "TE",
+          "nfl": "Phi",
+          "slot": "BN",
+          "status": null,
+          "pts": 11.58,
+          "proj": 9.49,
+          "orig_proj": 9.49
+        },
+        {
+          "name": "Kip Okafor",
+          "pos": "RB",
+          "nfl": "Sea",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 9.71,
+          "orig_proj": 9.71
+        }
+      ],
+      "seed11": [
+        {
+          "name": "Cal Abernathy",
+          "pos": "QB",
+          "nfl": "KC",
+          "slot": "QB",
+          "status": null,
+          "pts": 13.71,
+          "proj": 17.05,
+          "orig_proj": 13.76
+        },
+        {
+          "name": "Dex Mbeki",
+          "pos": "WR",
+          "nfl": "Car",
+          "slot": "WR",
+          "status": null,
+          "pts": 11.43,
+          "proj": 14.39,
+          "orig_proj": 9.35
+        },
+        {
+          "name": "Eli Castellano",
+          "pos": "WR",
+          "nfl": "Ten",
+          "slot": "WR",
+          "status": null,
+          "pts": 9.13,
+          "proj": 11.69,
+          "orig_proj": 15.28
+        },
+        {
+          "name": "Fitz Whitlock",
+          "pos": "RB",
+          "nfl": "Jax",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 6.85,
+          "proj": 9.03,
+          "orig_proj": 10.85
+        },
+        {
+          "name": "Gus Nakamura",
+          "pos": "RB",
+          "nfl": "Buf",
+          "slot": "RB",
+          "status": null,
+          "pts": 14.75,
+          "proj": 6.33,
+          "orig_proj": 6.44
+        },
+        {
+          "name": "Hank Brannigan",
+          "pos": "TE",
+          "nfl": "Det",
+          "slot": "TE",
+          "status": null,
+          "pts": 12.47,
+          "proj": 15.6,
+          "orig_proj": 12.37
+        },
+        {
+          "name": "Ike Fairweather",
+          "pos": "WR",
+          "nfl": "Min",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 10.17,
+          "proj": 12.91,
+          "orig_proj": 7.97
+        },
+        {
+          "name": "Jax Quinto",
+          "pos": "K",
+          "nfl": "Phi",
+          "slot": "K",
+          "status": null,
+          "pts": 7.89,
+          "proj": 10.25,
+          "orig_proj": 13.89
+        },
+        {
+          "name": "Team 2 Defense",
+          "pos": "DEF",
+          "nfl": "Sea",
+          "slot": "DEF",
+          "status": null,
+          "pts": 5.6,
+          "proj": 7.55,
+          "orig_proj": 9.49
+        },
+        {
+          "name": "Lou Sandoval",
+          "pos": "WR",
+          "nfl": "Atl",
+          "slot": "BN",
+          "status": null,
+          "pts": 6.53,
+          "proj": 9.65,
+          "orig_proj": 9.65
+        },
+        {
+          "name": "Moe Pruitt",
+          "pos": "RB",
+          "nfl": "Chi",
+          "slot": "BN",
+          "status": null,
+          "pts": 6.83,
+          "proj": 8.58,
+          "orig_proj": 8.58
+        },
+        {
+          "name": "Ned Okafor",
+          "pos": "WR",
+          "nfl": "LAR",
+          "slot": "BN",
+          "status": "O",
+          "pts": 7.08,
+          "proj": 8.79,
+          "orig_proj": 8.79
+        },
+        {
+          "name": "Otis Lindqvist",
+          "pos": "QB",
+          "nfl": "Cle",
+          "slot": "BN",
+          "status": null,
+          "pts": 7.33,
+          "proj": 9.01,
+          "orig_proj": 9.01
+        },
+        {
+          "name": "Ace Hargrove",
+          "pos": "TE",
+          "nfl": "Hou",
+          "slot": "BN",
+          "status": null,
+          "pts": 7.58,
+          "proj": 9.23,
+          "orig_proj": 9.23
+        },
+        {
+          "name": "Bo Delacroix",
+          "pos": "RB",
+          "nfl": "SF",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 9.44,
+          "orig_proj": 9.44
+        }
+      ],
+      "seed12": [
+        {
+          "name": "Dex Whitlock",
+          "pos": "QB",
+          "nfl": "Car",
+          "slot": "QB",
+          "status": null,
+          "pts": 6.54,
+          "proj": 19.54,
+          "orig_proj": 6.13
+        },
+        {
+          "name": "Eli Nakamura",
+          "pos": "WR",
+          "nfl": "Ten",
+          "slot": "WR",
+          "status": null,
+          "pts": 14.95,
+          "proj": 16.39,
+          "orig_proj": 12.7
+        },
+        {
+          "name": "Fitz Brannigan",
+          "pos": "WR",
+          "nfl": "Jax",
+          "slot": "WR",
+          "status": null,
+          "pts": 12.5,
+          "proj": 13.28,
+          "orig_proj": 7.82
+        },
+        {
+          "name": "Gus Fairweather",
+          "pos": "RB",
+          "nfl": "Buf",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 10.09,
+          "proj": 10.13,
+          "orig_proj": 14.39
+        },
+        {
+          "name": "Hank Quinto",
+          "pos": "RB",
+          "nfl": "Det",
+          "slot": "RB",
+          "status": null,
+          "pts": 7.64,
+          "proj": 7.03,
+          "orig_proj": 9.51
+        },
+        {
+          "name": "Ike Ruckel",
+          "pos": "TE",
+          "nfl": "Min",
+          "slot": "TE",
+          "status": null,
+          "pts": 16.05,
+          "proj": 17.81,
+          "orig_proj": 16.08
+        },
+        {
+          "name": "Jax Sandoval",
+          "pos": "WR",
+          "nfl": "Phi",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 13.6,
+          "proj": 14.71,
+          "orig_proj": 11.2
+        },
+        {
+          "name": "Kip Pruitt",
+          "pos": "K",
+          "nfl": "Sea",
+          "slot": "K",
+          "status": null,
+          "pts": 11.19,
+          "proj": 11.56,
+          "orig_proj": 6.28
+        },
+        {
+          "name": "Team 3 Defense",
+          "pos": "DEF",
+          "nfl": "Atl",
+          "slot": "DEF",
+          "status": null,
+          "pts": 8.74,
+          "proj": 8.45,
+          "orig_proj": 12.89
+        },
+        {
+          "name": "Moe Lindqvist",
+          "pos": "WR",
+          "nfl": "Chi",
+          "slot": "BN",
+          "status": null,
+          "pts": 4.74,
+          "proj": 6.27,
+          "orig_proj": 6.27
+        },
+        {
+          "name": "Ned Hargrove",
+          "pos": "RB",
+          "nfl": "LAR",
+          "slot": "BN",
+          "status": null,
+          "pts": 7.17,
+          "proj": 9.04,
+          "orig_proj": 9.04
+        },
+        {
+          "name": "Otis Delacroix",
+          "pos": "WR",
+          "nfl": "Cle",
+          "slot": "BN",
+          "status": "O",
+          "pts": 7.42,
+          "proj": 9.26,
+          "orig_proj": 9.26
+        },
+        {
+          "name": "Ace Abernathy",
+          "pos": "QB",
+          "nfl": "Hou",
+          "slot": "BN",
+          "status": null,
+          "pts": 7.66,
+          "proj": 9.48,
+          "orig_proj": 9.48
+        },
+        {
+          "name": "Bo Mbeki",
+          "pos": "TE",
+          "nfl": "SF",
+          "slot": "BN",
+          "status": null,
+          "pts": 7.91,
+          "proj": 9.7,
+          "orig_proj": 9.7
+        },
+        {
+          "name": "Cal Castellano",
+          "pos": "RB",
+          "nfl": "KC",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 9.91,
+          "orig_proj": 9.91
+        }
+      ],
+      "seed13": [
+        {
+          "name": "Ned Whitlock",
+          "pos": "QB",
+          "nfl": "LAR",
+          "slot": "QB",
+          "status": null,
+          "pts": 5.53,
+          "proj": 11.35,
+          "orig_proj": 13.18
+        },
+        {
+          "name": "Otis Nakamura",
+          "pos": "WR",
+          "nfl": "Cle",
+          "slot": "WR",
+          "status": null,
+          "pts": 12.97,
+          "proj": 6.92,
+          "orig_proj": 8.95
+        },
+        {
+          "name": "Ace Brannigan",
+          "pos": "WR",
+          "nfl": "Hou",
+          "slot": "WR",
+          "status": null,
+          "pts": 10.83,
+          "proj": 12.87,
+          "orig_proj": 14.63
+        },
+        {
+          "name": "Bo Fairweather",
+          "pos": "RB",
+          "nfl": "SF",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 8.66,
+          "proj": 8.44,
+          "orig_proj": 10.4
+        },
+        {
+          "name": "Cal Quinto",
+          "pos": "RB",
+          "nfl": "KC",
+          "slot": "RB",
+          "status": null,
+          "pts": 6.51,
+          "proj": 14.39,
+          "orig_proj": 6.21
+        },
+        {
+          "name": "Dex Ruckel",
+          "pos": "TE",
+          "nfl": "Car",
+          "slot": "TE",
+          "status": null,
+          "pts": 13.95,
+          "proj": 9.96,
+          "orig_proj": 11.85
+        },
+        {
+          "name": "Eli Sandoval",
+          "pos": "WR",
+          "nfl": "Ten",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 11.81,
+          "proj": 5.53,
+          "orig_proj": 7.66
+        },
+        {
+          "name": "Fitz Pruitt",
+          "pos": "K",
+          "nfl": "Jax",
+          "slot": "K",
+          "status": null,
+          "pts": 9.64,
+          "proj": 11.48,
+          "orig_proj": 13.31
+        },
+        {
+          "name": "Team 13 Defense",
+          "pos": "DEF",
+          "nfl": "Buf",
+          "slot": "DEF",
+          "status": null,
+          "pts": 7.5,
+          "proj": 7.06,
+          "orig_proj": 9.11
+        },
+        {
+          "name": "Hank Lindqvist",
+          "pos": "WR",
+          "nfl": "Det",
+          "slot": "BN",
+          "status": null,
+          "pts": 5.14,
+          "proj": 8.55,
+          "orig_proj": 8.55
+        },
+        {
+          "name": "Ike Hargrove",
+          "pos": "RB",
+          "nfl": "Min",
+          "slot": "BN",
+          "status": null,
+          "pts": 11.54,
+          "proj": 9.76,
+          "orig_proj": 9.76
+        },
+        {
+          "name": "Jax Delacroix",
+          "pos": "WR",
+          "nfl": "Phi",
+          "slot": "BN",
+          "status": "O",
+          "pts": 11.78,
+          "proj": 9.97,
+          "orig_proj": 9.97
+        },
+        {
+          "name": "Kip Abernathy",
+          "pos": "QB",
+          "nfl": "Sea",
+          "slot": "BN",
+          "status": null,
+          "pts": 4.03,
+          "proj": 10.19,
+          "orig_proj": 10.19
+        },
+        {
+          "name": "Lou Mbeki",
+          "pos": "TE",
+          "nfl": "Atl",
+          "slot": "BN",
+          "status": null,
+          "pts": 4.28,
+          "proj": 10.41,
+          "orig_proj": 10.41
+        },
+        {
+          "name": "Moe Castellano",
+          "pos": "RB",
+          "nfl": "Chi",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 3.63,
+          "orig_proj": 3.63
+        }
+      ],
+      "seed14": [
+        {
+          "name": "Eli Fairweather",
+          "pos": "QB",
+          "nfl": "Ten",
+          "slot": "QB",
+          "status": null,
+          "pts": 11.78,
+          "proj": 14.03,
+          "orig_proj": 5.77
+        },
+        {
+          "name": "Fitz Quinto",
+          "pos": "WR",
+          "nfl": "Jax",
+          "slot": "WR",
+          "status": null,
+          "pts": 8.7,
+          "proj": 9.21,
+          "orig_proj": 12.08
+        },
+        {
+          "name": "Gus Ruckel",
+          "pos": "WR",
+          "nfl": "Buf",
+          "slot": "WR",
+          "status": null,
+          "pts": 19.3,
+          "proj": 15.69,
+          "orig_proj": 7.39
+        },
+        {
+          "name": "Hank Sandoval",
+          "pos": "RB",
+          "nfl": "Det",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 16.26,
+          "proj": 10.87,
+          "orig_proj": 13.71
+        },
+        {
+          "name": "Ike Pruitt",
+          "pos": "RB",
+          "nfl": "Min",
+          "slot": "RB",
+          "status": null,
+          "pts": 13.17,
+          "proj": 6.08,
+          "orig_proj": 9.01
+        },
+        {
+          "name": "Jax Okafor",
+          "pos": "TE",
+          "nfl": "Phi",
+          "slot": "TE",
+          "status": null,
+          "pts": 10.13,
+          "proj": 12.52,
+          "orig_proj": 15.33
+        },
+        {
+          "name": "Kip Lindqvist",
+          "pos": "WR",
+          "nfl": "Sea",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 7.05,
+          "proj": 7.73,
+          "orig_proj": 10.64
+        },
+        {
+          "name": "Lou Hargrove",
+          "pos": "K",
+          "nfl": "Atl",
+          "slot": "K",
+          "status": null,
+          "pts": 17.65,
+          "proj": 14.18,
+          "orig_proj": 5.91
+        },
+        {
+          "name": "Team 4 Defense",
+          "pos": "DEF",
+          "nfl": "Chi",
+          "slot": "DEF",
+          "status": null,
+          "pts": 14.56,
+          "proj": 9.39,
+          "orig_proj": 12.26
+        },
+        {
+          "name": "Ned Abernathy",
+          "pos": "WR",
+          "nfl": "LAR",
+          "slot": "BN",
+          "status": null,
+          "pts": 10.94,
+          "proj": 9.9,
+          "orig_proj": 9.9
+        },
+        {
+          "name": "Otis Mbeki",
+          "pos": "RB",
+          "nfl": "Cle",
+          "slot": "BN",
+          "status": null,
+          "pts": 7.5,
+          "proj": 9.49,
+          "orig_proj": 9.49
+        },
+        {
+          "name": "Ace Castellano",
+          "pos": "WR",
+          "nfl": "Hou",
+          "slot": "BN",
+          "status": "O",
+          "pts": 7.75,
+          "proj": 9.71,
+          "orig_proj": 9.71
+        },
+        {
+          "name": "Bo Whitlock",
+          "pos": "QB",
+          "nfl": "SF",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.0,
+          "proj": 9.93,
+          "orig_proj": 9.93
+        },
+        {
+          "name": "Cal Nakamura",
+          "pos": "TE",
+          "nfl": "KC",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.25,
+          "proj": 10.14,
+          "orig_proj": 10.14
+        },
+        {
+          "name": "Dex Brannigan",
+          "pos": "RB",
+          "nfl": "Car",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 10.36,
+          "orig_proj": 10.36
+        }
+      ]
+    },
+    "16": {
+      "seed8": [
+        {
+          "name": "Kip Sandoval",
+          "pos": "QB",
+          "nfl": "Sea",
+          "slot": "QB",
+          "status": null,
+          "pts": 7.18,
+          "proj": 7.11,
+          "orig_proj": 9.45
+        },
+        {
+          "name": "Lou Pruitt",
+          "pos": "WR",
+          "nfl": "Atl",
+          "slot": "WR",
+          "status": null,
+          "pts": 16.23,
+          "proj": 16.72,
+          "orig_proj": 6.68
+        },
+        {
+          "name": "Moe Okafor",
+          "pos": "WR",
+          "nfl": "Chi",
+          "slot": "WR",
+          "status": null,
+          "pts": 13.62,
+          "proj": 13.96,
+          "orig_proj": 16.21
+        },
+        {
+          "name": "Ned Lindqvist",
+          "pos": "RB",
+          "nfl": "LAR",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 10.98,
+          "proj": 11.15,
+          "orig_proj": 13.44
+        },
+        {
+          "name": "Otis Hargrove",
+          "pos": "RB",
+          "nfl": "Cle",
+          "slot": "RB",
+          "status": null,
+          "pts": 8.37,
+          "proj": 8.38,
+          "orig_proj": 10.7
+        },
+        {
+          "name": "Ace Delacroix",
+          "pos": "TE",
+          "nfl": "Hou",
+          "slot": "TE",
+          "status": null,
+          "pts": 17.45,
+          "proj": 17.99,
+          "orig_proj": 7.93
+        },
+        {
+          "name": "Bo Abernathy",
+          "pos": "WR",
+          "nfl": "SF",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 14.81,
+          "proj": 15.22,
+          "orig_proj": 17.46
+        },
+        {
+          "name": "Cal Mbeki",
+          "pos": "K",
+          "nfl": "KC",
+          "slot": "K",
+          "status": null,
+          "pts": 12.2,
+          "proj": 12.42,
+          "orig_proj": 14.69
+        },
+        {
+          "name": "Team 10 Defense",
+          "pos": "DEF",
+          "nfl": "Car",
+          "slot": "DEF",
+          "status": null,
+          "pts": 9.56,
+          "proj": 9.65,
+          "orig_proj": 11.94
+        },
+        {
+          "name": "Eli Whitlock",
+          "pos": "WR",
+          "nfl": "Ten",
+          "slot": "BN",
+          "status": null,
+          "pts": 6.68,
+          "proj": 4.67,
+          "orig_proj": 4.67
+        },
+        {
+          "name": "Fitz Nakamura",
+          "pos": "RB",
+          "nfl": "Jax",
+          "slot": "BN",
+          "status": null,
+          "pts": 11.04,
+          "proj": 8.39,
+          "orig_proj": 8.39
+        },
+        {
+          "name": "Gus Brannigan",
+          "pos": "WR",
+          "nfl": "Buf",
+          "slot": "BN",
+          "status": "O",
+          "pts": 11.29,
+          "proj": 8.61,
+          "orig_proj": 8.61
+        },
+        {
+          "name": "Hank Fairweather",
+          "pos": "QB",
+          "nfl": "Det",
+          "slot": "BN",
+          "status": null,
+          "pts": 11.54,
+          "proj": 8.83,
+          "orig_proj": 8.83
+        },
+        {
+          "name": "Ike Quinto",
+          "pos": "TE",
+          "nfl": "Min",
+          "slot": "BN",
+          "status": null,
+          "pts": 11.78,
+          "proj": 9.04,
+          "orig_proj": 9.04
+        },
+        {
+          "name": "Jax Ruckel",
+          "pos": "RB",
+          "nfl": "Phi",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 9.26,
+          "orig_proj": 9.26
+        }
+      ],
+      "seed9": [
+        {
+          "name": "Fitz Sandoval",
+          "pos": "QB",
+          "nfl": "Jax",
+          "slot": "QB",
+          "status": null,
+          "pts": 7.75,
+          "proj": 11.16,
+          "orig_proj": 9.05
+        },
+        {
+          "name": "Gus Pruitt",
+          "pos": "WR",
+          "nfl": "Buf",
+          "slot": "WR",
+          "status": null,
+          "pts": 5.89,
+          "proj": 6.42,
+          "orig_proj": 6.45
+        },
+        {
+          "name": "Hank Okafor",
+          "pos": "WR",
+          "nfl": "Det",
+          "slot": "WR",
+          "status": null,
+          "pts": 12.29,
+          "proj": 12.79,
+          "orig_proj": 15.48
+        },
+        {
+          "name": "Ike Lindqvist",
+          "pos": "RB",
+          "nfl": "Min",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 10.43,
+          "proj": 8.05,
+          "orig_proj": 12.88
+        },
+        {
+          "name": "Jax Hargrove",
+          "pos": "RB",
+          "nfl": "Phi",
+          "slot": "RB",
+          "status": null,
+          "pts": 8.59,
+          "proj": 14.42,
+          "orig_proj": 10.28
+        },
+        {
+          "name": "Kip Delacroix",
+          "pos": "TE",
+          "nfl": "Sea",
+          "slot": "TE",
+          "status": null,
+          "pts": 6.73,
+          "proj": 9.68,
+          "orig_proj": 7.64
+        },
+        {
+          "name": "Lou Abernathy",
+          "pos": "WR",
+          "nfl": "Atl",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 4.9,
+          "proj": 16.01,
+          "orig_proj": 16.7
+        },
+        {
+          "name": "Moe Mbeki",
+          "pos": "K",
+          "nfl": "Chi",
+          "slot": "K",
+          "status": null,
+          "pts": 11.27,
+          "proj": 11.31,
+          "orig_proj": 14.07
+        },
+        {
+          "name": "Team 5 Defense",
+          "pos": "DEF",
+          "nfl": "LAR",
+          "slot": "DEF",
+          "status": null,
+          "pts": 9.45,
+          "proj": 6.56,
+          "orig_proj": 11.45
+        },
+        {
+          "name": "Otis Whitlock",
+          "pos": "WR",
+          "nfl": "Cle",
+          "slot": "BN",
+          "status": null,
+          "pts": 5.3,
+          "proj": 6.52,
+          "orig_proj": 6.52
+        },
+        {
+          "name": "Ace Nakamura",
+          "pos": "RB",
+          "nfl": "Hou",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.38,
+          "proj": 9.94,
+          "orig_proj": 9.94
+        },
+        {
+          "name": "Bo Brannigan",
+          "pos": "WR",
+          "nfl": "SF",
+          "slot": "BN",
+          "status": "O",
+          "pts": 8.62,
+          "proj": 10.16,
+          "orig_proj": 10.16
+        },
+        {
+          "name": "Cal Fairweather",
+          "pos": "QB",
+          "nfl": "KC",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.87,
+          "proj": 10.37,
+          "orig_proj": 10.37
+        },
+        {
+          "name": "Dex Quinto",
+          "pos": "TE",
+          "nfl": "Car",
+          "slot": "BN",
+          "status": null,
+          "pts": 9.12,
+          "proj": 3.59,
+          "orig_proj": 3.59
+        },
+        {
+          "name": "Eli Ruckel",
+          "pos": "RB",
+          "nfl": "Ten",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 3.81,
+          "orig_proj": 3.81
+        }
+      ],
+      "seed10": [
+        {
+          "name": "Lou Lindqvist",
+          "pos": "QB",
+          "nfl": "Atl",
+          "slot": "QB",
+          "status": null,
+          "pts": 8.78,
+          "proj": 16.64,
+          "orig_proj": 16.64
+        },
+        {
+          "name": "Moe Hargrove",
+          "pos": "WR",
+          "nfl": "Chi",
+          "slot": "WR",
+          "status": null,
+          "pts": 6.51,
+          "proj": 13.96,
+          "orig_proj": 13.96
+        },
+        {
+          "name": "Ned Delacroix",
+          "pos": "WR",
+          "nfl": "LAR",
+          "slot": "WR",
+          "status": null,
+          "pts": 14.32,
+          "proj": 11.31,
+          "orig_proj": 11.31
+        },
+        {
+          "name": "Otis Abernathy",
+          "pos": "RB",
+          "nfl": "Cle",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 12.05,
+          "proj": 8.62,
+          "orig_proj": 8.62
+        },
+        {
+          "name": "Ace Mbeki",
+          "pos": "RB",
+          "nfl": "Hou",
+          "slot": "RB",
+          "status": null,
+          "pts": 9.81,
+          "proj": 5.97,
+          "orig_proj": 5.97
+        },
+        {
+          "name": "Bo Castellano",
+          "pos": "TE",
+          "nfl": "SF",
+          "slot": "TE",
+          "status": null,
+          "pts": 7.54,
+          "proj": 15.17,
+          "orig_proj": 15.17
+        },
+        {
+          "name": "Cal Whitlock",
+          "pos": "WR",
+          "nfl": "KC",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 5.3,
+          "proj": 12.52,
+          "orig_proj": 12.52
+        },
+        {
+          "name": "Dex Nakamura",
+          "pos": "K",
+          "nfl": "Car",
+          "slot": "K",
+          "status": null,
+          "pts": 13.07,
+          "proj": 9.83,
+          "orig_proj": 9.83
+        },
+        {
+          "name": "Team 11 Defense",
+          "pos": "DEF",
+          "nfl": "Ten",
+          "slot": "DEF",
+          "status": null,
+          "pts": 10.82,
+          "proj": 7.18,
+          "orig_proj": 7.18
+        },
+        {
+          "name": "Fitz Fairweather",
+          "pos": "WR",
+          "nfl": "Jax",
+          "slot": "BN",
+          "status": null,
+          "pts": 4.87,
+          "proj": 8.29,
+          "orig_proj": 8.29
+        },
+        {
+          "name": "Gus Quinto",
+          "pos": "RB",
+          "nfl": "Buf",
+          "slot": "BN",
+          "status": null,
+          "pts": 11.38,
+          "proj": 8.84,
+          "orig_proj": 8.84
+        },
+        {
+          "name": "Hank Ruckel",
+          "pos": "WR",
+          "nfl": "Det",
+          "slot": "BN",
+          "status": "O",
+          "pts": 11.62,
+          "proj": 9.06,
+          "orig_proj": 9.06
+        },
+        {
+          "name": "Ike Sandoval",
+          "pos": "QB",
+          "nfl": "Min",
+          "slot": "BN",
+          "status": null,
+          "pts": 11.87,
+          "proj": 9.28,
+          "orig_proj": 9.28
+        },
+        {
+          "name": "Jax Pruitt",
+          "pos": "TE",
+          "nfl": "Phi",
+          "slot": "BN",
+          "status": null,
+          "pts": 4.12,
+          "proj": 9.49,
+          "orig_proj": 9.49
+        },
+        {
+          "name": "Kip Okafor",
+          "pos": "RB",
+          "nfl": "Sea",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 9.71,
+          "orig_proj": 9.71
+        }
+      ],
+      "seed11": [
+        {
+          "name": "Cal Abernathy",
+          "pos": "QB",
+          "nfl": "KC",
+          "slot": "QB",
+          "status": null,
+          "pts": 10.39,
+          "proj": 14.31,
+          "orig_proj": 7.59
+        },
+        {
+          "name": "Dex Mbeki",
+          "pos": "WR",
+          "nfl": "Car",
+          "slot": "WR",
+          "status": null,
+          "pts": 8.4,
+          "proj": 11.71,
+          "orig_proj": 14.32
+        },
+        {
+          "name": "Eli Castellano",
+          "pos": "WR",
+          "nfl": "Ten",
+          "slot": "WR",
+          "status": null,
+          "pts": 6.38,
+          "proj": 9.15,
+          "orig_proj": 9.32
+        },
+        {
+          "name": "Fitz Whitlock",
+          "pos": "RB",
+          "nfl": "Jax",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 13.32,
+          "proj": 6.56,
+          "orig_proj": 16.05
+        },
+        {
+          "name": "Gus Nakamura",
+          "pos": "RB",
+          "nfl": "Buf",
+          "slot": "RB",
+          "status": null,
+          "pts": 11.3,
+          "proj": 15.48,
+          "orig_proj": 11.05
+        },
+        {
+          "name": "Hank Brannigan",
+          "pos": "TE",
+          "nfl": "Det",
+          "slot": "TE",
+          "status": null,
+          "pts": 9.31,
+          "proj": 12.88,
+          "orig_proj": 6.01
+        },
+        {
+          "name": "Ike Fairweather",
+          "pos": "WR",
+          "nfl": "Min",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 7.29,
+          "proj": 10.33,
+          "orig_proj": 12.78
+        },
+        {
+          "name": "Jax Quinto",
+          "pos": "K",
+          "nfl": "Phi",
+          "slot": "K",
+          "status": null,
+          "pts": 5.29,
+          "proj": 7.73,
+          "orig_proj": 7.74
+        },
+        {
+          "name": "Team 2 Defense",
+          "pos": "DEF",
+          "nfl": "Sea",
+          "slot": "DEF",
+          "status": null,
+          "pts": 12.22,
+          "proj": 16.65,
+          "orig_proj": 14.54
+        },
+        {
+          "name": "Lou Sandoval",
+          "pos": "WR",
+          "nfl": "Atl",
+          "slot": "BN",
+          "status": null,
+          "pts": 10.67,
+          "proj": 9.65,
+          "orig_proj": 9.65
+        },
+        {
+          "name": "Moe Pruitt",
+          "pos": "RB",
+          "nfl": "Chi",
+          "slot": "BN",
+          "status": null,
+          "pts": 7.34,
+          "proj": 8.58,
+          "orig_proj": 8.58
+        },
+        {
+          "name": "Ned Okafor",
+          "pos": "WR",
+          "nfl": "LAR",
+          "slot": "BN",
+          "status": "O",
+          "pts": 7.59,
+          "proj": 8.79,
+          "orig_proj": 8.79
+        },
+        {
+          "name": "Otis Lindqvist",
+          "pos": "QB",
+          "nfl": "Cle",
+          "slot": "BN",
+          "status": null,
+          "pts": 7.84,
+          "proj": 9.01,
+          "orig_proj": 9.01
+        },
+        {
+          "name": "Ace Hargrove",
+          "pos": "TE",
+          "nfl": "Hou",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.09,
+          "proj": 9.23,
+          "orig_proj": 9.23
+        },
+        {
+          "name": "Bo Delacroix",
+          "pos": "RB",
+          "nfl": "SF",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 9.44,
+          "orig_proj": 9.44
+        }
+      ],
+      "seed12": [
+        {
+          "name": "Dex Whitlock",
+          "pos": "QB",
+          "nfl": "Car",
+          "slot": "QB",
+          "status": null,
+          "pts": 19.86,
+          "proj": 16.31,
+          "orig_proj": 8.88
+        },
+        {
+          "name": "Eli Nakamura",
+          "pos": "WR",
+          "nfl": "Ten",
+          "slot": "WR",
+          "status": null,
+          "pts": 16.7,
+          "proj": 13.29,
+          "orig_proj": 14.84
+        },
+        {
+          "name": "Fitz Brannigan",
+          "pos": "WR",
+          "nfl": "Jax",
+          "slot": "WR",
+          "status": null,
+          "pts": 13.59,
+          "proj": 10.31,
+          "orig_proj": 10.41
+        },
+        {
+          "name": "Gus Fairweather",
+          "pos": "RB",
+          "nfl": "Buf",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 10.43,
+          "proj": 7.29,
+          "orig_proj": 5.95
+        },
+        {
+          "name": "Hank Quinto",
+          "pos": "RB",
+          "nfl": "Det",
+          "slot": "RB",
+          "status": null,
+          "pts": 7.32,
+          "proj": 17.68,
+          "orig_proj": 11.94
+        },
+        {
+          "name": "Ike Ruckel",
+          "pos": "TE",
+          "nfl": "Min",
+          "slot": "TE",
+          "status": null,
+          "pts": 18.17,
+          "proj": 14.66,
+          "orig_proj": 7.48
+        },
+        {
+          "name": "Jax Sandoval",
+          "pos": "WR",
+          "nfl": "Phi",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 15.01,
+          "proj": 11.67,
+          "orig_proj": 13.48
+        },
+        {
+          "name": "Kip Pruitt",
+          "pos": "K",
+          "nfl": "Sea",
+          "slot": "K",
+          "status": null,
+          "pts": 11.9,
+          "proj": 8.65,
+          "orig_proj": 9.01
+        },
+        {
+          "name": "Team 3 Defense",
+          "pos": "DEF",
+          "nfl": "Atl",
+          "slot": "DEF",
+          "status": null,
+          "pts": 8.72,
+          "proj": 19.04,
+          "orig_proj": 15.01
+        },
+        {
+          "name": "Moe Lindqvist",
+          "pos": "WR",
+          "nfl": "Chi",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.89,
+          "proj": 6.27,
+          "orig_proj": 6.27
+        },
+        {
+          "name": "Ned Hargrove",
+          "pos": "RB",
+          "nfl": "LAR",
+          "slot": "BN",
+          "status": null,
+          "pts": 7.68,
+          "proj": 9.04,
+          "orig_proj": 9.04
+        },
+        {
+          "name": "Otis Delacroix",
+          "pos": "WR",
+          "nfl": "Cle",
+          "slot": "BN",
+          "status": "O",
+          "pts": 7.93,
+          "proj": 9.26,
+          "orig_proj": 9.26
+        },
+        {
+          "name": "Ace Abernathy",
+          "pos": "QB",
+          "nfl": "Hou",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.18,
+          "proj": 9.48,
+          "orig_proj": 9.48
+        },
+        {
+          "name": "Bo Mbeki",
+          "pos": "TE",
+          "nfl": "SF",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.42,
+          "proj": 9.7,
+          "orig_proj": 9.7
+        },
+        {
+          "name": "Cal Castellano",
+          "pos": "RB",
+          "nfl": "KC",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 9.91,
+          "orig_proj": 9.91
+        }
+      ],
+      "seed13": [
+        {
+          "name": "Ned Whitlock",
+          "pos": "QB",
+          "nfl": "LAR",
+          "slot": "QB",
+          "status": null,
+          "pts": 0.0,
+          "proj": 13.3,
+          "orig_proj": 7.31
+        },
+        {
+          "name": "Otis Nakamura",
+          "pos": "WR",
+          "nfl": "Cle",
+          "slot": "WR",
+          "status": null,
+          "pts": 0.0,
+          "proj": 9.27,
+          "orig_proj": 13.72
+        },
+        {
+          "name": "Ace Brannigan",
+          "pos": "WR",
+          "nfl": "Hou",
+          "slot": "WR",
+          "status": null,
+          "pts": 0.0,
+          "proj": 5.28,
+          "orig_proj": 8.95
+        },
+        {
+          "name": "Bo Fairweather",
+          "pos": "RB",
+          "nfl": "SF",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 0.0,
+          "proj": 10.66,
+          "orig_proj": 15.36
+        },
+        {
+          "name": "Cal Quinto",
+          "pos": "RB",
+          "nfl": "KC",
+          "slot": "RB",
+          "status": null,
+          "pts": 0.0,
+          "proj": 6.63,
+          "orig_proj": 10.6
+        },
+        {
+          "name": "Dex Ruckel",
+          "pos": "TE",
+          "nfl": "Car",
+          "slot": "TE",
+          "status": null,
+          "pts": 0.0,
+          "proj": 12.04,
+          "orig_proj": 5.8
+        },
+        {
+          "name": "Eli Sandoval",
+          "pos": "WR",
+          "nfl": "Ten",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 0.0,
+          "proj": 8.01,
+          "orig_proj": 12.25
+        },
+        {
+          "name": "Fitz Pruitt",
+          "pos": "K",
+          "nfl": "Jax",
+          "slot": "K",
+          "status": null,
+          "pts": 0.0,
+          "proj": 13.42,
+          "orig_proj": 7.45
+        },
+        {
+          "name": "Team 13 Defense",
+          "pos": "DEF",
+          "nfl": "Buf",
+          "slot": "DEF",
+          "status": null,
+          "pts": 0.0,
+          "proj": 9.39,
+          "orig_proj": 13.86
+        },
+        {
+          "name": "Hank Lindqvist",
+          "pos": "WR",
+          "nfl": "Det",
+          "slot": "BN",
+          "status": null,
+          "pts": 9.28,
+          "proj": 8.55,
+          "orig_proj": 8.55
+        },
+        {
+          "name": "Ike Hargrove",
+          "pos": "RB",
+          "nfl": "Min",
+          "slot": "BN",
+          "status": null,
+          "pts": 4.05,
+          "proj": 9.76,
+          "orig_proj": 9.76
+        },
+        {
+          "name": "Jax Delacroix",
+          "pos": "WR",
+          "nfl": "Phi",
+          "slot": "BN",
+          "status": "O",
+          "pts": 4.3,
+          "proj": 9.97,
+          "orig_proj": 9.97
+        },
+        {
+          "name": "Kip Abernathy",
+          "pos": "QB",
+          "nfl": "Sea",
+          "slot": "BN",
+          "status": null,
+          "pts": 4.54,
+          "proj": 10.19,
+          "orig_proj": 10.19
+        },
+        {
+          "name": "Lou Mbeki",
+          "pos": "TE",
+          "nfl": "Atl",
+          "slot": "BN",
+          "status": null,
+          "pts": 4.79,
+          "proj": 10.41,
+          "orig_proj": 10.41
+        },
+        {
+          "name": "Moe Castellano",
+          "pos": "RB",
+          "nfl": "Chi",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 3.63,
+          "orig_proj": 3.63
+        }
+      ],
+      "seed14": [
+        {
+          "name": "Eli Fairweather",
+          "pos": "QB",
+          "nfl": "Ten",
+          "slot": "QB",
+          "status": null,
+          "pts": 7.16,
+          "proj": 6.44,
+          "orig_proj": 8.41
+        },
+        {
+          "name": "Fitz Quinto",
+          "pos": "WR",
+          "nfl": "Jax",
+          "slot": "WR",
+          "status": null,
+          "pts": 15.28,
+          "proj": 13.0,
+          "orig_proj": 14.14
+        },
+        {
+          "name": "Gus Ruckel",
+          "pos": "WR",
+          "nfl": "Buf",
+          "slot": "WR",
+          "status": null,
+          "pts": 12.94,
+          "proj": 8.13,
+          "orig_proj": 9.88
+        },
+        {
+          "name": "Hank Sandoval",
+          "pos": "RB",
+          "nfl": "Det",
+          "slot": "RB",
+          "status": "Q",
+          "pts": 10.57,
+          "proj": 14.69,
+          "orig_proj": 5.59
+        },
+        {
+          "name": "Ike Pruitt",
+          "pos": "RB",
+          "nfl": "Min",
+          "slot": "RB",
+          "status": null,
+          "pts": 8.23,
+          "proj": 9.82,
+          "orig_proj": 11.35
+        },
+        {
+          "name": "Jax Okafor",
+          "pos": "TE",
+          "nfl": "Phi",
+          "slot": "TE",
+          "status": null,
+          "pts": 5.86,
+          "proj": 16.37,
+          "orig_proj": 7.06
+        },
+        {
+          "name": "Kip Lindqvist",
+          "pos": "WR",
+          "nfl": "Sea",
+          "slot": "W/R/T",
+          "status": null,
+          "pts": 14.01,
+          "proj": 11.5,
+          "orig_proj": 12.83
+        },
+        {
+          "name": "Lou Hargrove",
+          "pos": "K",
+          "nfl": "Atl",
+          "slot": "K",
+          "status": null,
+          "pts": 11.64,
+          "proj": 6.59,
+          "orig_proj": 8.54
+        },
+        {
+          "name": "Team 4 Defense",
+          "pos": "DEF",
+          "nfl": "Chi",
+          "slot": "DEF",
+          "status": null,
+          "pts": 9.31,
+          "proj": 13.16,
+          "orig_proj": 14.3
+        },
+        {
+          "name": "Ned Abernathy",
+          "pos": "WR",
+          "nfl": "LAR",
+          "slot": "BN",
+          "status": null,
+          "pts": 7.08,
+          "proj": 9.9,
+          "orig_proj": 9.9
+        },
+        {
+          "name": "Otis Mbeki",
+          "pos": "RB",
+          "nfl": "Cle",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.02,
+          "proj": 9.49,
+          "orig_proj": 9.49
+        },
+        {
+          "name": "Ace Castellano",
+          "pos": "WR",
+          "nfl": "Hou",
+          "slot": "BN",
+          "status": "O",
+          "pts": 8.26,
+          "proj": 9.71,
+          "orig_proj": 9.71
+        },
+        {
+          "name": "Bo Whitlock",
+          "pos": "QB",
+          "nfl": "SF",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.51,
+          "proj": 9.93,
+          "orig_proj": 9.93
+        },
+        {
+          "name": "Cal Nakamura",
+          "pos": "TE",
+          "nfl": "KC",
+          "slot": "BN",
+          "status": null,
+          "pts": 8.76,
+          "proj": 10.14,
+          "orig_proj": 10.14
+        },
+        {
+          "name": "Dex Brannigan",
+          "pos": "RB",
+          "nfl": "Car",
+          "slot": "IR",
+          "status": "IR",
+          "pts": 0.0,
+          "proj": 10.36,
+          "orig_proj": 10.36
+        }
+      ]
+    }
+  },
+  "frozen_weeks": [
+    15
+  ],
+  "updated_at": "2026-12-15T23:27:02+00:00"
 }
