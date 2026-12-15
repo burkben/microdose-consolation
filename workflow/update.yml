@@ -2,7 +2,13 @@ name: Update bracket
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # GitHub may run these a few minutes late
+    # All times are UTC (Pacific is UTC-8 until the season ends). GitHub's minimum is every 5 minutes
+    # and it may run these late. Fast polling covers Thu 4pm PT through the end of Monday night
+    # (Thursday, Saturday and holiday games included); the rest of the week runs hourly.
+    - cron: "*/5 * * * 0,1,5,6"     # Fri, Sat, Sun, Mon UTC
+    - cron: "*/5 0-5 * * 2"         # Tue UTC early hours: Monday night game and its final scores
+    - cron: "17 6-23 * * 2"         # Tue rest of day: scores settle, the new week starts
+    - cron: "17 * * * 3,4"          # Wed, Thu UTC: just keeps the page fresh
   workflow_dispatch:
     inputs:
       refresh_all:

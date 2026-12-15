@@ -6,7 +6,8 @@ would sit out Weeks 15–17. This site runs a bracket for them using each team's
 - `site/index.html` is the page. It reads `site/data.json`.
 - `scripts/update.py` pulls scores from the Yahoo Fantasy API (read-only) and writes `data.json`.
 - `scripts/bracket.py` holds the bracket rules.
-- `workflow/update.yml` runs the update every 15 minutes and publishes to GitHub Pages. `setup.sh` copies it
+- `workflow/update.yml` runs the update every 5 minutes during game days (Thu evening to Mon night, Pacific)
+  and hourly otherwise, and publishes to GitHub Pages. `setup.sh` copies it
   into `.github/workflows/`, which is where GitHub reads it from.
 
 ## Format
@@ -87,7 +88,7 @@ python3 scripts/update.py --fixtures tests/recorded     # replay later with no n
 ## How Yahoo changes reach the page
 
 Yahoo game weeks run Tuesday to Monday. Each run only reads the week in play from Yahoo, so lineup changes and
-scores for that week show up on the next run (every 15 minutes, sometimes later because GitHub's scheduler
+scores for that week show up on the next run (every 5 minutes on game days, hourly midweek, sometimes later because GitHub's scheduler
 runs late). Future weeks are never requested.
 
 Finished weeks are frozen. Once a run publishes a week as final with every game decided on real scores, later
@@ -99,3 +100,12 @@ To re-read finished weeks anyway, run the workflow by hand from the Actions tab 
 **Re-read finished weeks from Yahoo**. Locally: `python3 scripts/update.py --refresh-all`.
 
 The site never writes to Yahoo. The Yahoo API has no way to create matchups for these teams.
+
+## How often it updates
+
+GitHub's scheduler can't run faster than every 5 minutes, so `*/3` isn't possible, and runs are sometimes
+delayed by several minutes when GitHub is busy. Each run makes only a handful of Yahoo calls (finished
+weeks are reused, not re-read), so 5-minute polling is far below any Yahoo limit. If you need a different
+rhythm, edit the `cron:` lines in `.github/workflows/update.yml` (they're in UTC) and keep
+`workflow/update.yml` identical. For something faster than 5 minutes you'd need an outside scheduler that
+triggers the workflow.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -413,6 +414,16 @@ def test_freeze_works_from_the_published_file():
 def test_page_asks_search_engines_to_skip_it():
     html = (ROOT / "site" / "index.html").read_text()
     assert 'name="robots" content="noindex' in html
+
+
+def test_workflow_copies_match_and_never_poll_faster_than_github_allows():
+    a = (ROOT / "workflow" / "update.yml").read_text()
+    assert a == (ROOT / ".github" / "workflows" / "update.yml").read_text()
+    crons = re.findall(r'cron:\s*"([^"]+)"', a)
+    assert len(crons) == 4
+    for expr in crons:
+        minute = expr.split()[0]
+        assert not minute.startswith("*/") or int(minute[2:]) >= 5, expr
 
 
 def test_league_logo_ships_with_the_site():
