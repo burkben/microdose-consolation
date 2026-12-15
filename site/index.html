@@ -91,6 +91,7 @@
   .lane.toilet .row.won .name::after { color: var(--avocado); }
   .row.lost { opacity: 0.5; }
   .row.leading .score { color: var(--orange); }
+  .card .stakes.pending { color: var(--orange); font-weight: 600; padding-bottom: 0; }
   .note-text { padding: 0 0.8rem 0.7rem; font-size: 0.85rem; color: var(--ink-soft); }
 
   /* Final order + rules */
@@ -198,6 +199,7 @@
     return el("article", { class: "card" },
       el("div", { class: "head" }, el("span", { text: g.title })),
       g.slots.map(s => teamRow(data, s, g, lane)),
+      g.unresolved ? el("div", { class: "stakes pending", text: "Week's over, but Yahoo hasn't sent scores for this game yet. It'll be decided once they show up." }) : null,
       el("div", { class: "stakes", text: g.stakes }));
   }
 

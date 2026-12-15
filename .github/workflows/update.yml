@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/15 * * * *"   # GitHub may run these a few minutes late
   workflow_dispatch:
+    inputs:
+      refresh_all:
+        description: "Re-read finished weeks from Yahoo instead of keeping the published results"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -35,6 +40,9 @@ jobs:
           YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
           YAHOO_REFRESH_TOKEN: ${{ secrets.YAHOO_REFRESH_TOKEN }}
           YAHOO_REDIRECT_URI: ${{ secrets.YAHOO_REDIRECT_URI }}
+          # Finished weeks are taken from what the site already shows, not re-read from Yahoo.
+          PREVIOUS_DATA_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data.json
+          REFRESH_ALL: ${{ inputs.refresh_all || false }}
         run: python3 scripts/update.py
 
       - uses: actions/configure-pages@v5
