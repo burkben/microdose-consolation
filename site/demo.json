@@ -1,0 +1,442 @@
+{
+  "league": {
+    "name": "Monday Night Microdose",
+    "subtitle": "The other bracket: seeds 8 to 14",
+    "stakes": "Lose in Round 1 and you drop into the Toilet Bowl. Whoever loses the Toilet Bowl final finishes 14th and takes home the license plate holder.",
+    "current_week": 16,
+    "focus_week": 16,
+    "finished": false,
+    "week_dates": {
+      "15": "Dec 15–21",
+      "16": "Dec 22–28",
+      "17": "Dec 29–Jan 4"
+    }
+  },
+  "teams": {
+    "470.l.45533.t.10": {
+      "seed": 8,
+      "name": "THE FORSAKEN AERIALISTS",
+      "manager": null,
+      "logo": null,
+      "record": "6-8",
+      "points_for": 1500.5
+    },
+    "470.l.45533.t.5": {
+      "seed": 9,
+      "name": "Achane Smokin’",
+      "manager": null,
+      "logo": null,
+      "record": "6-8",
+      "points_for": 1500.5
+    },
+    "470.l.45533.t.11": {
+      "seed": 10,
+      "name": "St. Brown Eye",
+      "manager": null,
+      "logo": null,
+      "record": "6-8",
+      "points_for": 1500.5
+    },
+    "470.l.45533.t.2": {
+      "seed": 11,
+      "name": "Double Brown Still Down",
+      "manager": null,
+      "logo": null,
+      "record": "6-8",
+      "points_for": 1500.5
+    },
+    "470.l.45533.t.3": {
+      "seed": 12,
+      "name": "Lookattheezfnguyz",
+      "manager": null,
+      "logo": null,
+      "record": "4-10",
+      "points_for": 1500.5
+    },
+    "470.l.45533.t.13": {
+      "seed": 13,
+      "name": "Jed York's Trailer Park",
+      "manager": null,
+      "logo": null,
+      "record": "4-10",
+      "points_for": 1500.5
+    },
+    "470.l.45533.t.4": {
+      "seed": 14,
+      "name": "Allen Wrenches",
+      "manager": null,
+      "logo": null,
+      "record": "3-11",
+      "points_for": 1500.5
+    }
+  },
+  "weeks": [
+    {
+      "week": 15,
+      "status": "final",
+      "lanes": [
+        {
+          "id": "round1",
+          "title": "Round 1",
+          "cards": [
+            {
+              "type": "note",
+              "id": "bye8",
+              "week": 15,
+              "title": "Bye",
+              "status": "final",
+              "slot": {
+                "team": "470.l.45533.t.10",
+                "seed": 8,
+                "placeholder": null,
+                "pts": 0.0,
+                "proj": null
+              },
+              "text": "The 8 seed sits out Round 1 and waits in the semifinals."
+            },
+            {
+              "type": "game",
+              "id": "r1a",
+              "week": 15,
+              "title": "9 v 14",
+              "status": "final",
+              "stakes": "Winner moves up. Loser drops into the Toilet Bowl.",
+              "slots": [
+                {
+                  "team": "470.l.45533.t.5",
+                  "seed": 9,
+                  "placeholder": null,
+                  "pts": 118.42,
+                  "proj": null
+                },
+                {
+                  "team": "470.l.45533.t.4",
+                  "seed": 14,
+                  "placeholder": null,
+                  "pts": 91.1,
+                  "proj": null
+                }
+              ],
+              "winner": "470.l.45533.t.5",
+              "loser": "470.l.45533.t.4",
+              "leader": null
+            },
+            {
+              "type": "game",
+              "id": "r1b",
+              "week": 15,
+              "title": "10 v 13",
+              "status": "final",
+              "stakes": "Winner moves up. Loser drops into the Toilet Bowl.",
+              "slots": [
+                {
+                  "team": "470.l.45533.t.11",
+                  "seed": 10,
+                  "placeholder": null,
+                  "pts": 84.06,
+                  "proj": null
+                },
+                {
+                  "team": "470.l.45533.t.13",
+                  "seed": 13,
+                  "placeholder": null,
+                  "pts": 102.88,
+                  "proj": null
+                }
+              ],
+              "winner": "470.l.45533.t.13",
+              "loser": "470.l.45533.t.11",
+              "leader": null
+            },
+            {
+              "type": "game",
+              "id": "r1c",
+              "week": 15,
+              "title": "11 v 12",
+              "status": "final",
+              "stakes": "Winner moves up. Loser drops into the Toilet Bowl.",
+              "slots": [
+                {
+                  "team": "470.l.45533.t.2",
+                  "seed": 11,
+                  "placeholder": null,
+                  "pts": 109.34,
+                  "proj": null
+                },
+                {
+                  "team": "470.l.45533.t.3",
+                  "seed": 12,
+                  "placeholder": null,
+                  "pts": 97.5,
+                  "proj": null
+                }
+              ],
+              "winner": "470.l.45533.t.2",
+              "loser": "470.l.45533.t.3",
+              "leader": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "status": "live",
+      "lanes": [
+        {
+          "id": "up",
+          "title": "Climbing",
+          "cards": [
+            {
+              "type": "game",
+              "id": "semi_a",
+              "week": 16,
+              "title": "Semifinal A",
+              "status": "live",
+              "stakes": "Winner plays for 8th. Loser plays for 10th.",
+              "slots": [
+                {
+                  "team": "470.l.45533.t.10",
+                  "seed": 8,
+                  "placeholder": null,
+                  "pts": 61.4,
+                  "proj": 104.3
+                },
+                {
+                  "team": "470.l.45533.t.13",
+                  "seed": 13,
+                  "placeholder": null,
+                  "pts": 74.12,
+                  "proj": 104.3
+                }
+              ],
+              "winner": null,
+              "loser": null,
+              "leader": "470.l.45533.t.13"
+            },
+            {
+              "type": "game",
+              "id": "semi_b",
+              "week": 16,
+              "title": "Semifinal B",
+              "status": "live",
+              "stakes": "Winner plays for 8th. Loser plays for 10th.",
+              "slots": [
+                {
+                  "team": "470.l.45533.t.5",
+                  "seed": 9,
+                  "placeholder": null,
+                  "pts": 55.08,
+                  "proj": 104.3
+                },
+                {
+                  "team": "470.l.45533.t.2",
+                  "seed": 11,
+                  "placeholder": null,
+                  "pts": 48.9,
+                  "proj": 104.3
+                }
+              ],
+              "winner": null,
+              "loser": null,
+              "leader": "470.l.45533.t.5"
+            }
+          ]
+        },
+        {
+          "id": "toilet",
+          "title": "Toilet Bowl",
+          "cards": [
+            {
+              "type": "game",
+              "id": "toilet_semi",
+              "week": 16,
+              "title": "Toilet Bowl semifinal",
+              "status": "live",
+              "stakes": "Winner is safe in 12th. Loser goes to the Toilet Bowl final.",
+              "slots": [
+                {
+                  "team": "470.l.45533.t.11",
+                  "seed": 10,
+                  "placeholder": null,
+                  "pts": 39.66,
+                  "proj": 104.3
+                },
+                {
+                  "team": "470.l.45533.t.3",
+                  "seed": 12,
+                  "placeholder": null,
+                  "pts": 52.3,
+                  "proj": 104.3
+                }
+              ],
+              "winner": null,
+              "loser": null,
+              "leader": "470.l.45533.t.3"
+            },
+            {
+              "type": "note",
+              "id": "toilet_wait",
+              "week": 16,
+              "title": "Waiting in the final",
+              "status": "live",
+              "slot": {
+                "team": "470.l.45533.t.4",
+                "seed": 14,
+                "placeholder": null,
+                "pts": 0.0,
+                "proj": 104.3
+              },
+              "text": "Sits out Week 16 and plays in the Toilet Bowl final."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "status": "upcoming",
+      "lanes": [
+        {
+          "id": "up",
+          "title": "Climbing",
+          "cards": [
+            {
+              "type": "game",
+              "id": "eighth",
+              "week": 17,
+              "title": "8th place game",
+              "status": "upcoming",
+              "stakes": "Winner finishes 8th, loser 9th.",
+              "slots": [
+                {
+                  "team": null,
+                  "seed": null,
+                  "placeholder": "Winner of Semifinal A",
+                  "pts": null,
+                  "proj": null
+                },
+                {
+                  "team": null,
+                  "seed": null,
+                  "placeholder": "Winner of Semifinal B",
+                  "pts": null,
+                  "proj": null
+                }
+              ],
+              "winner": null,
+              "loser": null,
+              "leader": null
+            },
+            {
+              "type": "game",
+              "id": "tenth",
+              "week": 17,
+              "title": "10th place game",
+              "status": "upcoming",
+              "stakes": "Winner finishes 10th, loser 11th.",
+              "slots": [
+                {
+                  "team": null,
+                  "seed": null,
+                  "placeholder": "Loser of Semifinal A",
+                  "pts": null,
+                  "proj": null
+                },
+                {
+                  "team": null,
+                  "seed": null,
+                  "placeholder": "Loser of Semifinal B",
+                  "pts": null,
+                  "proj": null
+                }
+              ],
+              "winner": null,
+              "loser": null,
+              "leader": null
+            }
+          ]
+        },
+        {
+          "id": "toilet",
+          "title": "Toilet Bowl",
+          "cards": [
+            {
+              "type": "game",
+              "id": "toilet_final",
+              "week": 17,
+              "title": "Toilet Bowl final",
+              "status": "upcoming",
+              "stakes": "Winner finishes 13th. Loser finishes 14th.",
+              "slots": [
+                {
+                  "team": null,
+                  "seed": null,
+                  "placeholder": "Loser of the Toilet Bowl semifinal",
+                  "pts": null,
+                  "proj": null
+                },
+                {
+                  "team": "470.l.45533.t.4",
+                  "seed": 14,
+                  "placeholder": null,
+                  "pts": null,
+                  "proj": null
+                }
+              ],
+              "winner": null,
+              "loser": null,
+              "leader": null
+            },
+            {
+              "type": "note",
+              "id": "safe12",
+              "week": 17,
+              "title": "Safe",
+              "status": "upcoming",
+              "slot": {
+                "team": null,
+                "seed": null,
+                "placeholder": "Winner of the Toilet Bowl semifinal",
+                "pts": null,
+                "proj": null
+              },
+              "text": "Finishes 12th. Nothing left to play for."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "place": 8,
+      "team": null
+    },
+    {
+      "place": 9,
+      "team": null
+    },
+    {
+      "place": 10,
+      "team": null
+    },
+    {
+      "place": 11,
+      "team": null
+    },
+    {
+      "place": 12,
+      "team": null
+    },
+    {
+      "place": 13,
+      "team": null
+    },
+    {
+      "place": 14,
+      "team": null
+    }
+  ],
+  "updated_at": "2026-12-15T17:27:36+00:00"
+}

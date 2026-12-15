@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consolation bracket · Monday Night Microdose</title>
+<meta name="description" content="Seeds 8 to 14: who's climbing and who's in the Toilet Bowl.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #E9A53C;
+    --paper: #FBE2A7;
+    --ink: #2E170C;
+    --ink-soft: #6A4528;
+    --orange: #C8501C;
+    --avocado: #66752A;
+    --avocado-soft: #E3E3A2;
+    --orange-soft: #F6C08A;
+    --display: "Shrikhand", "Cooper Black", Georgia, serif;
+    --body: "Barlow", system-ui, sans-serif;
+    --num: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--gold); color: var(--ink); }
+  body { margin: 0; font: 400 1rem/1.45 var(--body); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+  /* Masthead: the one loud thing on the page */
+  header h1 {
+    font: 400 clamp(2.6rem, 8vw, 5.6rem)/0.95 var(--display);
+    margin: 0;
+    color: var(--paper);
+    text-shadow: 3px 3px 0 var(--orange), 6px 6px 0 var(--avocado), 9px 9px 0 var(--ink);
+    letter-spacing: 0.01em;
+  }
+  header .sub {
+    font: 600 clamp(1.15rem, 2.4vw, 1.5rem)/1.2 var(--body);
+    margin: 1.4rem 0 0.35rem;
+  }
+  header .stakes { margin: 0; max-width: 62ch; color: var(--ink-soft); }
+  .status {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: baseline;
+    margin-top: 1.25rem; padding-top: 1rem; border-top: 3px solid var(--ink);
+    font-weight: 500;
+  }
+  .status .now { font: 700 1.35rem/1 var(--num); }
+  .status .checked { color: var(--ink-soft); font-size: 0.95rem; }
+  .dot { display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--orange); margin-right: 0.4em; vertical-align: 0.08em; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.25; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+
+  /* Weeks */
+  .weeks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.25rem; align-items: start; }
+  .week > h2 { margin: 0 0 0.9rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+  .week > h2 .label { font: 700 1.9rem/1 var(--num); }
+  .week > h2 .dates { font: 500 0.95rem/1 var(--body); color: var(--ink-soft); margin-left: 0.4rem; }
+  .week > h2 .state { font: 700 0.95rem/1 var(--num); padding: 0.3rem 0.55rem; border: 2px solid var(--ink); border-radius: 999px; white-space: nowrap; }
+  .week > h2 .state.live { background: var(--ink); color: var(--paper); }
+  .week > h2 .state.final { background: var(--paper); }
+  .week.is-future { opacity: 0.88; }
+
+  .lane { margin-bottom: 1.4rem; }
+  .lane h3 { font: 400 1.35rem/1 var(--display); margin: 0 0 0.6rem; }
+  .lane.up h3 { color: var(--orange); }
+  .lane.toilet h3 { color: var(--avocado); }
+  .lane.round1 h3 { color: var(--ink); }
+  .lane .cards { display: grid; gap: 0.8rem; }
+
+  .card { background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); overflow: hidden; }
+  .lane.up .card { border-left: 8px solid var(--orange); }
+  .lane.toilet .card { border-left: 8px solid var(--avocado); }
+  .card.note { background: transparent; box-shadow: none; border-style: dashed; border-left-style: dashed; }
+  .card .head { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.55rem 0.8rem 0.2rem; font: 600 0.95rem/1.2 var(--num); color: var(--ink-soft); }
+  .card .stakes { padding: 0.35rem 0.8rem 0.65rem; font-size: 0.85rem; color: var(--ink-soft); }
+
+  .row { display: grid; grid-template-columns: 2rem 2.1rem minmax(0, 1fr) auto; align-items: center; gap: 0.55rem; padding: 0.45rem 0.8rem; }
+  .row + .row { border-top: 1px solid rgba(46, 23, 12, 0.18); }
+  .seed { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font: 700 1rem/1 var(--num); background: var(--gold); }
+  .logo { width: 2.1rem; height: 2.1rem; border-radius: 6px; object-fit: cover; background: var(--orange-soft); display: grid; place-items: center; font: 700 0.85rem/1 var(--num); color: var(--ink); }
+  .who { min-width: 0; }
+  .who .name { font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+  .who .meta { font-size: 0.8rem; color: var(--ink-soft); }
+  .score { text-align: right; font: 700 1.6rem/1 var(--num); font-variant-numeric: tabular-nums; }
+  .score .proj { display: block; font: 500 0.75rem/1.3 var(--body); color: var(--ink-soft); }
+  .row.placeholder .who .name { font-weight: 500; font-style: italic; color: var(--ink-soft); }
+  .row.placeholder .seed { border-style: dashed; background: transparent; }
+  .row.placeholder .logo { visibility: hidden; }
+  .row.won .name::after { content: " ✓"; color: var(--orange); }
+  .lane.toilet .row.won .name::after { color: var(--avocado); }
+  .row.lost { opacity: 0.5; }
+  .row.leading .score { color: var(--orange); }
+  .note-text { padding: 0 0.8rem 0.7rem; font-size: 0.85rem; color: var(--ink-soft); }
+
+  /* Final order + rules */
+  .lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 3px solid var(--ink); }
+  .lower h2 { font: 400 1.7rem/1.1 var(--display); margin: 0 0 1rem; }
+  ol.order { list-style: none; margin: 0; padding: 0; }
+  ol.order li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.6rem; align-items: baseline; padding: 0.45rem 0; border-bottom: 1px solid rgba(46, 23, 12, 0.25); }
+  ol.order .place { font: 700 1.3rem/1 var(--num); }
+  ol.order .tbd { color: var(--ink-soft); font-style: italic; }
+  ol.order li.last .place, ol.order li.last .team { color: var(--avocado); font-weight: 700; }
+  ol.rules { margin: 0; padding-left: 1.3rem; max-width: 60ch; }
+  ol.rules li { margin-bottom: 0.55rem; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: var(--ink-soft); }
+  footer a { color: inherit; }
+  .error { margin-top: 2rem; padding: 1rem 1.2rem; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); max-width: 60ch; }
+
+  @media (max-width: 900px) {
+    .weeks { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .lower { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    header h1 { text-shadow: 2px 2px 0 var(--orange), 4px 4px 0 var(--avocado), 6px 6px 0 var(--ink); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="league">Monday Night Microdose</h1>
+    <p class="sub" id="subtitle">The other bracket: seeds 8 to 14</p>
+    <p class="stakes" id="stakes"></p>
+    <div class="status" id="status" aria-live="polite"></div>
+  </header>
+  <main id="main"></main>
+  <footer id="footer">Scores come from Yahoo Fantasy and refresh about every 15 minutes.</footer>
+</div>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const SOURCE = params.has("demo") ? "demo.json" : "data.json";
+  const REFRESH_MS = 5 * 60 * 1000;
+
+  // Small element builder; text only goes in through textContent.
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else n.setAttribute(k, v);
+    }
+    for (const kid of kids.flat()) if (kid != null) n.append(kid);
+    return n;
+  }
+
+  const ordinal = (n) => n + ({1: "st", 2: "nd", 3: "rd"}[(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
+  const fmt = (p) => (p == null ? "–" : Number(p).toFixed(2));
+  const initials = (name) => (name || "?").replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+
+  function ago(iso) {
+    const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    if (mins < 1) return "just now";
+    if (mins < 60) return `${mins} min ago`;
+    const hrs = Math.round(mins / 60);
+    if (hrs < 24) return `${hrs} hr ago`;
+    return new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+
+  const STATE_TEXT = { final: "Final", live: "Live", upcoming: "Not started" };
+
+  function teamRow(data, slot, game, lane) {
+    if (!slot.team) {
+      return el("div", { class: "row placeholder" },
+        el("span", { class: "seed", "aria-hidden": "true", text: "?" }),
+        el("span", { class: "logo", "aria-hidden": "true" }),
+        el("div", { class: "who" }, el("div", { class: "name", text: slot.placeholder })),
+        el("div", { class: "score" }));
+    }
+    const t = data.teams[slot.team] || { name: slot.team };
+    const classes = ["row"];
+    if (game && game.winner === slot.team) classes.push("won");
+    if (game && game.loser === slot.team) classes.push("lost");
+    if (game && game.leader === slot.team) classes.push("leading");
+
+    const meta = [t.manager, t.record].filter(Boolean).join(", ");
+    const logo = t.logo
+      ? el("img", { class: "logo", src: t.logo, alt: "", loading: "lazy", referrerpolicy: "no-referrer" })
+      : el("span", { class: "logo", "aria-hidden": "true", text: initials(t.name) });
+    logo.addEventListener?.("error", () => logo.replaceWith(el("span", { class: "logo", "aria-hidden": "true", text: initials(t.name) })));
+
+    const showScore = game && game.status !== "upcoming";
+    const score = el("div", { class: "score" },
+      showScore ? fmt(slot.pts) : null,
+      showScore && game.status === "live" && slot.proj != null ? el("span", { class: "proj", text: `proj ${fmt(slot.proj)}` }) : null);
+
+    return el("div", { class: classes.join(" ") },
+      el("span", { class: "seed", "aria-label": `Seed ${slot.seed}`, text: slot.seed }),
+      logo,
+      el("div", { class: "who" },
+        el("div", { class: "name", text: t.name }),
+        meta ? el("div", { class: "meta", text: meta }) : null),
+      score);
+  }
+
+  function gameCard(data, g, lane) {
+    return el("article", { class: "card" },
+      el("div", { class: "head" }, el("span", { text: g.title })),
+      g.slots.map(s => teamRow(data, s, g, lane)),
+      el("div", { class: "stakes", text: g.stakes }));
+  }
+
+  function noteCard(data, n, lane) {
+    return el("article", { class: "card note" },
+      el("div", { class: "head" }, el("span", { text: n.title })),
+      teamRow(data, n.slot, null, lane),
+      el("div", { class: "note-text", text: n.text }));
+  }
+
+  function render(data) {
+    const L = data.league;
+    document.getElementById("league").textContent = L.name;
+    document.title = `Consolation bracket · ${L.name}`;
+    if (L.subtitle) document.getElementById("subtitle").textContent = L.subtitle;
+    document.getElementById("stakes").textContent = L.stakes || "";
+
+    // Status line
+    const status = document.getElementById("status");
+    const focus = data.weeks.find(w => w.week === L.focus_week);
+    let now;
+    if (L.finished) now = el("span", { class: "now", text: "Final. The bracket is decided." });
+    else if (focus && focus.status === "live") now = el("span", { class: "now" }, el("span", { class: "dot", "aria-hidden": "true" }), `Week ${focus.week} is live`);
+    else if (focus) now = el("span", { class: "now", text: `Week ${focus.week} hasn't started` });
+    status.replaceChildren(now, el("span", { class: "checked", text: `Scores checked ${ago(data.updated_at)}` }));
+
+    // Weeks
+    const weeks = el("div", { class: "weeks" });
+    for (const w of data.weeks) {
+      const dates = (L.week_dates || {})[String(w.week)];
+      const section = el("section", { class: `week${w.status === "upcoming" && w.week !== L.focus_week ? " is-future" : ""}`, "aria-labelledby": `wk${w.week}` },
+        el("h2", { id: `wk${w.week}` },
+          el("span", {}, el("span", { class: "label", text: `Week ${w.week}` }), dates ? el("span", { class: "dates", text: dates }) : null),
+          el("span", { class: `state ${w.status}`, text: STATE_TEXT[w.status] || w.status })));
+      for (const lane of w.lanes) {
+        section.append(el("div", { class: `lane ${lane.id}` },
+          el("h3", { text: lane.title }),
+          el("div", { class: "cards" }, lane.cards.map(c => c.type === "game" ? gameCard(data, c, lane) : noteCard(data, c, lane)))));
+      }
+      weeks.append(section);
+    }
+
+    // Final order
+    const order = el("ol", { class: "order" }, data.placements.map(p => {
+      const t = p.team ? data.teams[p.team] : null;
+      return el("li", { class: p.place === 14 ? "last" : null },
+        el("span", { class: "place", text: ordinal(p.place) }),
+        t ? el("span", { class: "team", text: t.manager ? `${t.name} (${t.manager})` : t.name })
+          : el("span", { class: "tbd", text: "To be decided" }));
+    }));
+
+    const rules = el("ol", { class: "rules" },
+      el("li", { text: "Week 15: the 8 seed has a bye. 9 plays 14, 10 plays 13, 11 plays 12. Winners climb, losers drop into the Toilet Bowl." }),
+      el("li", { text: "Week 16: the 8 seed plays the lowest-seeded winner and the other two winners play each other. In the Toilet Bowl, the two best-seeded losers play while the worst-seeded loser waits in the final." }),
+      el("li", { text: "Week 17: placement games for 8th and 10th. The Toilet Bowl semifinal winner is safe in 12th. The Toilet Bowl final decides 13th and 14th." }),
+      el("li", { text: "Ties go to the higher seed, same as the championship bracket. Points are each team's Yahoo weekly total." }));
+
+    document.getElementById("main").replaceChildren(
+      weeks,
+      el("section", { class: "lower" },
+        el("div", {}, el("h2", { text: "Final order" }), order),
+        el("div", {}, el("h2", { text: "How it works" }), rules)));
+  }
+
+  async function load() {
+    try {
+      const res = await fetch(`${SOURCE}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      render(await res.json());
+    } catch (err) {
+      document.getElementById("main").replaceChildren(el("div", { class: "error" },
+        el("strong", { text: "Scores aren't available yet. " }),
+        "The first update runs a few minutes after the site goes up. Reload this page in a few minutes."));
+      console.error(err);
+    }
+  }
+
+  load();
+  setInterval(load, REFRESH_MS);
+})();
+</script>
+</body>
+</html>

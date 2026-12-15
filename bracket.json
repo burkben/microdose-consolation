@@ -1,0 +1,22 @@
+{
+  "league_key": "470.l.45533",
+  "league_name": "Monday Night Microdose",
+  "subtitle": "The other bracket: seeds 8 to 14",
+  "stakes": "Lose in Round 1 and you drop into the Toilet Bowl. Whoever loses the Toilet Bowl final finishes 14th and takes home the license plate holder.",
+  "show_managers": false,
+  "weeks": [15, 16, 17],
+  "week_dates": {
+    "15": "Dec 15–21",
+    "16": "Dec 22–28",
+    "17": "Dec 29–Jan 4"
+  },
+  "seeds": [
+    { "seed": 8,  "team_id": 10, "name": "THE FORSAKEN AERIALISTS" },
+    { "seed": 9,  "team_id": 5,  "name": "Achane Smokin’" },
+    { "seed": 10, "team_id": 11, "name": "St. Brown Eye" },
+    { "seed": 11, "team_id": 2,  "name": "Double Brown Still Down" },
+    { "seed": 12, "team_id": 3,  "name": "Lookattheezfnguyz" },
+    { "seed": 13, "team_id": 13, "name": "Jed York's Trailer Park" },
+    { "seed": 14, "team_id": 4,  "name": "Allen Wrenches" }
+  ]
+}
