@@ -188,7 +188,8 @@ def test_end_to_end_from_yahoo_shapes():
     assert team["name"] == "Double Brown Still Down"
     assert team["manager"] is None  # bracket.json hides manager names
     assert team["record"] == "6-8"
-    assert team["logo"] == "https://example.test/2.png"
+    assert team["logo"] is None  # logos are off unless bracket.json sets show_logos
+    assert shown["teams"][SEEDS[11]]["logo"] is None
     r1c = card(data, 15, "r1c")
     assert r1c["slots"][0]["pts"] == 100.25
     assert seed_of(r1c["winner"]) == 11
@@ -350,6 +351,55 @@ def test_future_weeks_are_never_requested():
         write_fixtures(folder, current_week=15, scores={15: R1})
         update.build(Spy(folder), _config(), today="2026-12-18")
     assert not any(k.startswith(("week_16", "week_17")) for k in asked)
+
+
+# ------------------------------------------------------------ privacy of the published file
+
+
+def _published(current_week=16, scores=None, config_extra=None, previous=None):
+    """What the Action would write: build, then rename ids the way main() does."""
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=current_week, scores=scores or {15: R1})
+        cfg = {**_config(), **(config_extra or {})}
+        data = update.build(update.Fixtures(folder), cfg, today="2026-12-23", previous=previous)
+    ids = {k: f"seed{v['seed']}" for k, v in data["teams"].items()}
+    return update.rename_keys(data, ids)
+
+
+def test_published_file_has_no_yahoo_ids_or_logos():
+    text = json.dumps(_published())
+    assert "45533" not in text and ".l." not in text and ".t." not in text
+    assert "example.test" not in text          # logos are off by default
+    assert '"manager": null' in text           # managers hidden by default
+
+
+def test_logos_only_when_turned_on():
+    on = _published(config_extra={"show_logos": True})
+    assert any(t["logo"] for t in on["teams"].values())
+
+
+def test_warnings_do_not_leak_league_or_team_ids():
+    update.warn(f"{LK}.t.5 missing from the response; 404 on league/{LK}/settings")
+    assert all(".l." not in w for w in update.WARNINGS)
+    assert "team 5" in update.WARNINGS[-1]
+
+
+def test_freeze_works_from_the_published_file():
+    first = _published()                               # renamed, as on the live site
+    assert first["frozen_weeks"] == []
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        changed = dict(R1); changed[SEED_TEAM_IDS[12]] = 150.0
+        write_fixtures(folder, current_week=16, scores={15: changed})
+        second = update.build(update.Fixtures(folder), _config(), today="2026-12-23", previous=first)
+    assert second["frozen_weeks"] == [15]
+    assert seed_of(card(second, 15, "r1c")["winner"]) == 11
+
+
+def test_page_asks_search_engines_to_skip_it():
+    html = (ROOT / "site" / "index.html").read_text()
+    assert 'name="robots" content="noindex' in html
 
 
 if __name__ == "__main__":

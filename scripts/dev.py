@@ -61,6 +61,7 @@ def main() -> int:
     args = parser.parse_args()
 
     data = build_data(args.week)
+    data = update.rename_keys(data, {k: f"seed{v['seed']}" for k, v in data["teams"].items()})  # same as a real run
     out = ROOT / "site" / "data.json"
     out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     print(f"Wrote {out.relative_to(ROOT)} (week {args.week} in progress)")

@@ -35,6 +35,21 @@ uploads the Yahoo client ID, client secret and refresh token from `~/Football/.e
 - **Seeds, names, the stakes line, week dates:** edit `bracket.json` and push. The page updates on the next run.
 - **Showing manager names:** set `"show_managers": true` in `bracket.json`.
 - **Sample data:** add `?demo` to the site URL.
+- **Team logos:** off by default, since they're often personal photos. Set `"show_logos": true` to show them.
+
+## What's public
+
+The site is on GitHub Pages and has no login. To keep it low-profile:
+
+- The page tells search engines not to index, cache or show snippets (`noindex` and related tags in `index.html`).
+  It can't be hidden from anyone who has the link, and crawlers can ignore the tag. A `robots.txt` wouldn't help:
+  Pages serves this site from a sub-path, where crawlers don't read it, and blocking a page can stop them from seeing `noindex`.
+- `data.json` carries team names, seeds, records and scores. It has no Yahoo league or team IDs, no manager names
+  (unless `show_managers` is true) and no logos (unless `show_logos` is true).
+- Log lines and warnings have league and team IDs replaced before they're printed.
+- Yahoo credentials are Actions secrets and never appear in the repo or the site.
+- The repo is public, so `bracket.json` (league ID, team IDs, team names) is visible there.
+  That doesn't give access to the league. If you want it tighter, ask for the league ID to move into an Actions secret.
 
 ## If something breaks
 

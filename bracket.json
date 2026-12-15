@@ -4,6 +4,7 @@
   "subtitle": "The other bracket: seeds 8 to 14",
   "stakes": "Lose in Round 1 and you drop into the Toilet Bowl. Whoever loses the Toilet Bowl final finishes 14th and takes home the license plate holder.",
   "show_managers": false,
+  "show_logos": false,
   "weeks": [15, 16, 17],
   "week_dates": {
     "15": "Dec 15–21",

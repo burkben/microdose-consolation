@@ -20,6 +20,7 @@ import base64
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -137,6 +138,7 @@ WARNINGS: list[str] = []
 def warn(message: str) -> None:
     """Collect a warning: printed to the log, flagged in the Actions UI, and
     written into data.json."""
+    message = re.sub(r"\b\d+\.l\.\d+(\.t\.(\d+))?", lambda m: f"team {m.group(2)}" if m.group(2) else "league", message)
     WARNINGS.append(message)
     print(f"warning: {message}", file=sys.stderr)
     if os.environ.get("GITHUB_ACTIONS"):
@@ -370,7 +372,25 @@ def load_previous(source: str | None) -> dict[str, Any] | None:
         return None
 
 
-def frozen_weeks(previous: dict[str, Any] | None, weeks: list[int], team_keys: list[str]) -> dict[int, dict[str, Any]]:
+def public_ids(seeds: dict[int, str]) -> dict[str, str]:
+    """Yahoo team key -> the neutral id used in the published file ("seed9")."""
+    return {key: f"seed{seed}" for seed, key in seeds.items()}
+
+
+def rename_keys(node: Any, ids: dict[str, str]) -> Any:
+    """Swap every Yahoo team key, as a value or a dict key, for its public id."""
+    if isinstance(node, dict):
+        return {ids.get(k, k): rename_keys(v, ids) for k, v in node.items()}
+    if isinstance(node, list):
+        return [rename_keys(v, ids) for v in node]
+    if isinstance(node, str):
+        return ids.get(node, node)
+    return node
+
+
+def frozen_weeks(
+    previous: dict[str, Any] | None, weeks: list[int], team_keys: list[str], ids: dict[str, str] | None = None,
+) -> dict[int, dict[str, Any]]:
     """Weeks the last published run already settled, with the points it used.
 
     A week is frozen once a run has published it as final with every game
@@ -390,9 +410,11 @@ def frozen_weeks(previous: dict[str, Any] | None, weeks: list[int], team_keys: l
         cards = [c for lane in wk.get("lanes", []) for c in lane.get("cards", [])]
         if any(c.get("unresolved") for c in cards):
             continue
-        if not all(k in pts and pts[k].get("pts") is not None for k in team_keys):
+        # The published file uses public ids; older or unrenamed files use Yahoo keys.
+        row = {k: pts.get(k) if k in pts else pts.get((ids or {}).get(k, "")) for k in team_keys}
+        if not all(r and r.get("pts") is not None for r in row.values()):
             continue
-        out[week] = {k: {"pts": pts[k]["pts"], "proj": pts[k].get("proj")} for k in team_keys}
+        out[week] = {k: {"pts": r["pts"], "proj": r.get("proj")} for k, r in row.items()}
     return out
 
 
@@ -429,7 +451,7 @@ def build(
     points: dict[int, dict[str, dict[str, float | None]]] = {}
     status: dict[int, str] = {}
     team_keys = [seeds[s] for s in sorted(seeds)]
-    frozen = {} if refresh_all else frozen_weeks(previous, weeks, team_keys)
+    frozen = {} if refresh_all else frozen_weeks(previous, weeks, team_keys, public_ids(seeds))
     for week in weeks:
         if week in frozen:
             points[week] = frozen[week]
@@ -472,7 +494,8 @@ def build(
             "seed": seed,
             "name": live.get("name") or cfg.get("name") or key,
             "manager": (live.get("manager") or cfg.get("manager")) if config.get("show_managers", True) else None,
-            "logo": live.get("logo"),
+            # Team logos are often personal photos, so they're off unless bracket.json turns them on.
+            "logo": live.get("logo") if config.get("show_logos", False) else None,
             "record": (
                 f"{rec['wins']}-{rec['losses']}" + (f"-{rec['ties']}" if str(rec.get("ties") or "0") != "0" else "")
                 if rec.get("wins") is not None else None
@@ -533,6 +556,9 @@ def main() -> int:
             print(f"::error title=Yahoo update failed::{message}")
         return 1
 
+    # The published file carries no Yahoo league or team ids.
+    ids = {key: f"seed{info['seed']}" for key, info in data["teams"].items()}
+    data = rename_keys(data, ids)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
