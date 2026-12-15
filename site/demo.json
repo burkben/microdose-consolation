@@ -13,7 +13,7 @@
     }
   },
   "teams": {
-    "470.l.45533.t.10": {
+    "seed8": {
       "seed": 8,
       "name": "THE FORSAKEN AERIALISTS",
       "manager": null,
@@ -21,7 +21,7 @@
       "record": "6-8",
       "points_for": 1500.5
     },
-    "470.l.45533.t.5": {
+    "seed9": {
       "seed": 9,
       "name": "Achane Smokin’",
       "manager": null,
@@ -29,7 +29,7 @@
       "record": "6-8",
       "points_for": 1500.5
     },
-    "470.l.45533.t.11": {
+    "seed10": {
       "seed": 10,
       "name": "St. Brown Eye",
       "manager": null,
@@ -37,7 +37,7 @@
       "record": "6-8",
       "points_for": 1500.5
     },
-    "470.l.45533.t.2": {
+    "seed11": {
       "seed": 11,
       "name": "Double Brown Still Down",
       "manager": null,
@@ -45,7 +45,7 @@
       "record": "6-8",
       "points_for": 1500.5
     },
-    "470.l.45533.t.3": {
+    "seed12": {
       "seed": 12,
       "name": "Lookattheezfnguyz",
       "manager": null,
@@ -53,7 +53,7 @@
       "record": "4-10",
       "points_for": 1500.5
     },
-    "470.l.45533.t.13": {
+    "seed13": {
       "seed": 13,
       "name": "Jed York's Trailer Park",
       "manager": null,
@@ -61,7 +61,7 @@
       "record": "4-10",
       "points_for": 1500.5
     },
-    "470.l.45533.t.4": {
+    "seed14": {
       "seed": 14,
       "name": "Allen Wrenches",
       "manager": null,
@@ -86,7 +86,7 @@
               "title": "Bye",
               "status": "final",
               "slot": {
-                "team": "470.l.45533.t.10",
+                "team": "seed8",
                 "seed": 8,
                 "placeholder": null,
                 "pts": 0.0,
@@ -103,22 +103,22 @@
               "stakes": "Winner moves up. Loser drops into the Toilet Bowl.",
               "slots": [
                 {
-                  "team": "470.l.45533.t.5",
+                  "team": "seed9",
                   "seed": 9,
                   "placeholder": null,
                   "pts": 118.42,
                   "proj": null
                 },
                 {
-                  "team": "470.l.45533.t.4",
+                  "team": "seed14",
                   "seed": 14,
                   "placeholder": null,
                   "pts": 91.1,
                   "proj": null
                 }
               ],
-              "winner": "470.l.45533.t.5",
-              "loser": "470.l.45533.t.4",
+              "winner": "seed9",
+              "loser": "seed14",
               "leader": null
             },
             {
@@ -130,22 +130,22 @@
               "stakes": "Winner moves up. Loser drops into the Toilet Bowl.",
               "slots": [
                 {
-                  "team": "470.l.45533.t.11",
+                  "team": "seed10",
                   "seed": 10,
                   "placeholder": null,
                   "pts": 84.06,
                   "proj": null
                 },
                 {
-                  "team": "470.l.45533.t.13",
+                  "team": "seed13",
                   "seed": 13,
                   "placeholder": null,
                   "pts": 102.88,
                   "proj": null
                 }
               ],
-              "winner": "470.l.45533.t.13",
-              "loser": "470.l.45533.t.11",
+              "winner": "seed13",
+              "loser": "seed10",
               "leader": null
             },
             {
@@ -157,22 +157,22 @@
               "stakes": "Winner moves up. Loser drops into the Toilet Bowl.",
               "slots": [
                 {
-                  "team": "470.l.45533.t.2",
+                  "team": "seed11",
                   "seed": 11,
                   "placeholder": null,
                   "pts": 109.34,
                   "proj": null
                 },
                 {
-                  "team": "470.l.45533.t.3",
+                  "team": "seed12",
                   "seed": 12,
                   "placeholder": null,
                   "pts": 97.5,
                   "proj": null
                 }
               ],
-              "winner": "470.l.45533.t.2",
-              "loser": "470.l.45533.t.3",
+              "winner": "seed11",
+              "loser": "seed12",
               "leader": null
             }
           ]
@@ -196,14 +196,14 @@
               "stakes": "Winner plays for 8th. Loser plays for 10th.",
               "slots": [
                 {
-                  "team": "470.l.45533.t.10",
+                  "team": "seed8",
                   "seed": 8,
                   "placeholder": null,
                   "pts": 61.4,
                   "proj": 104.3
                 },
                 {
-                  "team": "470.l.45533.t.13",
+                  "team": "seed13",
                   "seed": 13,
                   "placeholder": null,
                   "pts": 74.12,
@@ -212,7 +212,7 @@
               ],
               "winner": null,
               "loser": null,
-              "leader": "470.l.45533.t.13"
+              "leader": "seed13"
             },
             {
               "type": "game",
@@ -223,14 +223,14 @@
               "stakes": "Winner plays for 8th. Loser plays for 10th.",
               "slots": [
                 {
-                  "team": "470.l.45533.t.5",
+                  "team": "seed9",
                   "seed": 9,
                   "placeholder": null,
                   "pts": 55.08,
                   "proj": 104.3
                 },
                 {
-                  "team": "470.l.45533.t.2",
+                  "team": "seed11",
                   "seed": 11,
                   "placeholder": null,
                   "pts": 48.9,
@@ -239,7 +239,7 @@
               ],
               "winner": null,
               "loser": null,
-              "leader": "470.l.45533.t.5"
+              "leader": "seed9"
             }
           ]
         },
@@ -256,14 +256,14 @@
               "stakes": "Winner is safe in 12th. Loser goes to the Toilet Bowl final.",
               "slots": [
                 {
-                  "team": "470.l.45533.t.11",
+                  "team": "seed10",
                   "seed": 10,
                   "placeholder": null,
                   "pts": 39.66,
                   "proj": 104.3
                 },
                 {
-                  "team": "470.l.45533.t.3",
+                  "team": "seed12",
                   "seed": 12,
                   "placeholder": null,
                   "pts": 52.3,
@@ -272,7 +272,7 @@
               ],
               "winner": null,
               "loser": null,
-              "leader": "470.l.45533.t.3"
+              "leader": "seed12"
             },
             {
               "type": "note",
@@ -281,7 +281,7 @@
               "title": "Waiting in the final",
               "status": "live",
               "slot": {
-                "team": "470.l.45533.t.4",
+                "team": "seed14",
                 "seed": 14,
                 "placeholder": null,
                 "pts": 0.0,
@@ -377,7 +377,7 @@
                   "proj": null
                 },
                 {
-                  "team": "470.l.45533.t.4",
+                  "team": "seed14",
                   "seed": 14,
                   "placeholder": null,
                   "pts": null,

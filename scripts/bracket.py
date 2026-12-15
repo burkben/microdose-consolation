@@ -32,6 +32,18 @@ LIVE = "live"
 UPCOMING = "upcoming"
 
 
+def has_real_scores(a: float | None, b: float | None) -> bool:
+    """True if a finished game's points can be trusted to pick a winner.
+
+    Missing points for either team, or 0.00 for both, means Yahoo didn't
+    return weekly totals for these teams. A real 0.00 v 0.00 game isn't
+    going to happen with full lineups.
+    """
+    if a is None or b is None:
+        return False
+    return not (a == 0 and b == 0)
+
+
 def week_status(
     week: int,
     *,
@@ -102,10 +114,17 @@ class _Bracket:
         slots = [self.slot(week, team_a, a[1]), self.slot(week, team_b, b[1])]
 
         winner = loser = leader = None
+        unresolved = False
         if team_a and team_b:
-            pa = slots[0]["pts"] or 0.0
-            pb = slots[1]["pts"] or 0.0
-            if status == FINAL:
+            raw_a, raw_b = slots[0]["pts"], slots[1]["pts"]
+            pa = raw_a or 0.0
+            pb = raw_b or 0.0
+            if status == FINAL and not has_real_scores(raw_a, raw_b):
+                # The week is over but Yahoo gave us nothing usable. Deciding
+                # this on zeros would hand every game to the higher seed and
+                # reseed the next round on bad data, so leave it open.
+                unresolved = True
+            elif status == FINAL:
                 # Ties go to the higher seed, who is slot 0.
                 winner, loser = (team_a, team_b) if pa >= pb else (team_b, team_a)
             elif status == LIVE and pa != pb:
@@ -122,6 +141,7 @@ class _Bracket:
             "winner": winner,
             "loser": loser,
             "leader": leader,
+            "unresolved": unresolved,
         }
 
     def note(self, nid: str, week: int, title: str, team: str | None, placeholder: str, text: str) -> dict[str, Any]:

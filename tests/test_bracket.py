@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -142,11 +143,12 @@ def teams_payload(extra=lambda tid: []):
     return {"fantasy_content": {"league": [{"league_key": LK, "name": "Monday Night Microdose"}, {"teams": teams}]}}
 
 
-def write_fixtures(folder: Path, current_week: int, scores: dict[int, dict[int, float]]):
+def write_fixtures(folder: Path, current_week: int, scores: dict[int, dict[int, float]], lock_eliminated: bool = False):
     settings = {"fantasy_content": {"league": [
         {"league_key": LK, "name": "Monday Night Microdose", "current_week": current_week,
          "start_week": "1", "end_week": "17", "end_date": "2027-01-04", "is_finished": 0},
-        {"settings": [{"playoff_start_week": "15", "num_playoff_teams": "7"}]},
+        {"settings": [{"playoff_start_week": "15", "num_playoff_teams": "7",
+                       "uses_lock_eliminated_teams": 1 if lock_eliminated else 0}]},
     ]}}
     (folder / "settings.json").write_text(json.dumps(settings))
     (folder / "teams.json").write_text(json.dumps(teams_payload()))
@@ -187,7 +189,8 @@ def test_end_to_end_from_yahoo_shapes():
     assert team["name"] == "Double Brown Still Down"
     assert team["manager"] is None  # bracket.json hides manager names
     assert team["record"] == "6-8"
-    assert team["logo"] == "https://example.test/2.png"
+    assert team["logo"] == "https://example.test/2.png"  # bracket.json has show_logos on
+    assert team["url"] is None                           # and team links off
     r1c = card(data, 15, "r1c")
     assert r1c["slots"][0]["pts"] == 100.25
     assert seed_of(r1c["winner"]) == 11
@@ -195,6 +198,237 @@ def test_end_to_end_from_yahoo_shapes():
     assert [s["seed"] for s in semi_a["slots"]] == [8, 11]
     assert seed_of(semi_a["leader"]) == 11
     assert data["league"]["focus_week"] == 16
+
+
+# ------------------------------------------------- missing or zero scores (item 1)
+
+
+def test_finished_week_with_all_zeros_is_not_decided():
+    points = {15: pts({9: 0, 14: 0, 10: 0, 13: 0, 11: 0, 12: 0})}
+    layout = bracket.resolve(SEEDS, points, {15: "final", 16: "upcoming", 17: "upcoming"}, WEEKS)
+    for gid in ("r1a", "r1b", "r1c"):
+        g = card(layout, 15, gid)
+        assert g["winner"] is None and g["unresolved"] is True
+    # Nothing downstream gets filled in from bad data.
+    assert card(layout, 16, "semi_a")["slots"][1]["team"] is None
+    assert card(layout, 16, "toilet_semi")["slots"][0]["team"] is None
+
+
+def test_finished_game_missing_one_score_is_not_decided():
+    points = {15: pts({9: 100, 10: 90, 13: 80, 11: 70, 12: 60})}
+    points[15][SEEDS[14]] = {"pts": None, "proj": None}
+    layout = bracket.resolve(SEEDS, points, {15: "final", 16: "upcoming", 17: "upcoming"}, WEEKS)
+    assert card(layout, 15, "r1a")["unresolved"] is True
+    assert seed_of(card(layout, 15, "r1b")["winner"]) == 10  # other games still decided
+
+
+def test_one_team_scoring_zero_is_still_a_result():
+    points = {15: pts({9: 0, 14: 45.5, 10: 1, 13: 0, 11: 1, 12: 0})}
+    layout = bracket.resolve(SEEDS, points, {15: "final", 16: "upcoming", 17: "upcoming"}, WEEKS)
+    assert seed_of(card(layout, 15, "r1a")["winner"]) == 14
+
+
+# ------------------------------------------------- weekly-points fallbacks (item 2)
+
+
+def _config():
+    return json.loads((ROOT / "bracket.json").read_text())
+
+
+def _week_file(folder, week, by_tid, coverage="week", week_label=None):
+    payload = teams_payload(lambda tid: [{
+        "team_points": {"coverage_type": coverage, "week": str(week_label or week), "total": str(by_tid.get(tid, 0))},
+    }])
+    return payload
+
+
+R1 = {SEED_TEAM_IDS[9]: 120.4, SEED_TEAM_IDS[14]: 80.1, SEED_TEAM_IDS[10]: 110,
+      SEED_TEAM_IDS[13]: 90, SEED_TEAM_IDS[11]: 100.25, SEED_TEAM_IDS[12]: 95}
+
+
+def test_falls_back_to_alt_url_when_first_is_all_zeros():
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=16, scores={15: {}})          # week_15.json = zeros
+        (folder / "week_15_alt.json").write_text(json.dumps(_week_file(folder, 15, R1)))
+        data = update.build(update.Fixtures(folder), _config(), today="2026-12-23")
+    assert card(data, 15, "r1a")["slots"][0]["pts"] == 120.4
+    assert seed_of(card(data, 15, "r1a")["winner"]) == 9
+
+
+def test_rejects_season_totals_and_uses_per_team_calls():
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=16, scores={})
+        season = _week_file(folder, 15, {tid: 1500 for tid in NAMES}, coverage="season")
+        (folder / "week_15.json").write_text(json.dumps(season))
+        for seed, tid in SEED_TEAM_IDS.items():
+            one = {"fantasy_content": {"team": [team_meta(tid), {
+                "team_points": {"coverage_type": "week", "week": "15", "total": str(R1.get(tid, 0))}}]}}
+            (folder / f"week_15_team_{tid}.json").write_text(json.dumps(one))
+        data = update.build(update.Fixtures(folder), _config(), today="2026-12-23")
+    assert card(data, 15, "r1c")["slots"][0]["pts"] == 100.25
+    assert seed_of(card(data, 15, "r1c")["winner"]) == 11
+
+
+def test_wrong_week_in_response_is_rejected():
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=16, scores={})
+        (folder / "week_15.json").write_text(json.dumps(_week_file(folder, 15, R1, week_label=16)))
+        data = update.build(update.Fixtures(folder), _config(), today="2026-12-23")
+    assert card(data, 15, "r1a")["unresolved"] is True
+    assert any("Week 15" in w for w in data["warnings"])
+
+
+def test_lock_eliminated_teams_setting_is_flagged():
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=15, scores={}, lock_eliminated=True)
+        data = update.build(update.Fixtures(folder), _config(), today="2026-12-16")
+    assert any("Lock Eliminated Teams" in w for w in data["warnings"])
+
+
+# --------------------------------------------------------- record and replay (item 3)
+
+
+def test_record_then_replay_gives_same_result():
+    with tempfile.TemporaryDirectory() as tmp:
+        src, rec = Path(tmp) / "src", Path(tmp) / "rec"
+        src.mkdir()
+        write_fixtures(src, current_week=16, scores={15: R1})
+        live = update.build(update.Recorder(update.Fixtures(src), rec), _config(), today="2026-12-23")
+        replay = update.build(update.Fixtures(rec), _config(), today="2026-12-23")
+        assert (rec / "settings.json").exists() and (rec / "week_15.json").exists()
+    strip = lambda d: {k: v for k, v in d.items() if k != "updated_at"}
+    assert strip(live) == strip(replay)
+
+
+# ----------------------------------------------------- finished weeks are frozen
+
+
+def test_finished_week_is_frozen_and_not_reread():
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=16, scores={15: R1, 16: {SEED_TEAM_IDS[8]: 20.0}})
+        first = update.build(update.Fixtures(folder), _config(), today="2026-12-23")
+        assert first["frozen_weeks"] == []
+        # Yahoo's Week 15 numbers change afterwards (in the 11 v 12 game, 12 would now win).
+        changed = dict(R1); changed[SEED_TEAM_IDS[12]] = 150.0
+        write_fixtures(folder, current_week=16, scores={15: changed, 16: {SEED_TEAM_IDS[8]: 35.0}})
+        second = update.build(update.Fixtures(folder), _config(), today="2026-12-23", previous=first)
+        forced = update.build(update.Fixtures(folder), _config(), today="2026-12-23",
+                              previous=first, refresh_all=True)
+    assert second["frozen_weeks"] == [15]
+    assert seed_of(card(second, 15, "r1c")["winner"]) == 11        # Week 15 unchanged
+    assert card(second, 16, "semi_a")["slots"][0]["pts"] == 35.0   # current week still updates
+    assert seed_of(card(forced, 15, "r1c")["winner"]) == 12        # escape hatch re-reads
+
+
+def test_live_or_undecided_weeks_are_not_frozen():
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=15, scores={15: R1})
+        live = update.build(update.Fixtures(folder), _config(), today="2026-12-18")
+        write_fixtures(folder, current_week=16, scores={15: {}})      # final, but all zeros
+        zeros = update.build(update.Fixtures(folder), _config(), today="2026-12-23", previous=live)
+        write_fixtures(folder, current_week=16, scores={15: R1})
+        later = update.build(update.Fixtures(folder), _config(), today="2026-12-23", previous=zeros)
+    assert zeros["frozen_weeks"] == []   # Week 15 was live in the previous run
+    assert later["frozen_weeks"] == []   # previous run had Week 15 undecided
+    assert seed_of(card(later, 15, "r1a")["winner"]) == 9
+
+
+def test_future_weeks_are_never_requested():
+    asked = []
+
+    class Spy(update.Fixtures):
+        def get(self, kind, path):
+            asked.append(kind)
+            return super().get(kind, path)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=15, scores={15: R1})
+        update.build(Spy(folder), _config(), today="2026-12-18")
+    assert not any(k.startswith(("week_16", "week_17")) for k in asked)
+
+
+# ------------------------------------------------------------ privacy of the published file
+
+
+def _published(current_week=16, scores=None, config_extra=None, previous=None):
+    """What the Action would write: build, then rename ids the way main() does."""
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=current_week, scores=scores or {15: R1})
+        cfg = {**_config(), **(config_extra or {})}
+        data = update.build(update.Fixtures(folder), cfg, today="2026-12-23", previous=previous)
+    ids = {k: f"seed{v['seed']}" for k, v in data["teams"].items()}
+    return update.rename_keys(data, ids)
+
+
+def test_published_file_has_no_yahoo_ids():
+    text = json.dumps(_published(config_extra={"show_logos": False}))
+    assert "45533" not in text and ".l." not in text and ".t." not in text
+    assert "example.test" not in text
+    assert '"manager": null' in text           # managers hidden by default
+
+
+def test_logo_setting_is_all_none_or_a_list_of_seeds():
+    off = _published(config_extra={"show_logos": False})
+    on = _published(config_extra={"show_logos": True})
+    some = _published(config_extra={"show_logos": [9, 11]})
+    assert not any(t["logo"] for t in off["teams"].values())
+    assert all(t["logo"] for t in on["teams"].values())
+    assert {t["seed"] for t in some["teams"].values() if t["logo"]} == {9, 11}
+
+
+def test_team_links_are_off_by_default_and_only_point_at_yahoo():
+    assert not any(t["url"] for t in _published()["teams"].values())
+    linked = _published(config_extra={"link_teams": True})
+    urls = [t["url"] for t in linked["teams"].values()]
+    assert all(u.startswith("https://football.fantasysports.yahoo.com/f1/") for u in urls)
+    assert update.team_url("https://evil.example/x", LK, f"{LK}.t.5") == \
+        "https://football.fantasysports.yahoo.com/f1/45533/5"   # a non-Yahoo url is never used
+
+
+def test_warnings_do_not_leak_league_or_team_ids():
+    update.warn(f"{LK}.t.5 missing from the response; 404 on league/{LK}/settings")
+    assert all(".l." not in w for w in update.WARNINGS)
+    assert "team 5" in update.WARNINGS[-1]
+
+
+def test_freeze_works_from_the_published_file():
+    first = _published()                               # renamed, as on the live site
+    assert first["frozen_weeks"] == []
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        changed = dict(R1); changed[SEED_TEAM_IDS[12]] = 150.0
+        write_fixtures(folder, current_week=16, scores={15: changed})
+        second = update.build(update.Fixtures(folder), _config(), today="2026-12-23", previous=first)
+    assert second["frozen_weeks"] == [15]
+    assert seed_of(card(second, 15, "r1c")["winner"]) == 11
+
+
+def test_page_asks_search_engines_to_skip_it():
+    html = (ROOT / "site" / "index.html").read_text()
+    assert 'name="robots" content="noindex' in html
+
+
+def test_workflow_copies_match_and_never_poll_faster_than_github_allows():
+    a = (ROOT / "workflow" / "update.yml").read_text()
+    assert a == (ROOT / ".github" / "workflows" / "update.yml").read_text()
+    crons = re.findall(r'cron:\s*"([^"]+)"', a)
+    assert len(crons) == 4
+    for expr in crons:
+        minute = expr.split()[0]
+        assert not minute.startswith("*/") or int(minute[2:]) >= 5, expr
+
+
+def test_league_logo_ships_with_the_site():
+    assert (ROOT / "site" / "league-logo.jpg").stat().st_size > 1000
+    assert 'src="league-logo.jpg"' in (ROOT / "site" / "index.html").read_text()
 
 
 if __name__ == "__main__":
