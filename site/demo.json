@@ -584,6 +584,12 @@
           "status": null,
           "pts": 0.0,
           "proj": 9.75,
+          "game": {
+            "state": "pre",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 12.18
         },
         {
@@ -594,6 +600,12 @@
           "status": null,
           "pts": 0.0,
           "proj": 6.87,
+          "game": {
+            "state": "pre",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 9.29
         },
         {
@@ -604,6 +616,12 @@
           "status": null,
           "pts": 0.0,
           "proj": 16.87,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 6.44
         },
         {
@@ -614,6 +632,12 @@
           "status": "Q",
           "pts": 0.0,
           "proj": 13.99,
+          "game": {
+            "state": "pre",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 16.34
         },
         {
@@ -624,6 +648,9 @@
           "status": null,
           "pts": 0.0,
           "proj": 11.07,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 13.49
         },
         {
@@ -634,6 +661,12 @@
           "status": null,
           "pts": 0.0,
           "proj": 8.19,
+          "game": {
+            "state": "pre",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 10.59
         },
         {
@@ -644,6 +677,12 @@
           "status": null,
           "pts": 0.0,
           "proj": 18.18,
+          "game": {
+            "state": "pre",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 7.74
         },
         {
@@ -654,6 +693,12 @@
           "status": null,
           "pts": 0.0,
           "proj": 15.3,
+          "game": {
+            "state": "pre",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 17.64
         },
         {
@@ -664,6 +709,12 @@
           "status": null,
           "pts": 0.0,
           "proj": 12.38,
+          "game": {
+            "state": "pre",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 14.79
         },
         {
@@ -674,6 +725,12 @@
           "status": null,
           "pts": 10.54,
           "proj": 4.67,
+          "game": {
+            "state": "pre",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 4.67
         },
         {
@@ -684,6 +741,12 @@
           "status": null,
           "pts": 10.5,
           "proj": 8.39,
+          "game": {
+            "state": "pre",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 8.39
         },
         {
@@ -694,6 +757,12 @@
           "status": "O",
           "pts": 10.75,
           "proj": 8.61,
+          "game": {
+            "state": "pre",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 8.61
         },
         {
@@ -704,6 +773,12 @@
           "status": null,
           "pts": 11.0,
           "proj": 8.83,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 8.83
         },
         {
@@ -714,6 +789,12 @@
           "status": null,
           "pts": 11.25,
           "proj": 9.04,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 9.04
         },
         {
@@ -724,6 +805,12 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 9.26,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 9.26
         }
       ],
@@ -736,6 +823,12 @@
           "status": null,
           "pts": 12.97,
           "proj": 7.52,
+          "game": {
+            "state": "pre",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 11.67
         },
         {
@@ -746,6 +839,12 @@
           "status": null,
           "pts": 10.36,
           "proj": 13.75,
+          "game": {
+            "state": "pre",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 8.93
         },
         {
@@ -756,6 +855,12 @@
           "status": null,
           "pts": 7.79,
           "proj": 9.12,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 6.22
         },
         {
@@ -766,6 +871,12 @@
           "status": "Q",
           "pts": 16.72,
           "proj": 15.35,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 15.62
         },
         {
@@ -776,6 +887,12 @@
           "status": null,
           "pts": 14.15,
           "proj": 10.72,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 12.91
         },
         {
@@ -786,6 +903,12 @@
           "status": null,
           "pts": 11.54,
           "proj": 6.06,
+          "game": {
+            "state": "pre",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 10.17
         },
         {
@@ -796,6 +919,12 @@
           "status": null,
           "pts": 8.97,
           "proj": 12.32,
+          "game": {
+            "state": "pre",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 7.46
         },
         {
@@ -806,6 +935,12 @@
           "status": null,
           "pts": 6.39,
           "proj": 7.66,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 16.86
         },
         {
@@ -816,6 +951,12 @@
           "status": null,
           "pts": 15.31,
           "proj": 13.9,
+          "game": {
+            "state": "pre",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 14.16
         },
         {
@@ -826,6 +967,9 @@
           "status": null,
           "pts": 9.15,
           "proj": 6.52,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 6.52
         },
         {
@@ -836,6 +980,12 @@
           "status": null,
           "pts": 7.84,
           "proj": 9.94,
+          "game": {
+            "state": "pre",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 9.94
         },
         {
@@ -846,6 +996,12 @@
           "status": "O",
           "pts": 8.09,
           "proj": 10.16,
+          "game": {
+            "state": "pre",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 10.16
         },
         {
@@ -856,6 +1012,12 @@
           "status": null,
           "pts": 8.34,
           "proj": 10.37,
+          "game": {
+            "state": "pre",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 10.37
         },
         {
@@ -866,6 +1028,12 @@
           "status": null,
           "pts": 8.58,
           "proj": 3.59,
+          "game": {
+            "state": "pre",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 3.59
         },
         {
@@ -876,6 +1044,12 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 3.81,
+          "game": {
+            "state": "pre",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 3.81
         }
       ],
@@ -888,6 +1062,12 @@
           "status": null,
           "pts": 10.99,
           "proj": 6.43,
+          "game": {
+            "state": "pre",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 6.43
         },
         {
@@ -898,6 +1078,12 @@
           "status": null,
           "pts": 8.67,
           "proj": 14.99,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 14.99
         },
         {
@@ -908,6 +1094,12 @@
           "status": null,
           "pts": 6.32,
           "proj": 12.53,
+          "game": {
+            "state": "pre",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 12.53
         },
         {
@@ -918,6 +1110,9 @@
           "status": "Q",
           "pts": 14.4,
           "proj": 10.03,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 10.03
         },
         {
@@ -928,6 +1123,12 @@
           "status": null,
           "pts": 12.05,
           "proj": 7.56,
+          "game": {
+            "state": "pre",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 7.56
         },
         {
@@ -938,6 +1139,12 @@
           "status": null,
           "pts": 9.73,
           "proj": 16.12,
+          "game": {
+            "state": "pre",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 16.12
         },
         {
@@ -948,6 +1155,12 @@
           "status": null,
           "pts": 7.38,
           "proj": 13.65,
+          "game": {
+            "state": "pre",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 13.65
         },
         {
@@ -958,6 +1171,12 @@
           "status": null,
           "pts": 15.46,
           "proj": 11.19,
+          "game": {
+            "state": "pre",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 11.19
         },
         {
@@ -968,6 +1187,12 @@
           "status": null,
           "pts": 13.1,
           "proj": 8.7,
+          "game": {
+            "state": "pre",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 8.7
         },
         {
@@ -978,6 +1203,12 @@
           "status": null,
           "pts": 8.73,
           "proj": 8.29,
+          "game": {
+            "state": "pre",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 8.29
         },
         {
@@ -988,6 +1219,12 @@
           "status": null,
           "pts": 10.84,
           "proj": 8.84,
+          "game": {
+            "state": "pre",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 8.84
         },
         {
@@ -998,6 +1235,12 @@
           "status": "O",
           "pts": 11.09,
           "proj": 9.06,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 9.06
         },
         {
@@ -1008,6 +1251,12 @@
           "status": null,
           "pts": 11.34,
           "proj": 9.28,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 9.28
         },
         {
@@ -1018,6 +1267,12 @@
           "status": null,
           "pts": 11.58,
           "proj": 9.49,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 9.49
         },
         {
@@ -1028,6 +1283,12 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 9.71,
+          "game": {
+            "state": "pre",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 9.71
         }
       ],
@@ -1040,6 +1301,12 @@
           "status": null,
           "pts": 13.71,
           "proj": 17.05,
+          "game": {
+            "state": "pre",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 13.76
         },
         {
@@ -1050,6 +1317,12 @@
           "status": null,
           "pts": 11.43,
           "proj": 14.39,
+          "game": {
+            "state": "pre",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 9.35
         },
         {
@@ -1060,6 +1333,12 @@
           "status": null,
           "pts": 9.13,
           "proj": 11.69,
+          "game": {
+            "state": "pre",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 15.28
         },
         {
@@ -1070,6 +1349,12 @@
           "status": "Q",
           "pts": 6.85,
           "proj": 9.03,
+          "game": {
+            "state": "pre",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 10.85
         },
         {
@@ -1080,6 +1365,12 @@
           "status": null,
           "pts": 14.75,
           "proj": 6.33,
+          "game": {
+            "state": "pre",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 6.44
         },
         {
@@ -1090,6 +1381,12 @@
           "status": null,
           "pts": 12.47,
           "proj": 15.6,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 12.37
         },
         {
@@ -1100,6 +1397,12 @@
           "status": null,
           "pts": 10.17,
           "proj": 12.91,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 7.97
         },
         {
@@ -1110,6 +1413,12 @@
           "status": null,
           "pts": 7.89,
           "proj": 10.25,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 13.89
         },
         {
@@ -1120,6 +1429,12 @@
           "status": null,
           "pts": 5.6,
           "proj": 7.55,
+          "game": {
+            "state": "pre",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 9.49
         },
         {
@@ -1130,6 +1445,12 @@
           "status": null,
           "pts": 6.53,
           "proj": 9.65,
+          "game": {
+            "state": "pre",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 9.65
         },
         {
@@ -1140,6 +1461,12 @@
           "status": null,
           "pts": 6.83,
           "proj": 8.58,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 8.58
         },
         {
@@ -1150,6 +1477,12 @@
           "status": "O",
           "pts": 7.08,
           "proj": 8.79,
+          "game": {
+            "state": "pre",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 8.79
         },
         {
@@ -1160,6 +1493,9 @@
           "status": null,
           "pts": 7.33,
           "proj": 9.01,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 9.01
         },
         {
@@ -1170,6 +1506,12 @@
           "status": null,
           "pts": 7.58,
           "proj": 9.23,
+          "game": {
+            "state": "pre",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 9.23
         },
         {
@@ -1180,6 +1522,12 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 9.44,
+          "game": {
+            "state": "pre",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 9.44
         }
       ],
@@ -1192,6 +1540,12 @@
           "status": null,
           "pts": 6.54,
           "proj": 19.54,
+          "game": {
+            "state": "pre",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 6.13
         },
         {
@@ -1202,6 +1556,12 @@
           "status": null,
           "pts": 14.95,
           "proj": 16.39,
+          "game": {
+            "state": "pre",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 12.7
         },
         {
@@ -1212,6 +1572,12 @@
           "status": null,
           "pts": 12.5,
           "proj": 13.28,
+          "game": {
+            "state": "pre",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 7.82
         },
         {
@@ -1222,6 +1588,12 @@
           "status": "Q",
           "pts": 10.09,
           "proj": 10.13,
+          "game": {
+            "state": "pre",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 14.39
         },
         {
@@ -1232,6 +1604,12 @@
           "status": null,
           "pts": 7.64,
           "proj": 7.03,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 9.51
         },
         {
@@ -1242,6 +1620,12 @@
           "status": null,
           "pts": 16.05,
           "proj": 17.81,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 16.08
         },
         {
@@ -1252,6 +1636,12 @@
           "status": null,
           "pts": 13.6,
           "proj": 14.71,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 11.2
         },
         {
@@ -1262,6 +1652,12 @@
           "status": null,
           "pts": 11.19,
           "proj": 11.56,
+          "game": {
+            "state": "pre",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 6.28
         },
         {
@@ -1272,6 +1668,12 @@
           "status": null,
           "pts": 8.74,
           "proj": 8.45,
+          "game": {
+            "state": "pre",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 12.89
         },
         {
@@ -1282,6 +1684,12 @@
           "status": null,
           "pts": 4.74,
           "proj": 6.27,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 6.27
         },
         {
@@ -1292,6 +1700,12 @@
           "status": null,
           "pts": 7.17,
           "proj": 9.04,
+          "game": {
+            "state": "pre",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 9.04
         },
         {
@@ -1302,6 +1716,9 @@
           "status": "O",
           "pts": 7.42,
           "proj": 9.26,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 9.26
         },
         {
@@ -1312,6 +1729,12 @@
           "status": null,
           "pts": 7.66,
           "proj": 9.48,
+          "game": {
+            "state": "pre",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 9.48
         },
         {
@@ -1322,6 +1745,12 @@
           "status": null,
           "pts": 7.91,
           "proj": 9.7,
+          "game": {
+            "state": "pre",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 9.7
         },
         {
@@ -1332,6 +1761,12 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 9.91,
+          "game": {
+            "state": "pre",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 9.91
         }
       ],
@@ -1344,6 +1779,12 @@
           "status": null,
           "pts": 5.53,
           "proj": 11.35,
+          "game": {
+            "state": "pre",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 13.18
         },
         {
@@ -1354,6 +1795,9 @@
           "status": null,
           "pts": 12.97,
           "proj": 6.92,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 8.95
         },
         {
@@ -1364,6 +1808,12 @@
           "status": null,
           "pts": 10.83,
           "proj": 12.87,
+          "game": {
+            "state": "pre",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 14.63
         },
         {
@@ -1374,6 +1824,12 @@
           "status": "Q",
           "pts": 8.66,
           "proj": 8.44,
+          "game": {
+            "state": "pre",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 10.4
         },
         {
@@ -1384,6 +1840,12 @@
           "status": null,
           "pts": 6.51,
           "proj": 14.39,
+          "game": {
+            "state": "pre",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 6.21
         },
         {
@@ -1394,6 +1856,12 @@
           "status": null,
           "pts": 13.95,
           "proj": 9.96,
+          "game": {
+            "state": "pre",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 11.85
         },
         {
@@ -1404,6 +1872,12 @@
           "status": null,
           "pts": 11.81,
           "proj": 5.53,
+          "game": {
+            "state": "pre",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 7.66
         },
         {
@@ -1414,6 +1888,12 @@
           "status": null,
           "pts": 9.64,
           "proj": 11.48,
+          "game": {
+            "state": "pre",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 13.31
         },
         {
@@ -1424,6 +1904,12 @@
           "status": null,
           "pts": 7.5,
           "proj": 7.06,
+          "game": {
+            "state": "pre",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 9.11
         },
         {
@@ -1434,6 +1920,12 @@
           "status": null,
           "pts": 5.14,
           "proj": 8.55,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 8.55
         },
         {
@@ -1444,6 +1936,12 @@
           "status": null,
           "pts": 11.54,
           "proj": 9.76,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 9.76
         },
         {
@@ -1454,6 +1952,12 @@
           "status": "O",
           "pts": 11.78,
           "proj": 9.97,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 9.97
         },
         {
@@ -1464,6 +1968,12 @@
           "status": null,
           "pts": 4.03,
           "proj": 10.19,
+          "game": {
+            "state": "pre",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 10.19
         },
         {
@@ -1474,6 +1984,12 @@
           "status": null,
           "pts": 4.28,
           "proj": 10.41,
+          "game": {
+            "state": "pre",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 10.41
         },
         {
@@ -1484,6 +2000,12 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 3.63,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 3.63
         }
       ],
@@ -1496,6 +2018,12 @@
           "status": null,
           "pts": 11.78,
           "proj": 14.03,
+          "game": {
+            "state": "pre",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 5.77
         },
         {
@@ -1506,6 +2034,12 @@
           "status": null,
           "pts": 8.7,
           "proj": 9.21,
+          "game": {
+            "state": "pre",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 12.08
         },
         {
@@ -1516,6 +2050,12 @@
           "status": null,
           "pts": 19.3,
           "proj": 15.69,
+          "game": {
+            "state": "pre",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 7.39
         },
         {
@@ -1526,6 +2066,12 @@
           "status": "Q",
           "pts": 16.26,
           "proj": 10.87,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 13.71
         },
         {
@@ -1536,6 +2082,12 @@
           "status": null,
           "pts": 13.17,
           "proj": 6.08,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 9.01
         },
         {
@@ -1546,6 +2098,12 @@
           "status": null,
           "pts": 10.13,
           "proj": 12.52,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 15.33
         },
         {
@@ -1556,6 +2114,12 @@
           "status": null,
           "pts": 7.05,
           "proj": 7.73,
+          "game": {
+            "state": "pre",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 10.64
         },
         {
@@ -1566,6 +2130,12 @@
           "status": null,
           "pts": 17.65,
           "proj": 14.18,
+          "game": {
+            "state": "pre",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z"
+          },
           "orig_proj": 5.91
         },
         {
@@ -1576,6 +2146,12 @@
           "status": null,
           "pts": 14.56,
           "proj": 9.39,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 12.26
         },
         {
@@ -1586,6 +2162,12 @@
           "status": null,
           "pts": 10.94,
           "proj": 9.9,
+          "game": {
+            "state": "pre",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z"
+          },
           "orig_proj": 9.9
         },
         {
@@ -1596,6 +2178,9 @@
           "status": null,
           "pts": 7.5,
           "proj": 9.49,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 9.49
         },
         {
@@ -1606,6 +2191,12 @@
           "status": "O",
           "pts": 7.75,
           "proj": 9.71,
+          "game": {
+            "state": "pre",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 9.71
         },
         {
@@ -1616,6 +2207,12 @@
           "status": null,
           "pts": 8.0,
           "proj": 9.93,
+          "game": {
+            "state": "pre",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z"
+          },
           "orig_proj": 9.93
         },
         {
@@ -1626,6 +2223,12 @@
           "status": null,
           "pts": 8.25,
           "proj": 10.14,
+          "game": {
+            "state": "pre",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 10.14
         },
         {
@@ -1636,6 +2239,12 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 10.36,
+          "game": {
+            "state": "pre",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z"
+          },
           "orig_proj": 10.36
         }
       ]
@@ -1650,6 +2259,14 @@
           "status": null,
           "pts": 7.18,
           "proj": 7.11,
+          "game": {
+            "state": "post",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 20,
+            "opp_score": 23
+          },
           "orig_proj": 9.45
         },
         {
@@ -1660,6 +2277,15 @@
           "status": null,
           "pts": 16.23,
           "proj": 16.72,
+          "game": {
+            "state": "in",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 21,
+            "opp_score": 7,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 6.68
         },
         {
@@ -1670,6 +2296,12 @@
           "status": null,
           "pts": 13.62,
           "proj": 13.96,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 16.21
         },
         {
@@ -1680,6 +2312,14 @@
           "status": "Q",
           "pts": 10.98,
           "proj": 11.15,
+          "game": {
+            "state": "post",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 23,
+            "opp_score": 20
+          },
           "orig_proj": 13.44
         },
         {
@@ -1690,6 +2330,9 @@
           "status": null,
           "pts": 8.37,
           "proj": 8.38,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 10.7
         },
         {
@@ -1700,6 +2343,14 @@
           "status": null,
           "pts": 17.45,
           "proj": 17.99,
+          "game": {
+            "state": "post",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 24,
+            "opp_score": 17
+          },
           "orig_proj": 7.93
         },
         {
@@ -1710,6 +2361,14 @@
           "status": null,
           "pts": 14.81,
           "proj": 15.22,
+          "game": {
+            "state": "post",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 17,
+            "opp_score": 24
+          },
           "orig_proj": 17.46
         },
         {
@@ -1720,6 +2379,14 @@
           "status": null,
           "pts": 12.2,
           "proj": 12.42,
+          "game": {
+            "state": "post",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 31,
+            "opp_score": 10
+          },
           "orig_proj": 14.69
         },
         {
@@ -1730,6 +2397,14 @@
           "status": null,
           "pts": 9.56,
           "proj": 9.65,
+          "game": {
+            "state": "post",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 10,
+            "opp_score": 31
+          },
           "orig_proj": 11.94
         },
         {
@@ -1740,6 +2415,15 @@
           "status": null,
           "pts": 6.68,
           "proj": 4.67,
+          "game": {
+            "state": "in",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 14,
+            "opp_score": 13,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 4.67
         },
         {
@@ -1750,6 +2434,15 @@
           "status": null,
           "pts": 11.04,
           "proj": 8.39,
+          "game": {
+            "state": "in",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 13,
+            "opp_score": 14,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 8.39
         },
         {
@@ -1760,6 +2453,15 @@
           "status": "O",
           "pts": 11.29,
           "proj": 8.61,
+          "game": {
+            "state": "in",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 7,
+            "opp_score": 21,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 8.61
         },
         {
@@ -1770,6 +2472,12 @@
           "status": null,
           "pts": 11.54,
           "proj": 8.83,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 8.83
         },
         {
@@ -1780,6 +2488,12 @@
           "status": null,
           "pts": 11.78,
           "proj": 9.04,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 9.04
         },
         {
@@ -1790,6 +2504,12 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 9.26,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 9.26
         }
       ],
@@ -1802,6 +2522,15 @@
           "status": null,
           "pts": 7.75,
           "proj": 11.16,
+          "game": {
+            "state": "in",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 13,
+            "opp_score": 14,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 9.05
         },
         {
@@ -1812,6 +2541,15 @@
           "status": null,
           "pts": 5.89,
           "proj": 6.42,
+          "game": {
+            "state": "in",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 7,
+            "opp_score": 21,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 6.45
         },
         {
@@ -1822,6 +2560,12 @@
           "status": null,
           "pts": 12.29,
           "proj": 12.79,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 15.48
         },
         {
@@ -1832,6 +2576,12 @@
           "status": "Q",
           "pts": 10.43,
           "proj": 8.05,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 12.88
         },
         {
@@ -1842,6 +2592,12 @@
           "status": null,
           "pts": 8.59,
           "proj": 14.42,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 10.28
         },
         {
@@ -1852,6 +2608,14 @@
           "status": null,
           "pts": 6.73,
           "proj": 9.68,
+          "game": {
+            "state": "post",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 20,
+            "opp_score": 23
+          },
           "orig_proj": 7.64
         },
         {
@@ -1862,6 +2626,15 @@
           "status": null,
           "pts": 4.9,
           "proj": 16.01,
+          "game": {
+            "state": "in",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 21,
+            "opp_score": 7,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 16.7
         },
         {
@@ -1872,6 +2645,12 @@
           "status": null,
           "pts": 11.27,
           "proj": 11.31,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 14.07
         },
         {
@@ -1882,6 +2661,14 @@
           "status": null,
           "pts": 9.45,
           "proj": 6.56,
+          "game": {
+            "state": "post",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 23,
+            "opp_score": 20
+          },
           "orig_proj": 11.45
         },
         {
@@ -1892,6 +2679,9 @@
           "status": null,
           "pts": 5.3,
           "proj": 6.52,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 6.52
         },
         {
@@ -1902,6 +2692,14 @@
           "status": null,
           "pts": 8.38,
           "proj": 9.94,
+          "game": {
+            "state": "post",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 24,
+            "opp_score": 17
+          },
           "orig_proj": 9.94
         },
         {
@@ -1912,6 +2710,14 @@
           "status": "O",
           "pts": 8.62,
           "proj": 10.16,
+          "game": {
+            "state": "post",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 17,
+            "opp_score": 24
+          },
           "orig_proj": 10.16
         },
         {
@@ -1922,6 +2728,14 @@
           "status": null,
           "pts": 8.87,
           "proj": 10.37,
+          "game": {
+            "state": "post",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 31,
+            "opp_score": 10
+          },
           "orig_proj": 10.37
         },
         {
@@ -1932,6 +2746,14 @@
           "status": null,
           "pts": 9.12,
           "proj": 3.59,
+          "game": {
+            "state": "post",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 10,
+            "opp_score": 31
+          },
           "orig_proj": 3.59
         },
         {
@@ -1942,6 +2764,15 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 3.81,
+          "game": {
+            "state": "in",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 14,
+            "opp_score": 13,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 3.81
         }
       ],
@@ -1954,6 +2785,15 @@
           "status": null,
           "pts": 8.78,
           "proj": 16.64,
+          "game": {
+            "state": "in",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 21,
+            "opp_score": 7,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 16.64
         },
         {
@@ -1964,6 +2804,12 @@
           "status": null,
           "pts": 6.51,
           "proj": 13.96,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 13.96
         },
         {
@@ -1974,6 +2820,14 @@
           "status": null,
           "pts": 14.32,
           "proj": 11.31,
+          "game": {
+            "state": "post",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 23,
+            "opp_score": 20
+          },
           "orig_proj": 11.31
         },
         {
@@ -1984,6 +2838,9 @@
           "status": "Q",
           "pts": 12.05,
           "proj": 8.62,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 8.62
         },
         {
@@ -1994,6 +2851,14 @@
           "status": null,
           "pts": 9.81,
           "proj": 5.97,
+          "game": {
+            "state": "post",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 24,
+            "opp_score": 17
+          },
           "orig_proj": 5.97
         },
         {
@@ -2004,6 +2869,14 @@
           "status": null,
           "pts": 7.54,
           "proj": 15.17,
+          "game": {
+            "state": "post",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 17,
+            "opp_score": 24
+          },
           "orig_proj": 15.17
         },
         {
@@ -2014,6 +2887,14 @@
           "status": null,
           "pts": 5.3,
           "proj": 12.52,
+          "game": {
+            "state": "post",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 31,
+            "opp_score": 10
+          },
           "orig_proj": 12.52
         },
         {
@@ -2024,6 +2905,14 @@
           "status": null,
           "pts": 13.07,
           "proj": 9.83,
+          "game": {
+            "state": "post",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 10,
+            "opp_score": 31
+          },
           "orig_proj": 9.83
         },
         {
@@ -2034,6 +2923,15 @@
           "status": null,
           "pts": 10.82,
           "proj": 7.18,
+          "game": {
+            "state": "in",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 14,
+            "opp_score": 13,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 7.18
         },
         {
@@ -2044,6 +2942,15 @@
           "status": null,
           "pts": 4.87,
           "proj": 8.29,
+          "game": {
+            "state": "in",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 13,
+            "opp_score": 14,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 8.29
         },
         {
@@ -2054,6 +2961,15 @@
           "status": null,
           "pts": 11.38,
           "proj": 8.84,
+          "game": {
+            "state": "in",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 7,
+            "opp_score": 21,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 8.84
         },
         {
@@ -2064,6 +2980,12 @@
           "status": "O",
           "pts": 11.62,
           "proj": 9.06,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 9.06
         },
         {
@@ -2074,6 +2996,12 @@
           "status": null,
           "pts": 11.87,
           "proj": 9.28,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 9.28
         },
         {
@@ -2084,6 +3012,12 @@
           "status": null,
           "pts": 4.12,
           "proj": 9.49,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 9.49
         },
         {
@@ -2094,6 +3028,14 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 9.71,
+          "game": {
+            "state": "post",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 20,
+            "opp_score": 23
+          },
           "orig_proj": 9.71
         }
       ],
@@ -2106,6 +3048,14 @@
           "status": null,
           "pts": 10.39,
           "proj": 14.31,
+          "game": {
+            "state": "post",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 31,
+            "opp_score": 10
+          },
           "orig_proj": 7.59
         },
         {
@@ -2116,6 +3066,14 @@
           "status": null,
           "pts": 8.4,
           "proj": 11.71,
+          "game": {
+            "state": "post",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 10,
+            "opp_score": 31
+          },
           "orig_proj": 14.32
         },
         {
@@ -2126,6 +3084,15 @@
           "status": null,
           "pts": 6.38,
           "proj": 9.15,
+          "game": {
+            "state": "in",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 14,
+            "opp_score": 13,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 9.32
         },
         {
@@ -2136,6 +3103,15 @@
           "status": "Q",
           "pts": 13.32,
           "proj": 6.56,
+          "game": {
+            "state": "in",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 13,
+            "opp_score": 14,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 16.05
         },
         {
@@ -2146,6 +3122,15 @@
           "status": null,
           "pts": 11.3,
           "proj": 15.48,
+          "game": {
+            "state": "in",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 7,
+            "opp_score": 21,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 11.05
         },
         {
@@ -2156,6 +3141,12 @@
           "status": null,
           "pts": 9.31,
           "proj": 12.88,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 6.01
         },
         {
@@ -2166,6 +3157,12 @@
           "status": null,
           "pts": 7.29,
           "proj": 10.33,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 12.78
         },
         {
@@ -2176,6 +3173,12 @@
           "status": null,
           "pts": 5.29,
           "proj": 7.73,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 7.74
         },
         {
@@ -2186,6 +3189,14 @@
           "status": null,
           "pts": 12.22,
           "proj": 16.65,
+          "game": {
+            "state": "post",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 20,
+            "opp_score": 23
+          },
           "orig_proj": 14.54
         },
         {
@@ -2196,6 +3207,15 @@
           "status": null,
           "pts": 10.67,
           "proj": 9.65,
+          "game": {
+            "state": "in",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 21,
+            "opp_score": 7,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 9.65
         },
         {
@@ -2206,6 +3226,12 @@
           "status": null,
           "pts": 7.34,
           "proj": 8.58,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 8.58
         },
         {
@@ -2216,6 +3242,14 @@
           "status": "O",
           "pts": 7.59,
           "proj": 8.79,
+          "game": {
+            "state": "post",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 23,
+            "opp_score": 20
+          },
           "orig_proj": 8.79
         },
         {
@@ -2226,6 +3260,9 @@
           "status": null,
           "pts": 7.84,
           "proj": 9.01,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 9.01
         },
         {
@@ -2236,6 +3273,14 @@
           "status": null,
           "pts": 8.09,
           "proj": 9.23,
+          "game": {
+            "state": "post",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 24,
+            "opp_score": 17
+          },
           "orig_proj": 9.23
         },
         {
@@ -2246,6 +3291,14 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 9.44,
+          "game": {
+            "state": "post",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 17,
+            "opp_score": 24
+          },
           "orig_proj": 9.44
         }
       ],
@@ -2258,6 +3311,14 @@
           "status": null,
           "pts": 19.86,
           "proj": 16.31,
+          "game": {
+            "state": "post",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 10,
+            "opp_score": 31
+          },
           "orig_proj": 8.88
         },
         {
@@ -2268,6 +3329,15 @@
           "status": null,
           "pts": 16.7,
           "proj": 13.29,
+          "game": {
+            "state": "in",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 14,
+            "opp_score": 13,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 14.84
         },
         {
@@ -2278,6 +3348,15 @@
           "status": null,
           "pts": 13.59,
           "proj": 10.31,
+          "game": {
+            "state": "in",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 13,
+            "opp_score": 14,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 10.41
         },
         {
@@ -2288,6 +3367,15 @@
           "status": "Q",
           "pts": 10.43,
           "proj": 7.29,
+          "game": {
+            "state": "in",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 7,
+            "opp_score": 21,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 5.95
         },
         {
@@ -2298,6 +3386,12 @@
           "status": null,
           "pts": 7.32,
           "proj": 17.68,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 11.94
         },
         {
@@ -2308,6 +3402,12 @@
           "status": null,
           "pts": 18.17,
           "proj": 14.66,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 7.48
         },
         {
@@ -2318,6 +3418,12 @@
           "status": null,
           "pts": 15.01,
           "proj": 11.67,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 13.48
         },
         {
@@ -2328,6 +3434,14 @@
           "status": null,
           "pts": 11.9,
           "proj": 8.65,
+          "game": {
+            "state": "post",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 20,
+            "opp_score": 23
+          },
           "orig_proj": 9.01
         },
         {
@@ -2338,6 +3452,15 @@
           "status": null,
           "pts": 8.72,
           "proj": 19.04,
+          "game": {
+            "state": "in",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 21,
+            "opp_score": 7,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 15.01
         },
         {
@@ -2348,6 +3471,12 @@
           "status": null,
           "pts": 8.89,
           "proj": 6.27,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 6.27
         },
         {
@@ -2358,6 +3487,14 @@
           "status": null,
           "pts": 7.68,
           "proj": 9.04,
+          "game": {
+            "state": "post",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 23,
+            "opp_score": 20
+          },
           "orig_proj": 9.04
         },
         {
@@ -2368,6 +3505,9 @@
           "status": "O",
           "pts": 7.93,
           "proj": 9.26,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 9.26
         },
         {
@@ -2378,6 +3518,14 @@
           "status": null,
           "pts": 8.18,
           "proj": 9.48,
+          "game": {
+            "state": "post",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 24,
+            "opp_score": 17
+          },
           "orig_proj": 9.48
         },
         {
@@ -2388,6 +3536,14 @@
           "status": null,
           "pts": 8.42,
           "proj": 9.7,
+          "game": {
+            "state": "post",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 17,
+            "opp_score": 24
+          },
           "orig_proj": 9.7
         },
         {
@@ -2398,6 +3554,14 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 9.91,
+          "game": {
+            "state": "post",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 31,
+            "opp_score": 10
+          },
           "orig_proj": 9.91
         }
       ],
@@ -2410,6 +3574,14 @@
           "status": null,
           "pts": 0.0,
           "proj": 13.3,
+          "game": {
+            "state": "post",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 23,
+            "opp_score": 20
+          },
           "orig_proj": 7.31
         },
         {
@@ -2420,6 +3592,9 @@
           "status": null,
           "pts": 0.0,
           "proj": 9.27,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 13.72
         },
         {
@@ -2430,6 +3605,14 @@
           "status": null,
           "pts": 0.0,
           "proj": 5.28,
+          "game": {
+            "state": "post",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 24,
+            "opp_score": 17
+          },
           "orig_proj": 8.95
         },
         {
@@ -2440,6 +3623,14 @@
           "status": "Q",
           "pts": 0.0,
           "proj": 10.66,
+          "game": {
+            "state": "post",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 17,
+            "opp_score": 24
+          },
           "orig_proj": 15.36
         },
         {
@@ -2450,6 +3641,14 @@
           "status": null,
           "pts": 0.0,
           "proj": 6.63,
+          "game": {
+            "state": "post",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 31,
+            "opp_score": 10
+          },
           "orig_proj": 10.6
         },
         {
@@ -2460,6 +3659,14 @@
           "status": null,
           "pts": 0.0,
           "proj": 12.04,
+          "game": {
+            "state": "post",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 10,
+            "opp_score": 31
+          },
           "orig_proj": 5.8
         },
         {
@@ -2470,6 +3677,15 @@
           "status": null,
           "pts": 0.0,
           "proj": 8.01,
+          "game": {
+            "state": "in",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 14,
+            "opp_score": 13,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 12.25
         },
         {
@@ -2480,6 +3696,15 @@
           "status": null,
           "pts": 0.0,
           "proj": 13.42,
+          "game": {
+            "state": "in",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 13,
+            "opp_score": 14,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 7.45
         },
         {
@@ -2490,6 +3715,15 @@
           "status": null,
           "pts": 0.0,
           "proj": 9.39,
+          "game": {
+            "state": "in",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 7,
+            "opp_score": 21,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 13.86
         },
         {
@@ -2500,6 +3734,12 @@
           "status": null,
           "pts": 9.28,
           "proj": 8.55,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 8.55
         },
         {
@@ -2510,6 +3750,12 @@
           "status": null,
           "pts": 4.05,
           "proj": 9.76,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 9.76
         },
         {
@@ -2520,6 +3766,12 @@
           "status": "O",
           "pts": 4.3,
           "proj": 9.97,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 9.97
         },
         {
@@ -2530,6 +3782,14 @@
           "status": null,
           "pts": 4.54,
           "proj": 10.19,
+          "game": {
+            "state": "post",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 20,
+            "opp_score": 23
+          },
           "orig_proj": 10.19
         },
         {
@@ -2540,6 +3800,15 @@
           "status": null,
           "pts": 4.79,
           "proj": 10.41,
+          "game": {
+            "state": "in",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 21,
+            "opp_score": 7,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 10.41
         },
         {
@@ -2550,6 +3819,12 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 3.63,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 3.63
         }
       ],
@@ -2562,6 +3837,15 @@
           "status": null,
           "pts": 7.16,
           "proj": 6.44,
+          "game": {
+            "state": "in",
+            "opp": "JAX",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 14,
+            "opp_score": 13,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 8.41
         },
         {
@@ -2572,6 +3856,15 @@
           "status": null,
           "pts": 15.28,
           "proj": 13.0,
+          "game": {
+            "state": "in",
+            "opp": "TEN",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 13,
+            "opp_score": 14,
+            "clock": "Q3 8:12"
+          },
           "orig_proj": 14.14
         },
         {
@@ -2582,6 +3875,15 @@
           "status": null,
           "pts": 12.94,
           "proj": 8.13,
+          "game": {
+            "state": "in",
+            "opp": "ATL",
+            "home": false,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 7,
+            "opp_score": 21,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 9.88
         },
         {
@@ -2592,6 +3894,12 @@
           "status": "Q",
           "pts": 10.57,
           "proj": 14.69,
+          "game": {
+            "state": "pre",
+            "opp": "MIN",
+            "home": false,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 5.59
         },
         {
@@ -2602,6 +3910,12 @@
           "status": null,
           "pts": 8.23,
           "proj": 9.82,
+          "game": {
+            "state": "pre",
+            "opp": "DET",
+            "home": true,
+            "kickoff": "2026-12-27T21:25Z"
+          },
           "orig_proj": 11.35
         },
         {
@@ -2612,6 +3926,12 @@
           "status": null,
           "pts": 5.86,
           "proj": 16.37,
+          "game": {
+            "state": "pre",
+            "opp": "CHI",
+            "home": false,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 7.06
         },
         {
@@ -2622,6 +3942,14 @@
           "status": null,
           "pts": 14.01,
           "proj": 11.5,
+          "game": {
+            "state": "post",
+            "opp": "LAR",
+            "home": false,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 20,
+            "opp_score": 23
+          },
           "orig_proj": 12.83
         },
         {
@@ -2632,6 +3960,15 @@
           "status": null,
           "pts": 11.64,
           "proj": 6.59,
+          "game": {
+            "state": "in",
+            "opp": "BUF",
+            "home": true,
+            "kickoff": "2026-12-27T18:00Z",
+            "score": 21,
+            "opp_score": 7,
+            "clock": "Q2 1:45"
+          },
           "orig_proj": 8.54
         },
         {
@@ -2642,6 +3979,12 @@
           "status": null,
           "pts": 9.31,
           "proj": 13.16,
+          "game": {
+            "state": "pre",
+            "opp": "PHI",
+            "home": true,
+            "kickoff": "2026-12-28T01:20Z"
+          },
           "orig_proj": 14.3
         },
         {
@@ -2652,6 +3995,14 @@
           "status": null,
           "pts": 7.08,
           "proj": 9.9,
+          "game": {
+            "state": "post",
+            "opp": "SEA",
+            "home": true,
+            "kickoff": "2026-12-26T21:30Z",
+            "score": 23,
+            "opp_score": 20
+          },
           "orig_proj": 9.9
         },
         {
@@ -2662,6 +4013,9 @@
           "status": null,
           "pts": 8.02,
           "proj": 9.49,
+          "game": {
+            "state": "bye"
+          },
           "orig_proj": 9.49
         },
         {
@@ -2672,6 +4026,14 @@
           "status": "O",
           "pts": 8.26,
           "proj": 9.71,
+          "game": {
+            "state": "post",
+            "opp": "SF",
+            "home": false,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 24,
+            "opp_score": 17
+          },
           "orig_proj": 9.71
         },
         {
@@ -2682,6 +4044,14 @@
           "status": null,
           "pts": 8.51,
           "proj": 9.93,
+          "game": {
+            "state": "post",
+            "opp": "HOU",
+            "home": true,
+            "kickoff": "2026-12-25T18:00Z",
+            "score": 17,
+            "opp_score": 24
+          },
           "orig_proj": 9.93
         },
         {
@@ -2692,6 +4062,14 @@
           "status": null,
           "pts": 8.76,
           "proj": 10.14,
+          "game": {
+            "state": "post",
+            "opp": "CAR",
+            "home": false,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 31,
+            "opp_score": 10
+          },
           "orig_proj": 10.14
         },
         {
@@ -2702,6 +4080,14 @@
           "status": "IR",
           "pts": 0.0,
           "proj": 10.36,
+          "game": {
+            "state": "post",
+            "opp": "KC",
+            "home": true,
+            "kickoff": "2026-12-25T21:30Z",
+            "score": 10,
+            "opp_score": 31
+          },
           "orig_proj": 10.36
         }
       ]
@@ -2710,5 +4096,5 @@
   "frozen_weeks": [
     15
   ],
-  "updated_at": "2026-12-15T23:27:02+00:00"
+  "updated_at": "2026-12-18T02:22:41+00:00"
 }

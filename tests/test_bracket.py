@@ -444,6 +444,25 @@ def test_lineups_come_through_in_yahoo_order_with_injury_tags():
     assert not any("player_key" in p for p in players)
 
 
+def test_players_carry_their_nfl_game_state():
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=15, scores={15: R1}, proj={15: {t: 100.0 for t in SEED_TEAM_IDS.values()}})
+        asked = []
+        games = {"HOU": {"state": "post", "opp": "SF", "score": 24, "opp_score": 17},
+                 "SF": {"state": "in", "opp": "HOU", "clock": "Q2 4:55"}, "KC": {"state": "pre", "opp": "CAR"}}
+        data = update.build(update.Fixtures(folder), _config(), today="2026-12-18",
+                            games=lambda season, week: asked.append((season, week)) or games)
+        plain = update.build(update.Fixtures(folder), _config(), today="2026-12-18")
+    assert asked == [(2026, 15)]          # only the week being read, never future weeks
+    players = [p for team in data["rosters"]["15"].values() for p in team]
+    want = lambda p: games.get(p["nfl"].upper(), {"state": "bye"})
+    assert all(p["game"] == want(p) for p in players)
+    assert {p["game"]["state"] for p in players} >= {"post", "in", "pre", "bye"}
+    assert not any("game" in p for team in plain["rosters"]["15"].values() for p in team)
+    assert update.NFL_ABBR.get("WAS") == "WSH"
+
+
 def test_original_projection_locks_when_the_week_kicks_off():
     tids = list(SEED_TEAM_IDS.values())
     with tempfile.TemporaryDirectory() as tmp:

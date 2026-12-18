@@ -9,7 +9,7 @@
 <link rel="icon" href="league-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Barlow:wght@400;500;600;800&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   /* Same palette as index.html */
   :root {
@@ -72,7 +72,7 @@
 
   /* Projection numbers: original faded, current green/red if it moved */
   .orig { opacity: 0.55; }
-  .projs .orig, .mproj .orig, .projline .orig { margin-right: 0.4em; }
+  .projs .orig, .projline .orig { margin-right: 0.4em; }
   .up { color: var(--up); font-weight: 600; }
   .down { color: var(--down); font-weight: 600; }
 
@@ -85,11 +85,7 @@
   .lineup td.pos, .lineup th.pos { text-align: center; width: 4.4rem; background: rgba(233, 165, 60, 0.28); font: 700 0.95rem/1 var(--num); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
   .lineup .pts { font: 700 1.2rem/1 var(--num); }
   .lineup .pts.zero { opacity: 0.5; }
-  .lineup .proj { display: flex; flex-direction: column; gap: 0.15rem; font: 500 0.95rem/1.1 var(--num); }
-  .lineup .proj .orig { font-size: 0.85rem; }
   .lineup td.b { text-align: right; }
-  .lineup td.b .proj { align-items: flex-end; }
-  .lineup td.a .proj { align-items: flex-end; }
   .player .pname { font-weight: 600; line-height: 1.2; }
   .player .pmeta { font-size: 0.8rem; color: var(--ink-soft); }
   .tag { display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.35rem; border-radius: 4px; font: 700 0.75rem/1.2 var(--num); background: var(--orange); color: var(--paper); vertical-align: 0.1em; }
@@ -99,24 +95,29 @@
   .lineup tr.total .pts { font-size: 1.35rem; }
   .lineup tr.benchhead td { font: 400 1.2rem/1 var(--display); color: var(--avocado); background: var(--paper); padding: 1.4rem 0.6rem 0.5rem; border-top: 3px solid var(--charcoal); border-bottom: 2px solid var(--ink); }
   .lineup tr.benched td:not(.pos) { opacity: 0.75; }
-  .mproj { display: none; }
+
+  /* Each player's NFL game: not started (faded, no points yet), live (bolder), final (regular) */
+  .lineup td.g-pre, .lineup td.g-bye, .lineup tr.benched td.g-pre, .lineup tr.benched td.g-bye { opacity: 0.45; }
+  .lineup td.g-in .pname { font-weight: 800; }
+  .lineup td.g-in .pts { font-weight: 800; }
+  .lineup td.g-post .pts { font-weight: 500; }
+  .player .pgame { font: 500 0.8rem/1.2 var(--num); color: var(--ink-soft); margin-top: 0.1rem; }
+  .g-in .pgame { color: var(--ink); font-weight: 700; }
+  .gstate { font: 700 0.7rem/1 var(--num); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); margin-top: 0.2rem; }
+  .g-in .gstate { color: var(--orange); }
 
   .msg { padding: 1.2rem 1.3rem; color: var(--ink-soft); }
   .note { margin-top: 1rem; font-size: 0.85rem; color: var(--ink-soft); }
   .error { margin-top: 2rem; padding: 1rem 1.2rem; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); max-width: 60ch; }
 
-  /* Phones: drop the projection columns and tuck the projection under the points */
+  /* Phones */
   @media (max-width: 680px) {
     .board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 1rem; }
     .scores { grid-column: 1 / -1; grid-row: 2; }
     .team, .team.right { flex-direction: column; text-align: center; }
     .team .logo { width: 52px; height: 52px; }
-    .lineup .projcol { display: none; }
     .player .pname { overflow-wrap: break-word; hyphens: auto; }
     .tag { margin-left: 0.2rem; }
-    .mproj { display: flex; flex-direction: column; font: 500 0.75rem/1.15 var(--num); margin-top: 0.15rem; }
-    .mproj .orig { margin-right: 0; }
-    td.a .mproj { align-items: flex-end; }
     .lineup td, .lineup th { padding-left: 0.35rem; padding-right: 0.35rem; }
     .lineup .num { width: 3.4rem; }
     .lineup td.pos, .lineup th.pos { width: 2.9rem; font-size: 0.8rem; }
@@ -124,6 +125,7 @@
     .scores { gap: 0.25rem 0.6rem; }
     .places { flex-basis: 100%; }
     .player .pmeta { display: none; }
+    .player .pgame { font-size: 0.7rem; }
     .player .pname { font-size: 0.9rem; }
   }
 </style>
@@ -143,6 +145,8 @@
   const REFRESH_MS = 5 * 60 * 1000;
   const BENCH = new Set(["BN", "IR"]);
   const STATE_TEXT = { final: "Final", live: "Live", upcoming: "Not started" };
+  // A player's own NFL game. Shown under their points; nothing for a game that hasn't started.
+  const GAME_TEXT = { in: "Live", post: "Final", bye: "Bye" };
 
   if (DEMO) document.getElementById("back").href = "./?demo";
 
@@ -228,34 +232,67 @@
       teamBlock(data, b, game, "right"));
   }
 
-  // One side of a lineup row. side "a" reads Player | Proj | Pts, side "b" reads Pts | Proj | Player.
-  function playerCells(p, side) {
-    if (!p) {
-      const blank = [el("td", { class: `${side} player empty` }, el("div", { class: "pname", text: "" })),
-                     el("td", { class: `${side} num projcol` }), el("td", { class: `${side} num` })];
-      return side === "a" ? blank : blank.reverse();
-    }
-    const out = ["O", "IR", "SUSP", "PUP-R", "PUP-P", "NA", "NFI-R"].includes(p.status);
-    const player = el("td", { class: `${side} player` },
-      el("div", { class: "pname" }, p.name || "Empty", p.status ? el("span", { class: `tag${out ? " out" : ""}`, title: "Injury status", text: p.status }) : null),
-      el("div", { class: "pmeta", text: [p.nfl, p.pos].filter(Boolean).join(" · ") }));
-    const projCell = el("td", { class: `${side} num projcol` }, el("div", { class: "proj" }, projParts(p.orig_proj, p.proj)));
-    const pts = p.pts ?? 0;
-    const ptsCell = el("td", { class: `${side} num` },
-      el("div", { class: `pts${pts === 0 ? " zero" : ""}`, text: fmt(pts) }),
-      el("div", { class: "mproj", title: "Projected" }, projParts(p.orig_proj, p.proj)));
-    return side === "a" ? [player, projCell, ptsCell] : [ptsCell, projCell, player];
+  // One side of a lineup row. side "a" reads Player | Pts, side "b" reads Pts | Player.
+  // A player's NFL game state: from the data when the updater had the schedule,
+  // otherwise from the fantasy week (a finished week means every game is over).
+  function gameState(p, weekStatus) {
+    if (p.game) return typeof p.game === "string" ? p.game : p.game.state;
+    if (weekStatus === "final") return "post";
+    if (weekStatus === "upcoming") return "pre";
+    return null;
   }
 
-  function lineupRows(listA, listB, cls) {
+  // The line under a player, like Yahoo's: "Sun 1:00 PM vs CIN", "Q2 4:55 · 21-7 @ LAC", "W 24-17 vs CIN" (the points say Final).
+  function gameLine(p) {
+    const g = p.game;
+    if (!g || typeof g !== "object") return null;
+    if (g.state === "bye") return "Bye week";
+    const opp = g.opp ? `${g.home ? "vs" : "@"} ${g.opp}` : "";
+    const score = g.score != null && g.opp_score != null ? `${g.score}-${g.opp_score}` : "";
+    if (g.state === "pre") {
+      const when = g.kickoff ? new Date(g.kickoff) : null;
+      const time = when && !isNaN(when)
+        ? when.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }) : "";
+      return [time, opp].filter(Boolean).join(" ");
+    }
+    if (g.state === "in") return [g.clock, [score, opp].filter(Boolean).join(" ")].filter(Boolean).join(" · ");
+    if (g.state === "post") {
+      const wl = score ? (g.score > g.opp_score ? "W " : g.score < g.opp_score ? "L " : "T ") : "";
+      return `${wl}${score} ${opp}`.trim();
+    }
+    return null;
+  }
+
+  function playerCells(p, side, weekStatus) {
+    if (!p) {
+      const blank = [el("td", { class: `${side} player empty` }, el("div", { class: "pname", text: "" })),
+                     el("td", { class: `${side} num` })];
+      return side === "a" ? blank : blank.reverse();
+    }
+    const g = gameState(p, weekStatus);
+    const gc = g ? ` g-${g}` : "";
+    const out = ["O", "IR", "SUSP", "PUP-R", "PUP-P", "NA", "NFI-R"].includes(p.status);
+    const player = el("td", { class: `${side} player${gc}` },
+      el("div", { class: "pname" }, p.name || "Empty", p.status ? el("span", { class: `tag${out ? " out" : ""}`, title: "Injury status", text: p.status }) : null),
+      el("div", { class: "pmeta", text: [p.nfl, p.pos].filter(Boolean).join(" · ") }),
+      gameLine(p) ? el("div", { class: "pgame", text: gameLine(p) }) : null);
+    const notYet = g === "pre" || g === "bye";
+    const pts = p.pts ?? 0;
+    const ptsCell = el("td", { class: `${side} num${gc}` },
+      el("div", { class: `pts${pts === 0 && !notYet ? " zero" : ""}`, text: notYet ? "–" : fmt(pts) }),
+      GAME_TEXT[g] ? el("div", { class: "gstate", text: GAME_TEXT[g] }) : null);
+    return side === "a" ? [player, ptsCell] : [ptsCell, player];
+  }
+
+  function lineupRows(listA, listB, cls, weekStatus) {
     const rows = [];
     const n = Math.max(listA.length, listB.length);
     for (let i = 0; i < n; i++) {
       const pa = listA[i], pb = listB[i];
       rows.push(el("tr", { class: cls },
-        playerCells(pa, "a"),
+        playerCells(pa, "a", weekStatus),
         el("td", { class: "pos", text: (pa || pb).slot || "" }),
-        playerCells(pb, "b")));
+        playerCells(pb, "b", weekStatus)));
     }
     return rows;
   }
@@ -274,33 +311,28 @@
     const starters = (r) => (r || []).filter(p => !BENCH.has(p.slot));
     const bench = (r) => (r || []).filter(p => p.slot === "BN").concat((r || []).filter(p => p.slot === "IR"));
 
-    const total = (s) => s.team ? [s.pts ?? 0, s.orig_proj, s.proj] : [null, null, null];
-    const [pa, oa, ca] = total(a), [pb, ob, cb] = total(b);
+    const pa = a.team ? a.pts ?? 0 : null, pb = b.team ? b.pts ?? 0 : null;
     const totalRow = el("tr", { class: "total" },
       el("td", { class: "a player", text: "" }),
-      el("td", { class: "a num projcol" }, el("div", { class: "proj" }, a.team ? projParts(oa, ca) : null)),
       el("td", { class: "a num" }, el("div", { class: "pts", text: pa == null ? "–" : fmt(pa) })),
       el("td", { class: "pos", text: "Total" }),
       el("td", { class: "b num" }, el("div", { class: "pts", text: pb == null ? "–" : fmt(pb) })),
-      el("td", { class: "b num projcol" }, el("div", { class: "proj" }, b.team ? projParts(ob, cb) : null)),
       el("td", { class: "b player", text: "" }));
 
     // The bench always shows, in its own section under the starters' total.
     const benchList = [bench(ra), bench(rb)];
     const benchRows = benchList.some(l => l.length)
-      ? [el("tr", { class: "benchhead" }, el("td", { colspan: "7", text: "Bench" })), ...lineupRows(...benchList, "benched")]
+      ? [el("tr", { class: "benchhead" }, el("td", { colspan: "5", text: "Bench" })), ...lineupRows(...benchList, "benched", game.status)]
       : [];
 
     const table = el("table", { class: "lineup" },
       el("thead", {}, el("tr", {},
         el("th", { scope: "col", text: "Player" }),
-        el("th", { scope: "col", class: "num projcol", text: "Proj" }),
         el("th", { scope: "col", class: "num", text: "Pts" }),
         el("th", { scope: "col", class: "pos", text: "Pos" }),
         el("th", { scope: "col", class: "b num", text: "Pts" }),
-        el("th", { scope: "col", class: "b num projcol", text: "Proj" }),
         el("th", { scope: "col", class: "b", style: "text-align:right", text: "Player" }))),
-      el("tbody", {}, lineupRows(starters(ra), starters(rb), "starter"), totalRow),
+      el("tbody", {}, lineupRows(starters(ra), starters(rb), "starter", game.status), totalRow),
       benchRows.length ? el("tbody", { class: "bench" }, benchRows) : null);
     return el("section", { class: "panel" }, table);
   }
@@ -330,7 +362,7 @@
       el("section", { class: "panel" }, scoreboard(data, game)),
       game.unresolved ? el("p", { class: "note", text: "The week is over but Yahoo hasn't sent final scores for this game yet." }) : null,
       lineupPanel(data, game),
-      el("p", { class: "note", text: "Proj shows the original projection (faded) then the current one: green if it went up, red if it went down. Only starters count toward the score." }),
+      el("p", { class: "note", text: "Proj shows the team's original projection (faded) then the current one: green if it went up, red if it went down. Faded players' games haven't started yet. Only starters count toward the score." }),
     ].filter(Boolean));
   }
 

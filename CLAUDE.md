@@ -37,6 +37,11 @@ and anything from `.env` out of commits, docs and logs.
 - Weekly points come from starters only (Yahoo's matchup score). Bench and IR do not count.
 - Lineups come from `team/{key}/roster;week=N/players/stats;type=week;week=N`, one call per team per
   unfrozen week, saved as `rosters` in `data.json` (no Yahoo player keys). Frozen weeks reuse them.
+- Each player's NFL game (`game`: state pre/in/post/bye, opponent, home, kickoff, clock, scores) comes from
+  ESPN's public scoreboard, one call per unfrozen week, nothing about the league sent (`nfl_games`). Yahoo
+  has no such field. The matchup page shows a Yahoo-style game line under each player, fades players whose
+  game hasn't started, bolds live ones, marks finished ones "Final". No per-player
+  projections: Yahoo's API doesn't provide them, so the page shows only the team projection.
 - Original projections (`orig_proj`, team and player) follow the live projection until the week has
   any points, then stay as last published. Team projection falls back to the starters' sum.
 - The published `data.json` renames Yahoo team keys to `seedN`, so it holds no Yahoo IDs.
@@ -50,6 +55,7 @@ and anything from `.env` out of commits, docs and logs.
 - Yahoo API access was applied for and may still be pending. The fallback weekly-points URLs and parsing
   have only been tested against hand-written fixtures. Once approved: record real responses, check one
   team's weekly total against Yahoo's matchup page, and confirm team logos load.
-- Player projections: Yahoo doesn't document a per-player projection field. `parse_roster` reads
-  `player_projected_points` if present; check a recorded roster response to see if it's there.
+- Player projections: confirmed absent. Live Week 15 rosters had `player_projected_points` on no player,
+  so `proj` is always null and the matchup page no longer shows a player Proj column. Getting them from
+  outside sources (e.g. Sleeper) was considered and skipped.
 - Not handled on purpose: Yahoo stat corrections, and any bracket other than these exact 7 teams.
