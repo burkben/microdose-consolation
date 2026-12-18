@@ -26,7 +26,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bracket  # noqa: E402
@@ -35,6 +35,11 @@ ROOT = Path(__file__).resolve().parent.parent
 TOKEN_URL = "https://api.login.yahoo.com/oauth2/get_token"
 API_BASE = "https://fantasysports.yahooapis.com/fantasy/v2"
 USER_AGENT = "microdose-consolation/1.0"
+# ESPN's public NFL scoreboard: only used for whether each NFL game hasn't started,
+# is on, or is over. Nothing about the league goes out with the request.
+NFL_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+# Yahoo's NFL team abbreviations where ESPN's differ (after upper-casing).
+NFL_ABBR = {"WAS": "WSH"}
 
 
 class YahooError(RuntimeError):
@@ -208,6 +213,7 @@ def parse_league(payload: dict[str, Any]) -> dict[str, Any]:
     settings = absorb(find(payload, "settings") or {})
     return {
         "name": meta.get("name"),
+        "season": int(meta.get("season") or 0) or None,
         "current_week": int(meta.get("current_week") or 0),
         "end_week": int(meta.get("end_week") or 0) or None,
         "end_date": meta.get("end_date"),
@@ -407,6 +413,67 @@ def fetch_rosters(
     return out
 
 
+def _clock(status: dict[str, Any]) -> str | None:
+    """A live game's clock, Yahoo style: "Q2 4:55", "Half", "OT 3:10"."""
+    detail = ((status.get("type") or {}).get("shortDetail") or "")
+    if "half" in detail.lower():
+        return "Half"
+    period = int(status.get("period") or 0)
+    clock = status.get("displayClock") or ""
+    if not period:
+        return None
+    return f"{'OT' if period > 4 else f'Q{period}'} {clock}".strip()
+
+
+def nfl_games(season: int, week: int) -> dict[str, dict[str, Any]] | None:
+    """NFL team -> its game that week: state ("pre", "in" or "post", ESPN's terms),
+    opponent, home or away, kickoff (UTC), and once it starts the clock and score.
+    A team with no game is on a bye. None if the schedule can't be read."""
+    url = f"{NFL_SCOREBOARD}?seasontype=2&week={week}&dates={season}"
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            payload = json.load(resp)
+    except (urllib.error.URLError, TimeoutError, ValueError) as err:
+        print(f"warning: NFL schedule for week {week} unavailable, player game states left out ({err})",
+              file=sys.stderr)
+        return None
+    out: dict[str, dict[str, Any]] = {}
+    for event in payload.get("events") or []:
+        status = event.get("status") or {}
+        state = (status.get("type") or {}).get("state")
+        if state not in ("pre", "in", "post"):
+            continue
+        for comp in event.get("competitions") or []:
+            sides = [{"abbr": ((c.get("team") or {}).get("abbreviation") or "").upper(),
+                      "home": c.get("homeAway") == "home",
+                      "score": None if to_float(c.get("score")) is None else int(to_float(c.get("score")))}
+                     for c in comp.get("competitors") or []]
+            if len(sides) != 2 or not all(x["abbr"] for x in sides):
+                continue
+            for me, them in (sides, sides[::-1]):
+                game: dict[str, Any] = {"state": state, "opp": them["abbr"], "home": me["home"],
+                                        "kickoff": event.get("date")}
+                if state != "pre":
+                    game.update(score=me["score"], opp_score=them["score"])
+                if state == "in":
+                    game["clock"] = _clock(status)
+                out[me["abbr"]] = game
+    return out or None
+
+
+def add_game_states(week_rosters: dict[str, list[dict[str, Any]]],
+                    games: dict[str, dict[str, Any]] | None) -> None:
+    """Give each player their NFL game (see nfl_games), or {"state": "bye"}. In place."""
+    if not games:
+        return
+    for players in week_rosters.values():
+        for p in players:
+            nfl = (p.get("nfl") or "").upper()
+            if nfl:
+                p["game"] = dict(games.get(NFL_ABBR.get(nfl, nfl)) or {"state": "bye"})
+
+
 def starters_total(players: list[dict[str, Any]], field: str) -> float | None:
     """Sum of a field over the starting lineup, or None if any starter lacks it."""
     starters = [p for p in players if p.get("slot") not in BENCH_SLOTS]
@@ -563,7 +630,10 @@ def build(
     today: str,
     previous: dict[str, Any] | None = None,
     refresh_all: bool = False,
+    games: Callable[[int, int], dict[str, dict[str, Any]] | None] | None = None,
 ) -> dict[str, Any]:
+    """games(season, week) gives each NFL team's game state (see nfl_games); left
+    out, players carry no game state and the page falls back to the week's status."""
     WARNINGS.clear()
     league_key = os.environ.get("YAHOO_LEAGUE_KEY") or config["league_key"]
     weeks = [int(w) for w in config["weeks"]]
@@ -604,6 +674,9 @@ def build(
             # week that just ended until one run publishes it as final.
             points[week] = fetch_week_points(client, league_key, week, team_keys)
             rosters[week] = fetch_rosters(client, league_key, week, team_keys)
+            if games:
+                season = league.get("season") or int(today[:4]) - (int(today[5:7]) < 8)
+                add_game_states(rosters[week], games(season, week))
         # Weeks after the current one are never requested.
         has_points = any((p.get("pts") or 0) != 0 for p in points.get(week, {}).values())
         status[week] = bracket.week_status(
@@ -698,7 +771,8 @@ def main() -> int:
         client = Fixtures(args.fixtures) if args.fixtures else Yahoo()
         if args.record:
             client = Recorder(client, args.record)
-        data = build(client, config, today, previous=load_previous(args.previous), refresh_all=args.refresh_all)
+        data = build(client, config, today, previous=load_previous(args.previous), refresh_all=args.refresh_all,
+                     games=None if args.fixtures else nfl_games)
     except YahooError as err:
         print(f"error: {err}", file=sys.stderr)
         if os.environ.get("GITHUB_ACTIONS"):

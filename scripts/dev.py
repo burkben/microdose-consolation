@@ -44,6 +44,32 @@ PROJ_NOW = {8: 112.6, 9: 96.4, 10: 101.2, 11: 104.8, 12: 118.9, 13: 88.0, 14: 99
 # Pretend today is mid-week so the "ended" date logic stays out of the way.
 TODAY = {15: "2026-12-18", 16: "2026-12-25", 17: "2026-12-31"}
 KICKOFF_EVE = {15: "2026-12-16", 16: "2026-12-23", 17: "2026-12-30"}
+# NFL games during the snapshot, so the matchup page shows not-started, live and
+# final players side by side. Teams not listed are on a bye. Kickoffs are UTC.
+_GAMES = [  # (away, home, state, away score, home score, clock, kickoff)
+    ("HOU", "SF", "post", 24, 17, None, "2026-12-25T18:00Z"),
+    ("KC", "CAR", "post", 31, 10, None, "2026-12-25T21:30Z"),
+    ("TEN", "JAX", "in", 14, 13, "Q3 8:12", "2026-12-27T18:00Z"),
+    ("BUF", "ATL", "in", 7, 21, "Q2 1:45", "2026-12-27T18:00Z"),
+    ("DET", "MIN", "pre", None, None, None, "2026-12-27T21:25Z"),
+    ("PHI", "CHI", "pre", None, None, None, "2026-12-28T01:20Z"),
+    ("SEA", "LAR", "post", 20, 23, None, "2026-12-26T21:30Z"),
+]
+
+
+def fake_games(phase: str) -> dict:
+    out = {}
+    for away, home, state, a_pts, h_pts, clock, kickoff in _GAMES:
+        if phase != "during":
+            state, a_pts, h_pts, clock = "pre", None, None, None
+        for me, them, mine, theirs, is_home in ((away, home, a_pts, h_pts, False), (home, away, h_pts, a_pts, True)):
+            g = {"state": state, "opp": them, "home": is_home, "kickoff": kickoff}
+            if state != "pre":
+                g.update(score=mine, opp_score=theirs)
+            if state == "in":
+                g["clock"] = clock
+            out[me] = g
+    return out
 
 
 def build_data(week: int) -> dict:
@@ -63,8 +89,10 @@ def build_data(week: int) -> dict:
             with tempfile.TemporaryDirectory() as tmp:
                 folder = Path(tmp)
                 write_fixtures(folder, current_week=w, scores=scores, proj=proj_w)
+                games = fake_games(phase)
                 data = update.build(update.Fixtures(folder), config,
-                                    today=TODAY[w] if phase == "during" else KICKOFF_EVE[w], previous=previous)
+                                    today=TODAY[w] if phase == "during" else KICKOFF_EVE[w], previous=previous,
+                                    games=lambda season, week, g=games: g)
             previous = update.rename_keys(data, {k: f"seed{v['seed']}" for k, v in data["teams"].items()})
     return data
 
