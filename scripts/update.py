@@ -474,6 +474,29 @@ def add_game_states(week_rosters: dict[str, list[dict[str, Any]]],
                 p["game"] = dict(games.get(NFL_ABBR.get(nfl, nfl)) or {"state": "bye"})
 
 
+def add_done(week_points: dict[str, dict[str, Any]], week_rosters: dict[str, list[dict[str, Any]]]) -> None:
+    """Mark a team done once every starter has finished playing: their NFL game is
+    final or they're on a bye (an empty slot counts as done too). Bench and IR don't
+    count. Unknown game states mean not done. In place."""
+    for key, row in week_points.items():
+        starters = [p for p in week_rosters.get(key, []) if p.get("slot") not in BENCH_SLOTS]
+        played = [p for p in starters if p.get("nfl")]
+        row["done"] = bool(played) and all(
+            isinstance(p.get("game"), dict) and p["game"].get("state") in ("post", "bye") for p in played)
+
+
+def nfl_summary(games: dict[str, dict[str, Any]] | None) -> dict[str, Any] | None:
+    """Whether any NFL game is on right now, and when the next one starts."""
+    if not games:
+        return None
+    kickoffs = sorted(g["kickoff"] for g in games.values() if g.get("state") == "pre" and g.get("kickoff"))
+    return {
+        "in_progress": any(g.get("state") == "in" for g in games.values()),
+        "next_kickoff": kickoffs[0] if kickoffs else None,
+        "all_done": all(g.get("state") == "post" for g in games.values()),
+    }
+
+
 def starters_total(players: list[dict[str, Any]], field: str) -> float | None:
     """Sum of a field over the starting lineup, or None if any starter lacks it."""
     starters = [p for p in players if p.get("slot") not in BENCH_SLOTS]
@@ -660,6 +683,7 @@ def build(
     points: dict[int, dict[str, dict[str, float | None]]] = {}
     rosters: dict[int, dict[str, list[dict[str, Any]]]] = {}
     status: dict[int, str] = {}
+    nfl: dict[int, dict[str, Any]] = {}
     team_keys = [seeds[s] for s in sorted(seeds)]
     ids = public_ids(seeds)
     frozen = {} if refresh_all else frozen_weeks(previous, weeks, team_keys, ids)
@@ -676,7 +700,12 @@ def build(
             rosters[week] = fetch_rosters(client, league_key, week, team_keys)
             if games:
                 season = league.get("season") or int(today[:4]) - (int(today[5:7]) < 8)
-                add_game_states(rosters[week], games(season, week))
+                week_games = games(season, week)
+                add_game_states(rosters[week], week_games)
+                add_done(points[week], rosters[week])
+                summary = nfl_summary(week_games)
+                if summary:
+                    nfl[week] = summary
         # Weeks after the current one are never requested.
         has_points = any((p.get("pts") or 0) != 0 for p in points.get(week, {}).values())
         status[week] = bracket.week_status(
@@ -744,6 +773,8 @@ def build(
         # Lineups and player points for the matchup pages, per week and team.
         "rosters": {str(w): r for w, r in rosters.items()},
         "frozen_weeks": sorted(frozen),
+        # Per unfinished week: is an NFL game on now, and when's the next kickoff.
+        "nfl": {str(w): v for w, v in nfl.items()},
         "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
     }
 

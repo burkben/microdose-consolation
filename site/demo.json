@@ -99,7 +99,8 @@
                 "placeholder": null,
                 "pts": 0.0,
                 "proj": 112.6,
-                "orig_proj": 108.5
+                "orig_proj": 108.5,
+                "done": false
               },
               "text": "The 1 seed sits out Round 1 and goes straight to the semifinals."
             },
@@ -118,7 +119,8 @@
                   "placeholder": null,
                   "pts": 104.2,
                   "proj": 96.4,
-                  "orig_proj": 104.0
+                  "orig_proj": 104.0,
+                  "done": false
                 },
                 {
                   "team": "seed14",
@@ -127,13 +129,16 @@
                   "placeholder": null,
                   "pts": 118.6,
                   "proj": 99.7,
-                  "orig_proj": 92.1
+                  "orig_proj": 92.1,
+                  "done": false
                 }
               ],
               "winner": "seed14",
               "loser": "seed9",
               "leader": null,
-              "unresolved": false
+              "unresolved": false,
+              "decided": true,
+              "decided_early": false
             },
             {
               "type": "game",
@@ -150,7 +155,8 @@
                   "placeholder": null,
                   "pts": 98.1,
                   "proj": 101.2,
-                  "orig_proj": 101.2
+                  "orig_proj": 101.2,
+                  "done": false
                 },
                 {
                   "team": "seed13",
@@ -159,13 +165,16 @@
                   "placeholder": null,
                   "pts": 87.4,
                   "proj": 88.0,
-                  "orig_proj": 95.3
+                  "orig_proj": 95.3,
+                  "done": false
                 }
               ],
               "winner": "seed10",
               "loser": "seed13",
               "leader": null,
-              "unresolved": false
+              "unresolved": false,
+              "decided": true,
+              "decided_early": false
             },
             {
               "type": "game",
@@ -182,7 +191,8 @@
                   "placeholder": null,
                   "pts": 92.0,
                   "proj": 104.8,
-                  "orig_proj": 99.4
+                  "orig_proj": 99.4,
+                  "done": false
                 },
                 {
                   "team": "seed12",
@@ -191,13 +201,16 @@
                   "placeholder": null,
                   "pts": 101.3,
                   "proj": 118.9,
-                  "orig_proj": 97.0
+                  "orig_proj": 97.0,
+                  "done": false
                 }
               ],
               "winner": "seed12",
               "loser": "seed11",
               "leader": null,
-              "unresolved": false
+              "unresolved": false,
+              "decided": true,
+              "decided_early": false
             }
           ]
         }
@@ -226,7 +239,8 @@
                   "placeholder": null,
                   "pts": 110.4,
                   "proj": 112.6,
-                  "orig_proj": 108.5
+                  "orig_proj": 108.5,
+                  "done": false
                 },
                 {
                   "team": "seed14",
@@ -235,13 +249,16 @@
                   "placeholder": null,
                   "pts": 95.0,
                   "proj": 99.7,
-                  "orig_proj": 92.1
+                  "orig_proj": 92.1,
+                  "done": false
                 }
               ],
               "winner": null,
               "loser": null,
               "leader": "seed8",
-              "unresolved": false
+              "unresolved": false,
+              "decided": false,
+              "decided_early": false
             },
             {
               "type": "game",
@@ -258,7 +275,8 @@
                   "placeholder": null,
                   "pts": 88.2,
                   "proj": 101.2,
-                  "orig_proj": 101.2
+                  "orig_proj": 101.2,
+                  "done": false
                 },
                 {
                   "team": "seed12",
@@ -267,13 +285,16 @@
                   "placeholder": null,
                   "pts": 121.7,
                   "proj": 118.9,
-                  "orig_proj": 97.0
+                  "orig_proj": 97.0,
+                  "done": false
                 }
               ],
               "winner": null,
               "loser": null,
               "leader": "seed12",
-              "unresolved": false
+              "unresolved": false,
+              "decided": false,
+              "decided_early": false
             }
           ]
         },
@@ -296,7 +317,8 @@
                   "placeholder": null,
                   "pts": 77.3,
                   "proj": 96.4,
-                  "orig_proj": 104.0
+                  "orig_proj": 104.0,
+                  "done": false
                 },
                 {
                   "team": "seed11",
@@ -305,13 +327,16 @@
                   "placeholder": null,
                   "pts": 83.9,
                   "proj": 104.8,
-                  "orig_proj": 99.4
+                  "orig_proj": 99.4,
+                  "done": false
                 }
               ],
               "winner": null,
               "loser": null,
               "leader": "seed11",
-              "unresolved": false
+              "unresolved": false,
+              "decided": false,
+              "decided_early": false
             },
             {
               "type": "note",
@@ -326,7 +351,8 @@
                 "placeholder": null,
                 "pts": 0.0,
                 "proj": 88.0,
-                "orig_proj": 95.3
+                "orig_proj": 95.3,
+                "done": false
               },
               "text": "Sits out Week 16 and plays in the 13th place game."
             }
@@ -372,7 +398,9 @@
               "winner": null,
               "loser": null,
               "leader": null,
-              "unresolved": false
+              "unresolved": false,
+              "decided": false,
+              "decided_early": false
             },
             {
               "type": "game",
@@ -404,7 +432,9 @@
               "winner": null,
               "loser": null,
               "leader": null,
-              "unresolved": false
+              "unresolved": false,
+              "decided": false,
+              "decided_early": false
             }
           ]
         },
@@ -412,6 +442,23 @@
           "id": "toilet",
           "title": "Toilet Bowl",
           "cards": [
+            {
+              "type": "note",
+              "id": "safe12",
+              "week": 17,
+              "title": "12th place",
+              "status": "upcoming",
+              "slot": {
+                "team": null,
+                "seed": null,
+                "bseed": null,
+                "placeholder": "Winner of the Toilet Bowl semifinal",
+                "pts": null,
+                "proj": null,
+                "orig_proj": null
+              },
+              "text": "Won the Toilet Bowl semifinal. Safe in 12th, nothing left to play for."
+            },
             {
               "type": "game",
               "id": "toilet_final",
@@ -436,30 +483,16 @@
                   "placeholder": null,
                   "pts": null,
                   "proj": null,
-                  "orig_proj": null
+                  "orig_proj": null,
+                  "done": false
                 }
               ],
               "winner": null,
               "loser": null,
               "leader": null,
-              "unresolved": false
-            },
-            {
-              "type": "note",
-              "id": "safe12",
-              "week": 17,
-              "title": "12th place",
-              "status": "upcoming",
-              "slot": {
-                "team": null,
-                "seed": null,
-                "bseed": null,
-                "placeholder": "Winner of the Toilet Bowl semifinal",
-                "pts": null,
-                "proj": null,
-                "orig_proj": null
-              },
-              "text": "Won the Toilet Bowl semifinal. Safe in 12th, nothing left to play for."
+              "unresolved": false,
+              "decided": false,
+              "decided_early": false
             }
           ]
         }
@@ -539,36 +572,43 @@
       "seed8": {
         "pts": 110.4,
         "proj": 112.6,
+        "done": false,
         "orig_proj": 108.5
       },
       "seed9": {
         "pts": 77.3,
         "proj": 96.4,
+        "done": false,
         "orig_proj": 104.0
       },
       "seed10": {
         "pts": 88.2,
         "proj": 101.2,
+        "done": false,
         "orig_proj": 101.2
       },
       "seed11": {
         "pts": 83.9,
         "proj": 104.8,
+        "done": false,
         "orig_proj": 99.4
       },
       "seed12": {
         "pts": 121.7,
         "proj": 118.9,
+        "done": false,
         "orig_proj": 97.0
       },
       "seed13": {
         "pts": 0.0,
         "proj": 88.0,
+        "done": false,
         "orig_proj": 95.3
       },
       "seed14": {
         "pts": 95.0,
         "proj": 99.7,
+        "done": false,
         "orig_proj": 92.1
       }
     }
@@ -4096,5 +4136,12 @@
   "frozen_weeks": [
     15
   ],
-  "updated_at": "2026-12-18T02:22:41+00:00"
+  "nfl": {
+    "16": {
+      "in_progress": true,
+      "next_kickoff": "2026-12-27T21:25Z",
+      "all_done": false
+    }
+  },
+  "updated_at": "2026-12-21T19:10:01+00:00"
 }

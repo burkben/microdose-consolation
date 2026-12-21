@@ -102,6 +102,82 @@ def test_live_week_has_leader_but_no_winner():
     assert card(layout, 15, "r1b")["leader"] is None  # tied at zero
 
 
+LIVE = {15: "live", 16: "upcoming", 17: "upcoming"}
+
+
+def done_pts(scores: dict[int, float], done: set[int]) -> dict[str, dict]:
+    return {SEEDS[s]: {"pts": p, "proj": 100.0, "orig_proj": 100.0, "done": s in done}
+            for s, p in scores.items()}
+
+
+def slot_seeds(c):
+    sl = c["slots"] if c["type"] == "game" else [c["slot"]]
+    return [seed_of(x["team"]) if x["team"] else None for x in sl]
+
+
+def test_game_is_decided_once_every_starter_on_both_teams_has_played():
+    points = {15: done_pts({9: 96.44, 14: 86.24, 10: 60.1, 13: 83.9, 11: 95.6, 12: 99.3}, done={9, 14, 10})}
+    layout = bracket.resolve(SEEDS, points, LIVE, WEEKS)
+    r1a, r1b = card(layout, 15, "r1a"), card(layout, 15, "r1b")
+    assert seed_of(r1a["winner"]) == 9 and seed_of(r1a["loser"]) == 14
+    assert r1a["decided"] and r1a["decided_early"] and r1a["leader"] is None
+    assert r1b["winner"] is None and seed_of(r1b["leader"]) == 13   # 13 isn't done yet
+    assert all(p["team"] is None for p in layout["placements"])
+
+
+def test_a_decided_team_moves_on_once_its_next_spot_is_certain():
+    # 2 v 7 is done (2 wins); the other two games are still open.
+    points = {15: done_pts({9: 96.44, 14: 86.24, 10: 60.1, 13: 83.9, 11: 95.6, 12: 99.3}, done={9, 14})}
+    layout = bracket.resolve(SEEDS, points, LIVE, WEEKS)
+    # The 2 seed can never be the lowest-seeded winner, so it's in Semifinal B;
+    # the 7 seed is always the worst-seeded loser, so it has the Toilet Bowl bye.
+    assert slot_seeds(card(layout, 16, "semi_b")) == [9, None]
+    assert slot_seeds(card(layout, 16, "semi_a")) == [8, None]
+    assert slot_seeds(card(layout, 16, "toilet_wait")) == [14]
+    assert slot_seeds(card(layout, 16, "toilet_semi")) == [None, None]
+    assert slot_seeds(card(layout, 17, "toilet_final")) == [None, 14]
+
+
+def test_an_upset_sends_the_7_seed_straight_to_the_1_seed():
+    points = {15: done_pts({9: 70.0, 14: 90.0}, done={9, 14})}
+    layout = bracket.resolve(SEEDS, points, LIVE, WEEKS)
+    assert slot_seeds(card(layout, 16, "semi_a")) == [8, 14]     # 7 is always the lowest-seeded winner
+    assert slot_seeds(card(layout, 16, "toilet_semi")) == [9, None]  # 2 is always the best-seeded loser
+
+
+def test_nothing_moves_early_when_it_depends_on_other_games():
+    points = {15: done_pts({10: 60.0, 13: 80.0}, done={10, 13})}    # 6 seed beats 3
+    layout = bracket.resolve(SEEDS, points, LIVE, WEEKS)
+    assert card(layout, 15, "r1b")["winner"] == SEEDS[13]
+    # 6 might be the lowest-seeded winner (Semifinal A) or not (if 7 wins): no spot is certain.
+    assert slot_seeds(card(layout, 16, "semi_a")) == [8, None]
+    assert slot_seeds(card(layout, 16, "semi_b")) == [None, None]
+
+
+def test_early_placement_matches_the_full_result_once_everything_is_in():
+    scores = {9: 104.2, 14: 118.6, 10: 98.1, 13: 87.4, 11: 92.0, 12: 101.3}
+    final = bracket.resolve(SEEDS, {15: pts(scores)}, {15: "final", 16: "upcoming", 17: "upcoming"}, WEEKS)
+    early = bracket.resolve(SEEDS, {15: done_pts(scores, done=set(scores))}, LIVE, WEEKS)
+    for cid in ("semi_a", "semi_b", "toilet_semi", "toilet_wait"):
+        assert slot_seeds(card(early, 16, cid)) == slot_seeds(card(final, 16, cid)), cid
+
+
+def test_teams_are_done_only_when_every_starter_has_played():
+    post, live, bye = {"state": "post"}, {"state": "in"}, {"state": "bye"}
+    rosters = {
+        "a": [{"slot": "QB", "nfl": "Buf", "game": post}, {"slot": "WR", "nfl": "Ari", "game": bye},
+              {"slot": "WR", "nfl": None}, {"slot": "BN", "nfl": "KC", "game": live}],
+        "b": [{"slot": "QB", "nfl": "Buf", "game": post}, {"slot": "RB", "nfl": "KC", "game": live}],
+        "c": [{"slot": "QB", "nfl": "Buf"}],     # no game info: can't say
+    }
+    points = {"a": {}, "b": {}, "c": {}, "d": {}}
+    update.add_done(points, rosters)
+    assert [points[k]["done"] for k in "abcd"] == [True, False, False, False]
+    summary = update.nfl_summary({"BUF": {"state": "post"}, "KC": {"state": "pre", "kickoff": "2026-12-22T01:15Z"},
+                                  "NE": {"state": "pre", "kickoff": "2026-12-22T01:15Z"}})
+    assert summary == {"in_progress": False, "next_kickoff": "2026-12-22T01:15Z", "all_done": False}
+
+
 def test_week_status():
     ws = bracket.week_status
     assert ws(15, current_week=16, finished=False) == "final"

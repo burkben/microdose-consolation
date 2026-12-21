@@ -22,12 +22,19 @@ on the way down. Every Round 1 loser gets at least one chance to escape.
 
 Ties go to the higher seed (the league's playoff tiebreaker).
 
+A game is decided as soon as every starter on both teams has finished playing
+(each team's "done" flag), even before the fantasy week ends. A team moves into
+a later game as soon as it would land there whatever happens in the games that
+are still open: every possible result is tried, and only a team that ends up in
+the same spot every time is placed.
+
 Seeds here are the league seeds 8-14. The page shows them as bracket seeds
 1-7 (league seed minus 7), which each slot carries as "bseed".
 """
 
 from __future__ import annotations
 
+from itertools import product
 from typing import Any
 
 FINAL = "final"
@@ -73,6 +80,26 @@ def week_status(
     return UPCOMING
 
 
+def _fixed(scenarios: list[dict[str, tuple[str | None, ...]]],
+           seed_of: dict[str, int]) -> dict[str, list[str | None]]:
+    """For each game (or note), the teams that are in it in every scenario.
+
+    A team that's always in the same slot stays in that slot. One that's always
+    in the game but in different slots fills the first free one (the game lists
+    the higher seed first anyway once both teams are known).
+    """
+    out: dict[str, list[str | None]] = {}
+    for key in scenarios[0]:
+        options = [sc[key] for sc in scenarios]
+        slots = [options[0][i] if all(o[i] == options[0][i] for o in options) else None
+                 for i in range(len(options[0]))]
+        always = set(options[0]).intersection(*map(set, options)) - set(slots) - {None}
+        for team in sorted(always, key=seed_of.__getitem__):
+            slots[slots.index(None)] = team
+        out[key] = slots
+    return out
+
+
 class _Bracket:
     def __init__(
         self,
@@ -102,6 +129,8 @@ class _Bracket:
             "pts": week_pts.get("pts"),
             "proj": week_pts.get("proj"),
             "orig_proj": week_pts.get("orig_proj"),
+            # Every starter has finished playing (see update.add_done).
+            "done": bool(week_pts.get("done")),
         }
 
     def by_seed(self, teams: list[str]) -> list[str]:
@@ -128,6 +157,7 @@ class _Bracket:
 
         winner = loser = leader = None
         unresolved = False
+        decided_early = False
         if team_a and team_b:
             raw_a, raw_b = slots[0]["pts"], slots[1]["pts"]
             pa = raw_a or 0.0
@@ -140,6 +170,11 @@ class _Bracket:
             elif status == FINAL:
                 # Ties go to the higher seed, who is slot 0.
                 winner, loser = (team_a, team_b) if pa >= pb else (team_b, team_a)
+            elif status == LIVE and slots[0]["done"] and slots[1]["done"] and has_real_scores(raw_a, raw_b):
+                # Every starter on both teams has played: nothing left to change
+                # the result, so it's decided now rather than when the week ends.
+                winner, loser = (team_a, team_b) if pa >= pb else (team_b, team_a)
+                decided_early = True
             elif status == LIVE and pa != pb:
                 leader = team_a if pa > pb else team_b
 
@@ -155,6 +190,9 @@ class _Bracket:
             "loser": loser,
             "leader": leader,
             "unresolved": unresolved,
+            # Decided before the fantasy week ended (every starter has played).
+            "decided": winner is not None,
+            "decided_early": decided_early,
         }
 
     def note(self, nid: str, week: int, title: str, team: str | None, placeholder: str, text: str) -> dict[str, Any]:
@@ -186,63 +224,92 @@ class _Bracket:
         ]
         bye = self.note("bye8", w1, "Bye", s[8], "", "The 1 seed sits out Round 1 and goes straight to the semifinals.")
 
-        r1_done = all(g["winner"] for g in r1)
-        winners = self.by_seed([g["winner"] for g in r1]) if r1_done else []
-        losers = self.by_seed([g["loser"] for g in r1]) if r1_done else []
-
         # Week 2 ----------------------------------------------------------
-        lowest_winner = winners[-1] if winners else None
-        other_winners = winners[:-1] if winners else [None, None]
+        # Every way the open Round 1 games could go (a decided game has one way).
+        def ways(g: dict[str, Any], pair: tuple[str | None, ...]) -> list[tuple[str, str]]:
+            if g["winner"]:
+                return [(g["winner"], g["loser"])]
+            a, b = pair
+            return [(a, b), (b, a)]
+
+        r1_scenarios = []
+        for results in product(*(ways(g, tuple(sl["team"] for sl in g["slots"])) for g in r1)):
+            winners = self.by_seed([wl[0] for wl in results])
+            losers = self.by_seed([wl[1] for wl in results])
+            r1_scenarios.append({
+                "semi_a": (s[8], winners[-1]),
+                "semi_b": (winners[0], winners[1]),
+                "toilet_semi": (losers[0], losers[1]),
+                "toilet_wait": (losers[2],),
+            })
+        two = _fixed(r1_scenarios, self.seed_of)
+
         semi_a = self.game(
             "semi_a", w2, "Semifinal A",
-            (s[8], ""), (lowest_winner, "Lowest-seeded Round 1 winner"),
+            (two["semi_a"][0], ""), (two["semi_a"][1], "Lowest-seeded Round 1 winner"),
             "Winner 8th–9th · loser 10th–11th",
         )
         semi_b = self.game(
             "semi_b", w2, "Semifinal B",
-            (other_winners[0], "Round 1 winner"), (other_winners[1], "Round 1 winner"),
+            (two["semi_b"][0], "Round 1 winner"), (two["semi_b"][1], "Round 1 winner"),
             "Winner 8th–9th · loser 10th–11th",
         )
         toilet_semi = self.game(
             "toilet_semi", w2, "Toilet Bowl semifinal",
-            (losers[0] if losers else None, "Best-seeded Round 1 loser"),
-            (losers[1] if losers else None, "Next-best Round 1 loser"),
+            (two["toilet_semi"][0], "Best-seeded Round 1 loser"),
+            (two["toilet_semi"][1], "Next-best Round 1 loser"),
             "Winner 12th · loser 13th–14th",
         )
         waiting = self.note(
             "toilet_wait", w2, "Toilet Bowl bye",
-            losers[2] if losers else None, "Worst-seeded Round 1 loser",
+            two["toilet_wait"][0], "Worst-seeded Round 1 loser",
             "Sits out Week {} and plays in the 13th place game.".format(w2),
         )
 
         # Week 3 ----------------------------------------------------------
+        # Same again one round on: every Round 1 scenario, then every way its
+        # Week 2 games could go. A decided Week 2 game has both teams fixed, so
+        # its one result holds in every scenario.
+        w2_games = {"semi_a": semi_a, "semi_b": semi_b, "toilet_semi": toilet_semi}
+        w3_scenarios = []
+        for sc in r1_scenarios:
+            for results in product(*(ways(w2_games[k], sc[k]) for k in w2_games)):
+                (wa, la), (wb, lb), (wt, lt) = results
+                w3_scenarios.append({
+                    "eighth": (wa, wb),
+                    "tenth": (la, lb),
+                    "toilet_final": (lt, sc["toilet_wait"][0]),
+                    "safe12": (wt,),
+                })
+        three = _fixed(w3_scenarios, self.seed_of)
+
+        eighth = self.game(
+            "eighth", w3, "8th place game",
+            (three["eighth"][0], "Winner of Semifinal A"), (three["eighth"][1], "Winner of Semifinal B"),
+            "8th or 9th",
+        )
+        tenth = self.game(
+            "tenth", w3, "10th place game",
+            (three["tenth"][0], "Loser of Semifinal A"), (three["tenth"][1], "Loser of Semifinal B"),
+            "10th or 11th",
+        )
+        toilet_final = self.game(
+            "toilet_final", w3, "13th place game",
+            (three["toilet_final"][0], "Loser of the Toilet Bowl semifinal"),
+            (three["toilet_final"][1], "Worst-seeded Round 1 loser"),
+            "13th or 14th (Toilet Bowl final)",
+        )
+        safe = self.note(
+            "safe12", w3, "12th place",
+            three["safe12"][0], "Winner of the Toilet Bowl semifinal",
+            "Won the Toilet Bowl semifinal. Safe in 12th, nothing left to play for.",
+        )
+
         def w(g: dict[str, Any]) -> str | None:
             return g["winner"]
 
         def l(g: dict[str, Any]) -> str | None:
             return g["loser"]
-
-        eighth = self.game(
-            "eighth", w3, "8th place game",
-            (w(semi_a), "Winner of Semifinal A"), (w(semi_b), "Winner of Semifinal B"),
-            "8th or 9th",
-        )
-        tenth = self.game(
-            "tenth", w3, "10th place game",
-            (l(semi_a), "Loser of Semifinal A"), (l(semi_b), "Loser of Semifinal B"),
-            "10th or 11th",
-        )
-        toilet_final = self.game(
-            "toilet_final", w3, "13th place game",
-            (l(toilet_semi), "Loser of the Toilet Bowl semifinal"),
-            (losers[2] if losers else None, "Worst-seeded Round 1 loser"),
-            "13th or 14th (Toilet Bowl final)",
-        )
-        safe = self.note(
-            "safe12", w3, "12th place",
-            w(toilet_semi), "Winner of the Toilet Bowl semifinal",
-            "Won the Toilet Bowl semifinal. Safe in 12th, nothing left to play for.",
-        )
 
         placements = {
             8: w(eighth), 9: l(eighth),
@@ -262,7 +329,7 @@ class _Bracket:
                 ]},
                 {"week": w3, "status": self.status.get(w3, UPCOMING), "lanes": [
                     {"id": "up", "title": "Climbing", "cards": [eighth, tenth]},
-                    {"id": "toilet", "title": "Toilet Bowl", "cards": [toilet_final, safe]},
+                    {"id": "toilet", "title": "Toilet Bowl", "cards": [safe, toilet_final]},
                 ]},
             ],
             "placements": [{"place": p, "team": t} for p, t in placements.items()],

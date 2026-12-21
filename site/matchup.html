@@ -60,7 +60,7 @@
   .team.placeholder .logo { border-style: dashed; background: transparent; }
   .scores { display: grid; grid-template-columns: auto auto auto; gap: 0.25rem 1rem; align-items: baseline; text-align: center; }
   .scores .big { font: 700 clamp(2rem, 5vw, 2.8rem)/1 var(--num); font-variant-numeric: tabular-nums; }
-  .scores .big.lead { color: var(--orange); }
+  .scores .big.lost, .team.lost { opacity: 0.5; }
   .scores .big.zero { opacity: 0.55; }
   .scores .vs { font: 400 1.1rem/1 var(--display); color: var(--ink-soft); }
   .scores .label { font: 600 0.8rem/1 var(--num); color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -145,6 +145,17 @@
   const REFRESH_MS = 5 * 60 * 1000;
   const BENCH = new Set(["BN", "IR"]);
   const STATE_TEXT = { final: "Final", live: "Live", upcoming: "Not started" };
+  const kickoff = (iso) => new Date(iso).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
+
+  // The game's pill: "Final" once decided, "Live" only while an NFL game is on,
+  // otherwise when the next game starts.
+  function pillState(data, game) {
+    if (game.decided) return { cls: "final", text: "Final" };
+    const info = (data.nfl || {})[String(game.week)];
+    if (game.status !== "live" || !info || info.in_progress) return { cls: game.status, text: STATE_TEXT[game.status] || game.status };
+    if (info.next_kickoff) return { cls: "between", text: `Next game ${kickoff(info.next_kickoff)}` };
+    return { cls: "between", text: "Games done" };
+  }
   // A player's own NFL game. Shown under their points; nothing for a game that hasn't started.
   const GAME_TEXT = { in: "Live", post: "Final", bye: "Bye" };
 
@@ -203,12 +214,13 @@
         el("div", {}, el("div", { class: "name", text: slot.placeholder })));
     }
     const t = data.teams[slot.team] || { name: slot.team };
+    const lost = game.loser === slot.team;
     let result = null;
     if (game.winner === slot.team) result = el("div", { class: "result won", text: "Winner" });
     else if (game.loser === slot.team) result = el("div", { class: "result lost", text: "Loser" });
     else if (game.leader === slot.team) result = el("div", { class: "result", text: "Leading" });
     const sub = [`${slot.bseed ?? slot.seed - 7} seed`, t.manager].filter(Boolean).join(" · ");
-    return el("div", { class: `team ${side}` },
+    return el("div", { class: `team ${side}${lost ? " lost" : ""}` },
       logoNode(t),
       el("div", {},
         el("div", { class: "name" }, nameNode(t)),
@@ -221,9 +233,13 @@
     const big = (s) => {
       const pts = s.team ? (s.pts ?? 0) : null;
       const lead = s.team && (game.leader === s.team || game.winner === s.team);
-      return el("div", { class: `big${lead ? " lead" : ""}${pts === 0 ? " zero" : ""}`, text: pts == null ? "–" : fmt(pts) });
+      const lost = s.team && game.loser === s.team;
+      return el("div", { class: `big${lead ? " lead" : ""}${lost ? " lost" : ""}${pts === 0 ? " zero" : ""}`, text: pts == null ? "–" : fmt(pts) });
     };
-    const proj = (s) => el("div", { class: "projs" }, s.team ? projParts(s.orig_proj, s.proj) : el("span", { text: "–" }));
+    // Once the game is decided (or every starter on that team has played), only the
+    // original projection is shown next to the points.
+    const proj = (s) => el("div", { class: "projs" },
+      s.team ? projParts(s.orig_proj, s.done || game.winner ? null : s.proj) : el("span", { text: "–" }));
     return el("div", { class: "board" },
       teamBlock(data, a, game, "left"),
       el("div", { class: "scores" },
@@ -279,7 +295,7 @@
     const notYet = g === "pre" || g === "bye";
     const pts = p.pts ?? 0;
     const ptsCell = el("td", { class: `${side} num${gc}` },
-      el("div", { class: `pts${pts === 0 && !notYet ? " zero" : ""}`, text: notYet ? "–" : fmt(pts) }),
+      el("div", { class: `pts${pts === 0 && !g ? " zero" : ""}`, text: notYet ? "–" : fmt(pts) }),
       GAME_TEXT[g] ? el("div", { class: "gstate", text: GAME_TEXT[g] }) : null);
     return side === "a" ? [player, ptsCell] : [ptsCell, player];
   }
@@ -353,8 +369,9 @@
       el("h1", { text: game.title }),
       el("div", { class: "facts" },
         el("span", { text: `Week ${game.week}${dates ? ` · ${dates}` : ""}` }),
-        el("span", { class: `state ${game.status}`, text: STATE_TEXT[game.status] || game.status }),
-        el("span", { class: "places", text: game.places })),
+        (st => el("span", { class: `state ${st.cls}`, text: st.text }))(pillState(data, game)),
+        // What's at stake only in the last week (earlier rounds' version is too much to take in).
+        game.week === data.weeks[data.weeks.length - 1].week ? el("span", { class: "places", text: game.places }) : null),
       el("div", { class: "stripes", "aria-hidden": "true" }));
 
     document.getElementById("main").replaceChildren(...[
