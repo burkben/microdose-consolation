@@ -33,6 +33,11 @@ and anything from `.env` out of commits, docs and logs.
 - **Finished weeks are frozen.** A week that is final, with every game on real scores, is reused from the
   published `data.json` and never re-read from Yahoo. Only the current week (Tue to Mon) is fetched.
   `--refresh-all` overrides. Future weeks are never requested.
+- **Results come in early.** A team is `done` once every starter's NFL game is final or a bye (bench
+  ignored). When both teams in a game are done, it's decided while the week is still live. A team moves
+  into a later round as soon as every possible result of the open games puts it in the same spot
+  (`bracket._fixed` tries them all). Done teams show only their original projection.
+- The "Live" badge only shows while an NFL game is on (`nfl` in `data.json`); otherwise it shows the next kickoff.
 - A finished game with missing scores, or 0.00 for both, is "unresolved" and does not advance anyone.
 - Weekly points come from starters only (Yahoo's matchup score). Bench and IR do not count.
 - Lineups come from `team/{key}/roster;week=N/players/stats;type=week;week=N`, one call per team per

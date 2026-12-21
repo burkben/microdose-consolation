@@ -121,7 +121,6 @@
   .row.won .name::after { content: " ✓"; color: var(--orange); }
   .lane.toilet .row.won .name::after { color: var(--avocado); }
   .row.lost { opacity: 0.5; }
-  .row.leading .score { color: var(--orange); }
   .card .pending { padding: 0.35rem 0.8rem 0.65rem; font-size: 0.85rem; color: var(--orange); font-weight: 600; }
   .note-text { padding: 0 0.8rem 0.7rem; font-size: 0.85rem; color: var(--ink-soft); }
 
@@ -194,6 +193,16 @@
   }
 
   const STATE_TEXT = { final: "Final", live: "Live", upcoming: "Not started" };
+  const kickoff = (iso) => new Date(iso).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
+
+  // A live fantasy week only reads "Live" while an NFL game is on. In between it
+  // says when the next game starts. Older data files have no NFL info: plain "Live".
+  function weekState(data, w) {
+    const info = (data.nfl || {})[String(w.week)];
+    if (w.status !== "live" || !info || info.in_progress) return { cls: w.status, text: STATE_TEXT[w.status] || w.status, on: w.status === "live" };
+    if (info.next_kickoff) return { cls: "between", text: `Next game ${kickoff(info.next_kickoff)}`, on: false };
+    return { cls: "between", text: "Games done", on: false };
+  }
   const DEMO = params.has("demo") ? "&demo" : "";
   // Bracket seed 1-7. Data files from before bseed existed only have the league seed (8-14).
   const bseed = (slot) => slot.bseed ?? (slot.seed != null ? slot.seed - 7 : "?");
@@ -235,7 +244,10 @@
     if (game && game.leader === slot.team) classes.push("leading");
 
     // Under the name: this week's projection (orig, then current) for games; the manager if shown.
-    const meta = game ? projLine(slot.orig_proj, slot.proj) : null;
+    // Once a game is decided (or every starter on this team has played), only the
+    // original projection is left to compare with the final score.
+    const over = slot.done || (game && game.winner);
+    const meta = game ? projLine(slot.orig_proj, over ? null : slot.proj) : null;
     const manager = t.manager ? el("div", { class: "meta", text: t.manager }) : null;
     const logo = t.logo
       ? el("img", { class: "logo", src: t.logo, alt: "", loading: "lazy", referrerpolicy: "no-referrer" })
@@ -259,9 +271,12 @@
   function gameCard(data, g, lane) {
     // A game links to its matchup page once at least one team is known.
     const linked = g.slots.some(s => s.team);
+    // What's at stake ("8th or 9th") only shows in the last week. Earlier rounds'
+    // "Winner 8th–11th · loser 12th–14th" is too much for a card.
+    const lastWeek = data.weeks[data.weeks.length - 1].week;
     const head = el("div", { class: "head" },
       el("span", { class: "title", text: g.title }),
-      el("span", { class: "places", text: g.places }));
+      g.week === lastWeek ? el("span", { class: "places", text: g.places }) : null);
     const body = [
       head,
       g.slots.map(s => teamRow(data, s, g, lane, linked)),
@@ -291,7 +306,14 @@
     const focus = data.weeks.find(w => w.week === L.focus_week);
     let now;
     if (L.finished) now = el("span", { class: "now", text: "Final. The bracket is decided." });
-    else if (focus && focus.status === "live") now = el("span", { class: "now" }, el("span", { class: "dot", "aria-hidden": "true" }), `Week ${focus.week} is live`);
+    else if (focus && focus.status === "live") {
+      const st = weekState(data, focus);
+      now = st.on
+        ? el("span", { class: "now" }, el("span", { class: "dot", "aria-hidden": "true" }), `Week ${focus.week} is live`)
+        : el("span", { class: "now", text: st.text === "Games done"
+            ? `Week ${focus.week}: every game is played, final scores are on the way`
+            : `Week ${focus.week} · ${st.text}` });
+    }
     else if (focus) now = el("span", { class: "now", text: `Week ${focus.week} hasn't started` });
     status.replaceChildren(now, el("span", { class: "checked", text: `Scores checked ${ago(data.updated_at)}` }));
 
@@ -302,7 +324,7 @@
       const section = el("section", { class: `week${w.status === "upcoming" && w.week !== L.focus_week ? " is-future" : ""}`, "aria-labelledby": `wk${w.week}` },
         el("h2", { id: `wk${w.week}` },
           el("span", {}, el("span", { class: "label", text: `Week ${w.week}` }), dates ? el("span", { class: "dates", text: dates }) : null),
-          el("span", { class: `state ${w.status}`, text: STATE_TEXT[w.status] || w.status })));
+          (st => el("span", { class: `state ${st.cls}`, text: st.text }))(weekState(data, w))));
       for (const lane of w.lanes) {
         section.append(el("div", { class: `lane ${lane.id}` },
           el("h3", { text: lane.title }),
