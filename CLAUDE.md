@@ -40,6 +40,8 @@ and anything from `.env` out of commits, docs and logs.
 - The "Live" badge only shows while an NFL game is on (`nfl` in `data.json`); otherwise it shows the next kickoff.
 - A finished game with missing scores, or 0.00 for both, is "unresolved" and does not advance anyone.
 - Weekly points come from starters only (Yahoo's matchup score). Bench and IR do not count.
+- Seen live (Week 15 → 16): once a week ends, all three team-stats calls can return 0.00 for every team
+  while the roster call still has every player's points. `fill_from_rosters` then uses the starters' sum.
 - Lineups come from `team/{key}/roster;week=N/players/stats;type=week;week=N`, one call per team per
   unfrozen week, saved as `rosters` in `data.json` (no Yahoo player keys). Frozen weeks reuse them.
 - Each player's NFL game (`game`: state pre/in/post/bye, opponent, home, kickoff, clock, scores) comes from
