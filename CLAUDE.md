@@ -18,6 +18,12 @@ and anything from `.env` out of commits, docs and logs.
   Game cards link to `matchup.html?g=<card id>`.
 - `site/matchup.html`: one game, Yahoo-style: both lineups slot by slot, bench in its own section
   (always shown). Self-contained like index.html, so shared helpers and colours are duplicated.
+- Animations (all inline, no libraries, all off under `prefers-reduced-motion`; state kept in the browser under `mnm:` keys):
+  every matchup page has rolling score digits and a tug-of-war bar (left team orange, right team avocado; the ball
+  moves toward the trailing team's side) and flashes "Lead change!" when the leader differs from the last one this
+  device saw. The two Week 17 finals (`eighth`, `toilet_final`) open with a VS title card, once per visit, until
+  decided. On the bracket, once place 8 is known a champion takeover plays once per device and leaves a card with
+  "Play it again"; place 14 gets the license plate card. `?fx=finale`, `&fx=intro` and `&fx=lead` preview them.
 - `site/demo.json`: what `?demo` shows; regenerate with `python3 scripts/dev.py --week 16 --demo`.
 - `bracket.json`: the config: seeds 8-14 (fixed on purpose), week dates, `show_logos`, `link_teams`.
 - `workflow/update.yml` and `.github/workflows/update.yml`: must stay identical (a test checks).
