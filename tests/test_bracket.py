@@ -387,6 +387,20 @@ R1 = {SEED_TEAM_IDS[9]: 120.4, SEED_TEAM_IDS[14]: 80.1, SEED_TEAM_IDS[10]: 110,
       SEED_TEAM_IDS[13]: 90, SEED_TEAM_IDS[11]: 100.25, SEED_TEAM_IDS[12]: 95}
 
 
+def test_finished_week_with_empty_team_totals_uses_the_starters_points():
+    # Seen live: the week after, Yahoo's team stats said 0.00 for everyone but
+    # the lineups still had every player's points.
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        write_fixtures(folder, current_week=16, scores={15: R1}, proj={15: {t: 100.0 for t in SEED_TEAM_IDS.values()}})
+        (folder / "week_15.json").write_text(json.dumps(_week_file(folder, 15, {})))
+        data = update.build(update.Fixtures(folder), _config(), today="2026-12-22")
+    got = {seed_of(k): v["pts"] for k, v in data["points"]["15"].items()}
+    assert got == {s: R1[SEED_TEAM_IDS[s]] for s in range(9, 15)} | {8: 0.0}
+    assert seed_of(card(data, 15, "r1a")["winner"]) == 9
+    assert not data["warnings"]
+
+
 def test_falls_back_to_alt_url_when_first_is_all_zeros():
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)

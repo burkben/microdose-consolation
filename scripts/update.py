@@ -474,6 +474,30 @@ def add_game_states(week_rosters: dict[str, list[dict[str, Any]]],
                 p["game"] = dict(games.get(NFL_ABBR.get(nfl, nfl)) or {"state": "bye"})
 
 
+def fill_from_rosters(week_points: dict[str, dict[str, Any]],
+                      week_rosters: dict[str, list[dict[str, Any]]]) -> bool:
+    """When Yahoo's team totals for a week are missing or all 0.00, use each team's
+    starters' points from the lineups instead (a team's score is its starters' total).
+
+    Seen live: once a week ends, the team stats calls can return 0.00 for every
+    team while the roster call still has every player's points. Returns True if
+    it filled anything in. In place.
+    """
+    if any((row.get("pts") or 0) != 0 for row in week_points.values()):
+        return False
+    if not any((p.get("pts") or 0) != 0 for team in week_rosters.values() for p in team
+               if p.get("slot") not in BENCH_SLOTS):
+        return False      # nobody has scored yet either: nothing to fill in
+    filled = False
+    for key, row in week_points.items():
+        starters = [p for p in week_rosters.get(key, []) if p.get("slot") not in BENCH_SLOTS]
+        scored = [p["pts"] for p in starters if p.get("pts") is not None]
+        if scored:
+            row["pts"] = round(sum(scored), 2)
+            filled = True
+    return filled
+
+
 def add_done(week_points: dict[str, dict[str, Any]], week_rosters: dict[str, list[dict[str, Any]]]) -> None:
     """Mark a team done once every starter has finished playing: their NFL game is
     final or they're on a bye (an empty slot counts as done too). Bench and IR don't
@@ -698,6 +722,9 @@ def build(
             # week that just ended until one run publishes it as final.
             points[week] = fetch_week_points(client, league_key, week, team_keys)
             rosters[week] = fetch_rosters(client, league_key, week, team_keys)
+            if fill_from_rosters(points[week], rosters[week]):
+                print(f"Week {week}: Yahoo's team totals were empty, using the starters' points from the lineups",
+                      file=sys.stderr)
             if games:
                 season = league.get("season") or int(today[:4]) - (int(today[5:7]) < 8)
                 week_games = games(season, week)
