@@ -106,6 +106,88 @@
   .gstate { font: 700 0.7rem/1 var(--num); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); margin-top: 0.2rem; }
   .g-in .gstate { color: var(--orange); }
 
+  /* Left team is orange, right team is avocado: logo rings match the bar below */
+  .board.versus .team.left .logo { box-shadow: 0 0 0 4px var(--orange); }
+  .board.versus .team.right .logo { box-shadow: 0 0 0 4px var(--avocado); }
+
+  /* Scores roll like an odometer */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .odo { display: inline-flex; }
+  .odo .digit { display: inline-block; height: 1.1em; overflow: hidden; }
+  .odo .col { display: block; transition: transform 1.3s cubic-bezier(0.2, 0.85, 0.25, 1); }
+  .odo .col span, .odo .sep { display: block; height: 1.1em; line-height: 1.1; }
+
+  /* Tug of war: whoever is ahead pushes the ball into the other team's half */
+  .tug { padding: 0.2rem 1.3rem 1.2rem; }
+  .tug .rope { position: relative; padding: 9px 0; }
+  .tug .track { position: relative; height: 24px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden;
+    background: repeating-linear-gradient(-55deg, var(--avocado) 0 14px, #6B8340 14px 28px); background-size: 200% 100%; }
+  .tug .fill { position: absolute; inset: 0 auto 0 0; width: var(--share, 50%); border-right: 2px solid var(--ink);
+    background: repeating-linear-gradient(55deg, var(--orange) 0 14px, #D8642C 14px 28px); background-size: 200% 100%;
+    transition: width 1.5s cubic-bezier(0.3, 1.35, 0.5, 1); }
+  .tug .mid { position: absolute; left: 50%; top: 3px; bottom: 3px; width: 0; border-left: 2px dashed var(--ink); opacity: 0.55; }
+  .tug .ball { position: absolute; top: 50%; left: var(--share, 50%); width: 44px; height: 27px; margin: -13.5px 0 0 -22px;
+    border: 2px solid var(--ink); border-radius: 50%; background: #8A4B22; box-shadow: 2px 2px 0 var(--ink);
+    transition: left 1.5s cubic-bezier(0.3, 1.35, 0.5, 1); }
+  .tug .ball::before { content: ""; position: absolute; left: 11px; right: 11px; top: 50%; height: 2px; margin-top: -1px; background: var(--paper); }
+  .tug .ball::after { content: ""; position: absolute; left: 13px; right: 13px; top: 50%; height: 8px; margin-top: -4px;
+    background: repeating-linear-gradient(90deg, var(--paper) 0 2px, transparent 2px 6px); }
+  .tug.pulling.left .fill { animation: haul-right 1.1s linear infinite; }
+  .tug.pulling.right .track { animation: haul-left 1.1s linear infinite; }
+  @keyframes haul-right { from { background-position: -34.2px 0; } to { background-position: 0 0; } }
+  @keyframes haul-left { to { background-position: -34.2px 0; } }
+  .tug .caption { margin-top: 0.35rem; text-align: center; font: 700 1rem/1.2 var(--num); }
+  .tug .caption.even { color: var(--ink-soft); }
+
+  /* Lead change: a stamp across the scoreboard */
+  .panel.scorebox { position: relative; }
+  .flash { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none;
+    background: var(--charcoal); animation: flash-bg 2.8s ease-out forwards; }
+  .flash span { font: 400 clamp(2rem, 9vw, 4.2rem)/1 var(--display); color: var(--gold); text-align: center;
+    text-shadow: 3px 3px 0 var(--orange), 6px 6px 0 var(--ink); animation: flash-text 2.8s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
+  @keyframes flash-bg { 0% { opacity: 0; } 8%, 72% { opacity: 0.96; } 100% { opacity: 0; } }
+  @keyframes flash-text { 0% { transform: scale(2.6) rotate(-10deg); opacity: 0; } 14% { transform: scale(1) rotate(-4deg); opacity: 1; }
+    20%, 32%, 44% { opacity: 0.35; } 26%, 38%, 50%, 76% { opacity: 1; transform: scale(1) rotate(-4deg); } 100% { transform: scale(0.9) rotate(-4deg); opacity: 0; } }
+
+  /* Title card before the two Week 17 finals: both names slam in around a big VS */
+  .intro { position: fixed; inset: 0; z-index: 50; overflow: hidden; display: grid; place-items: center; cursor: pointer;
+    background: var(--orange); --ray: #D8642C; animation: intro-out 0.55s cubic-bezier(0.7, 0, 0.84, 0) 3.6s forwards; }
+  .intro.toilet { background: var(--avocado); --ray: #6B8340; }
+  .intro .rays { position: absolute; left: 50%; top: 50%; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax;
+    background: repeating-conic-gradient(var(--ray) 0 9deg, transparent 9deg 18deg); animation: spin 50s linear infinite; }
+  .intro .stage { position: relative; width: min(1080px, 100%); padding: 1.25rem; display: grid; gap: 1rem 1.5rem; align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "kicker kicker kicker" "a vs b"; }
+  .intro .kicker { grid-area: kicker; justify-self: center; padding: 0.45rem 1rem; border: 2px solid var(--ink); border-radius: 999px;
+    background: var(--paper); box-shadow: 3px 3px 0 var(--ink); font: 700 1.15rem/1 var(--num); text-transform: uppercase; letter-spacing: 0.06em;
+    animation: drop-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) 0.1s backwards; }
+  .intro .fighter { padding: 1.3rem 1rem; border: 3px solid var(--ink); border-radius: 16px; background: var(--paper); box-shadow: 8px 8px 0 var(--ink);
+    display: grid; justify-items: center; gap: 0.6rem; text-align: center; }
+  .intro .fighter.a { grid-area: a; transform: rotate(-3deg); animation: slam-left 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) 0.45s backwards; }
+  .intro .fighter.b { grid-area: b; transform: rotate(3deg); animation: slam-right 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) 0.85s backwards; }
+  .intro .fighter .logo { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 4px solid var(--ink); background: var(--orange-soft);
+    display: grid; place-items: center; font: 700 2rem/1 var(--num); }
+  .intro .fighter .name { font: 400 clamp(1.5rem, 4.2vw, 2.7rem)/1.05 var(--display); overflow-wrap: anywhere; }
+  .intro .fighter .seed { font: 700 1.05rem/1 var(--num); color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em; }
+  .intro .vs { grid-area: vs; font: 400 clamp(4rem, 13vw, 8.5rem)/0.9 var(--display); color: var(--paper);
+    text-shadow: 3px 3px 0 var(--gold), 6px 6px 0 var(--charcoal), 9px 9px 0 var(--ink);
+    animation: stamp 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.35s backwards; }
+  .intro .stage { animation: shake 0.4s linear 1.6s; }
+  .intro .skip { position: absolute; bottom: 1.1rem; left: 0; right: 0; text-align: center; font: 600 0.95rem/1 var(--num); color: var(--paper); opacity: 0.85; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes drop-in { from { transform: translateY(-60vh); } }
+  @keyframes slam-left { from { transform: translateX(-110vw) rotate(-14deg); } }
+  @keyframes slam-right { from { transform: translateX(110vw) rotate(14deg); } }
+  @keyframes stamp { from { transform: scale(5); opacity: 0; } }
+  @keyframes shake { 20% { transform: translate(-7px, 4px); } 40% { transform: translate(6px, -5px); } 60% { transform: translate(-4px, 3px); } 80% { transform: translate(3px, -2px); } }
+  @keyframes intro-out { to { transform: translateY(-100%); } }
+  .intro.leaving { animation: intro-out 0.35s cubic-bezier(0.7, 0, 0.84, 0) forwards; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .odo .col, .tug .fill, .tug .ball { transition: none; }
+    .tug.pulling .fill, .tug.pulling .track { animation: none; }
+    .flash, .flash span { animation-duration: 2.8s; animation-timing-function: step-end; }
+  }
+
   .msg { padding: 1.2rem 1.3rem; color: var(--ink-soft); }
   .note { margin-top: 1rem; font-size: 0.85rem; color: var(--ink-soft); }
   .error { margin-top: 2rem; padding: 1rem 1.2rem; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); max-width: 60ch; }
@@ -127,6 +209,11 @@
     .player .pmeta { display: none; }
     .player .pgame { font-size: 0.7rem; }
     .player .pname { font-size: 0.9rem; }
+    .tug { padding: 0 1rem 1rem; }
+    .intro .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "kicker" "a" "vs" "b"; gap: 0.7rem; }
+    .intro .fighter { padding: 0.9rem 0.8rem; gap: 0.4rem; }
+    .intro .fighter .logo { width: 72px; height: 72px; font-size: 1.5rem; }
+    .intro .vs { text-align: center; }
   }
 </style>
 </head>
@@ -160,6 +247,19 @@
   const GAME_TEXT = { in: "Live", post: "Final", bye: "Bye" };
 
   if (DEMO) document.getElementById("back").href = "./?demo";
+
+  // Animations. ?fx=intro or ?fx=lead plays one on any game, to try it out.
+  const FX = params.get("fx");
+  const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const INTRO_GAMES = { eighth: "", toilet_final: "toilet" };   // the two games with something on the line
+  const INTRO_MS = 4150;
+  const KEY = (name) => `mnm:${DEMO ? "demo:" : ""}${name}:${GAME}`;
+  // Storage can be switched off (private windows); the animations just lose their memory then.
+  const recall = (store, name) => { try { return store.getItem(KEY(name)); } catch { return null; } };
+  const remember = (store, name, value) => { try { store.setItem(KEY(name), value); } catch {} };
+  let shown = null;         // the scores on screen, so the next refresh rolls on from them
+  let introPlayed = false;
+  let introEnds = 0;        // the scoreboard waits for the title card before it moves
 
   // Small element builder; text only goes in through textContent.
   function el(tag, attrs = {}, ...kids) {
@@ -228,22 +328,96 @@
         result));
   }
 
-  function scoreboard(data, game) {
+  // A score as rolling digits. It's built showing `from` and rolls to `to` when go() runs.
+  function odometer(to, from, moves) {
+    const start = from.padStart(to.length, " ");
+    const cols = [...to].map((ch, i) => {
+      if (!/\d/.test(ch)) return el("span", { class: "sep", text: ch });
+      const was = /\d/.test(start[start.length - to.length + i]) ? Number(start[start.length - to.length + i]) : 0;
+      const col = el("span", { class: "col", style: `transform: translateY(-${was * 1.1}em); transition-delay: ${(to.length - 1 - i) * 70}ms` },
+        [..."0123456789"].map(d => el("span", { text: d })));
+      moves.push(() => { col.style.transform = `translateY(-${Number(ch) * 1.1}em)`; });
+      return el("span", { class: "digit" }, col);
+    });
+    return [el("span", { class: "sr", text: to }), el("span", { class: "odo", "aria-hidden": "true" }, cols)];
+  }
+
+  // Where the ball sits, 0-100 from the left. A 10-point lead is a clear push, 40 is nearly the end zone.
+  const share = (pa, pb) => 50 + 44 * Math.tanh((pa - pb) / 25);
+
+  function tugOfWar(data, game, from, moves) {
     const [a, b] = game.slots;
-    const big = (s) => {
+    const pa = a.pts ?? 0, pb = b.pts ?? 0;
+    const name = (s) => (data.teams[s.team] || { name: s.team }).name;
+    const ahead = pa > pb ? a : pb > pa ? b : null;
+    const gap = fmt(Math.abs(pa - pb));
+    let caption;
+    if (game.winner) caption = `${name(game.winner === a.team ? a : b)} won by ${gap}`;
+    else if (ahead) caption = `${name(ahead)} ${game.status === "final" ? "ahead" : "leads"} by ${gap}`;
+    else caption = pa === 0 ? "Even: no points yet" : "All square";
+    const live = !game.decided && game.status === "live" && ahead && !CALM;
+    const tug = el("div", { class: `tug${live ? ` pulling ${ahead === a ? "left" : "right"}` : ""}`, style: `--share: ${from.toFixed(1)}%` },
+      el("div", { class: "rope", "aria-hidden": "true" },
+        el("div", { class: "track" }, el("div", { class: "fill" }), el("div", { class: "mid" })),
+        el("div", { class: "ball" })),
+      el("div", { class: `caption${ahead ? "" : " even"}`, text: caption }));
+    moves.push(() => tug.style.setProperty("--share", `${share(pa, pb).toFixed(1)}%`));
+    return tug;
+  }
+
+  // Shrinks a big name until its longest word fits on a line, so it never breaks mid-word.
+  function fit(node) {
+    node.style.overflowWrap = "normal";
+    let px = parseFloat(getComputedStyle(node).fontSize);
+    while (node.scrollWidth > node.clientWidth + 1 && px > 16) node.style.fontSize = `${px -= 2}px`;
+    node.style.overflowWrap = "";
+  }
+  // Again once the display font has arrived: it's wider than the stand-in the browser starts with.
+  const fitSoon = (node) => { fit(node); document.fonts?.ready.then(() => { node.style.fontSize = ""; fit(node); }); };
+
+  // Both names slam in around a big VS, then the card lifts away. Tap to skip.
+  function playIntro(data, game) {
+    const fighter = (s, side) => {
+      const t = data.teams[s.team] || { name: s.team };
+      return el("div", { class: `fighter ${side}` }, logoNode(t),
+        el("div", { class: "name", text: t.name }),
+        el("div", { class: "seed", text: `${s.bseed ?? s.seed - 7} seed` }));
+    };
+    const card = el("div", { class: `intro ${INTRO_GAMES[game.id] || ""}`, "aria-hidden": "true" },
+      el("div", { class: "rays" }),
+      el("div", { class: "stage" },
+        el("div", { class: "kicker", text: `Week ${game.week} · ${game.title}` }),
+        fighter(game.slots[0], "a"), el("div", { class: "vs", text: "VS" }), fighter(game.slots[1], "b")),
+      el("div", { class: "skip", text: "Tap to skip" }));
+    const done = () => card.remove();
+    card.addEventListener("click", () => {
+      card.classList.add("leaving");
+      introEnds = Date.now() + 350;
+      setTimeout(done, 350);
+    });
+    setTimeout(done, INTRO_MS);
+    introEnds = Date.now() + INTRO_MS - 450;
+    document.body.append(card);
+    card.querySelectorAll(".name").forEach(fitSoon);
+  }
+
+  function scoreboard(data, game, was, moves) {
+    const [a, b] = game.slots;
+    const big = (s, before) => {
       const pts = s.team ? (s.pts ?? 0) : null;
       const lead = s.team && (game.leader === s.team || game.winner === s.team);
       const lost = s.team && game.loser === s.team;
-      return el("div", { class: `big${lead ? " lead" : ""}${lost ? " lost" : ""}${pts === 0 ? " zero" : ""}`, text: pts == null ? "–" : fmt(pts) });
+      return el("div", { class: `big${lead ? " lead" : ""}${lost ? " lost" : ""}${pts === 0 ? " zero" : ""}` },
+        pts == null ? "–" : odometer(fmt(pts), fmt(before), moves));
     };
     // Once the game is decided (or every starter on that team has played), only the
     // original projection is shown next to the points.
     const proj = (s) => el("div", { class: "projs" },
       s.team ? projParts(s.orig_proj, s.done || game.winner ? null : s.proj) : el("span", { text: "–" }));
-    return el("div", { class: "board" },
+    return el("div", { class: `board${a.team && b.team ? " versus" : ""}` },
       teamBlock(data, a, game, "left"),
       el("div", { class: "scores" },
-        big(a), el("div", { class: "vs", text: "vs" }), big(b),
+        big(a, was.a), el("div", { class: "vs", text: "vs" }), big(b, was.b),
         proj(a), el("div", { class: "label", text: "Proj" }), proj(b)),
       teamBlock(data, b, game, "right"));
   }
@@ -374,13 +548,49 @@
         game.week === data.weeks[data.weeks.length - 1].week ? el("span", { class: "places", text: game.places }) : null),
       el("div", { class: "stripes", "aria-hidden": "true" }));
 
+    const [a, b] = game.slots;
+    const both = Boolean(a.team && b.team);
+    const pa = a.pts ?? 0, pb = b.pts ?? 0;
+    // First time in, the scores roll up from zero and the ball starts on the 50.
+    const was = shown || { a: 0, b: 0, share: 50 };
+    const moves = [];
+
+    // Title card: once per visit, for an undecided final. Not for people who asked for less motion.
+    const wantIntro = FX === "intro" || (game.id in INTRO_GAMES && !game.decided && !recall(sessionStorage, "intro"));
+    if (!introPlayed && both && wantIntro && !CALM) {
+      playIntro(data, game);
+      remember(sessionStorage, "intro", "1");
+    }
+    introPlayed = true;
+
+    // Lead change: remembered on this device, so it also shows when you come back later.
+    const ahead = pa > pb ? a.team : pb > pa ? b.team : "";
+    const before = recall(localStorage, "lead");
+    const flipped = both && (FX === "lead" && !shown || (before && ahead && before !== ahead));
+    if (both && ahead) remember(localStorage, "lead", ahead);
+
+    const box = el("section", { class: "panel scorebox" },
+      scoreboard(data, game, was, moves),
+      both ? tugOfWar(data, game, was.share, moves) : null);
+
     document.getElementById("main").replaceChildren(...[
       header,
-      el("section", { class: "panel" }, scoreboard(data, game)),
+      box,
       game.unresolved ? el("p", { class: "note", text: "The week is over but Yahoo hasn't sent final scores for this game yet." }) : null,
       lineupPanel(data, game),
       el("p", { class: "note", text: "Proj shows the team's original projection (faded) then the current one: green if it went up, red if it went down. Faded players' games haven't started yet. Only starters count toward the score." }),
     ].filter(Boolean));
+
+    // Set everything moving once the page has drawn the starting positions (and the title card has gone).
+    shown = { a: pa, b: pb, share: share(pa, pb) };
+    setTimeout(() => requestAnimationFrame(() => {
+      moves.forEach(go => go());
+      if (flipped) {
+        const flash = el("div", { class: "flash", "aria-hidden": "true" }, el("span", { text: "Lead change!" }));
+        box.append(flash);
+        setTimeout(() => flash.remove(), 2900);
+      }
+    }), Math.max(60, introEnds - Date.now()));
   }
 
   async function load() {

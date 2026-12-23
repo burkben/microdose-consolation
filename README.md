@@ -36,6 +36,9 @@ uploads the Yahoo client ID, client secret and refresh token from `~/Football/.e
 - **Seeds, names, the stakes line, week dates:** edit `bracket.json` and push. The page updates on the next run.
 - **Showing manager names:** set `"show_managers": true` in `bracket.json`.
 - **Sample data:** add `?demo` to the site URL.
+- **Try the animations:** add `?fx=finale` to the bracket URL for the champion takeover and the 14th place card
+  (stand-in teams, marked "Preview", until the games are decided). On a matchup page, add `&fx=intro` for the
+  title card or `&fx=lead` for the lead-change flash.
 - **Team logos:** shown next to team names, with initials as the fallback. They're often personal photos, so
   `"show_logos"` in `bracket.json` can be `false`, or a list of seeds such as `[8, 9, 10]` to show only those.
 - **Linking team names to Yahoo:** set `"link_teams": true`. The link opens the team's Yahoo page, which only

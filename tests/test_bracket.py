@@ -680,6 +680,18 @@ def test_workflow_copies_match_and_never_poll_faster_than_github_allows():
         assert not minute.startswith("*/") or int(minute[2:]) >= 5, expr
 
 
+def test_animations_can_be_previewed_and_switched_off():
+    for page, previews in (("index.html", ['"finale"']), ("matchup.html", ['"intro"', '"lead"'])):
+        html = (ROOT / "site" / page).read_text()
+        assert "prefers-reduced-motion: reduce" in html, page
+        for value in previews:
+            assert f"FX === {value}" in html, (page, value)
+    # The title card and the takeover are tied to these bracket game ids.
+    assert "eighth" in (ROOT / "site" / "matchup.html").read_text()
+    assert '"eighth"' in (ROOT / "scripts" / "bracket.py").read_text()
+    assert '"toilet_final"' in (ROOT / "scripts" / "bracket.py").read_text()
+
+
 def test_league_logo_ships_with_the_site():
     assert (ROOT / "site" / "league-logo.jpg").stat().st_size > 1000
     assert 'src="league-logo.jpg"' in (ROOT / "site" / "index.html").read_text()
