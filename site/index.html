@@ -447,7 +447,7 @@
       el("div", { class: "rays", "aria-hidden": "true" }),
       el("div", { class: "marquee" },
         el("div", { class: "league", text: L.name }),
-        el("div", { class: "crown" }, "Champion of the Toilet Bowl", who.preview ? el("span", { class: "preview-tag", text: "PREVIEW" }) : null),
+        el("div", { class: "crown" }, "Champion of the Consolation Bracket", who.preview ? el("span", { class: "preview-tag", text: "PREVIEW" }) : null),
         trophy(),
         el("h2", { text: who.name }),
         el("p", { class: "line", text: who.line }),
@@ -504,7 +504,7 @@
       cards.push(el("section", { class: `honor champ${fresh}`, "aria-label": "Champion" },
         trophy(),
         el("div", {},
-          el("div", { class: "kicker" }, "Champion of the Toilet Bowl", real ? null : el("span", { class: "preview-tag", text: "PREVIEW" })),
+          el("div", { class: "kicker" }, "Champion of the Consolation Bracket", real ? null : el("span", { class: "preview-tag", text: "PREVIEW" })),
           el("div", { class: "name", text: who.name }),
           el("div", { class: "line", text: line }),
           replay)));
@@ -523,9 +523,9 @@
           el("div", { class: "tin" }, el("small", { text: "TOILET BOWL" }), el("b", { text: "14TH" })),
           el("div", { class: "frame", text: "DEAD LAST" })),
         el("div", {},
-          el("div", { class: "kicker" }, "14th place", real ? null : el("span", { class: "preview-tag", text: "PREVIEW" })),
+          el("div", { class: "kicker" }, "Champion of the Toilet Bowl", real ? null : el("span", { class: "preview-tag", text: "PREVIEW" })),
           el("div", { class: "name", text: name(last) }),
-          el("div", { class: "line", text: "Takes home the license plate holder." }))));
+          el("div", { class: "line", text: "14th place. Takes home the license plate holder." }))));
     }
     return el("div", { class: "honors" }, cards);
   }
